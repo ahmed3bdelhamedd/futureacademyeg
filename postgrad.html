@@ -111,24 +111,137 @@
       </div>
     </section>
 
-    <!-- نموذج التقديم المبدئي -->
-    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
-      <h2 class="text-base font-black text-[#061021] mb-4 flex items-center gap-2">
-        <i class="fa-solid fa-file-signature text-amber-600"></i>
-        <span>استمارة تسجيل مبدئي للدراسات العليا</span>
-      </h2>
-      <form onsubmit="submitPostgrad(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <input type="text" id="pgName" required placeholder="الاسم الكامل" class="p-3 border border-slate-300 rounded-xl text-sm" />
-        <input type="tel" id="pgPhone" required placeholder="رقم الهاتف / واتساب" class="p-3 border border-slate-300 rounded-xl text-sm" />
-        <select id="pgProgram" class="p-3 border border-slate-300 rounded-xl text-sm font-bold bg-slate-50">
-          <option>دبلوم نظم المعلومات وتحليل البيانات</option>
-          <option>دبلوم هندسة البرمجيات والأمن السيبراني</option>
-          <option>دبلوم الإدارة المالية والمراجعة الحديثة</option>
-        </select>
-        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl py-3 text-sm transition">
-          إرسال طلب الالتحاق
-        </button>
-      </form>
+    <!-- استمارة تسجيل مبدئي احترافية بالبيانات الكاملة -->
+    <section id="applySection" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-[#061021] text-white px-6 py-5 flex flex-wrap justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-400 text-[#061021] flex items-center justify-center text-lg font-black shrink-0">
+            <i class="fa-solid fa-file-signature"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-black">استمارة التسجيل المبدئي للدراسات العليا</h2>
+            <p class="text-xs text-slate-300">يرجى استكمال البيانات الشخصية والمؤهل الجامعي والبرنامج المطلوب بدقة</p>
+          </div>
+        </div>
+        <span class="text-xs font-mono font-bold bg-white/10 text-amber-300 px-3.5 py-1.5 rounded-xl">
+          2026 / 2027 • HITS
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- رسالة تأكيد بعد إرسال الطلب -->
+        <div id="postgradSuccessBox" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold flex items-start gap-3">
+          <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5 shrink-0"></i>
+          <div id="postgradSuccessText"></div>
+        </div>
+
+        <form onsubmit="submitPostgrad(event)" class="space-y-6">
+          <!-- أولاً: البيانات الشخصية -->
+          <div class="space-y-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-amber-700 border-b border-slate-100 pb-2">
+              <i class="fa-solid fa-user ml-1.5"></i> البيانات الشخصية والتواصل
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label for="pgName" class="block text-xs font-extrabold text-slate-700 mb-1.5">الاسم الرباعي <span class="text-red-500">*</span></label>
+                <input type="text" id="pgName" required placeholder="مثال: أحمد محمد علي حسن" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+
+              <div>
+                <label for="pgPhone" class="block text-xs font-extrabold text-slate-700 mb-1.5">رقم الهاتف / واتساب <span class="text-red-500">*</span></label>
+                <input type="tel" id="pgPhone" required placeholder="01xxxxxxxxx" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+
+              <div>
+                <label for="pgEmail" class="block text-xs font-extrabold text-slate-700 mb-1.5">البريد الإلكتروني <span class="text-red-500">*</span></label>
+                <input type="email" id="pgEmail" required placeholder="name@example.com" dir="ltr" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm text-left focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+
+              <div>
+                <label for="pgNationalId" class="block text-xs font-extrabold text-slate-700 mb-1.5">الرقم القومي / الجواز <span class="text-red-500">*</span></label>
+                <input type="text" id="pgNationalId" required placeholder="14 رقماً أو رقم الجواز" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ثانياً: المؤهل الجامعي -->
+          <div class="space-y-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-blue-700 border-b border-slate-100 pb-2">
+              <i class="fa-solid fa-award ml-1.5"></i> المؤهل الجامعي السابق
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label for="pgDegree" class="block text-xs font-extrabold text-slate-700 mb-1.5">المؤهل / التخصص السابق <span class="text-red-500">*</span></label>
+                <input type="text" id="pgDegree" required placeholder="مثال: بكالوريوس نظم معلومات الأعمال" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+
+              <div>
+                <label for="pgUniversity" class="block text-xs font-extrabold text-slate-700 mb-1.5">الجامعة / المعهد المانح <span class="text-red-500">*</span></label>
+                <input type="text" id="pgUniversity" required placeholder="مثال: معهد المستقبل العالي (HITS)" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+
+              <div>
+                <label for="pgGradYear" class="block text-xs font-extrabold text-slate-700 mb-1.5">سنة التخرج <span class="text-red-500">*</span></label>
+                <input type="number" id="pgGradYear" required min="1990" max="2027" placeholder="2025" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+
+              <div>
+                <label for="pgGrade" class="block text-xs font-extrabold text-slate-700 mb-1.5">التقدير العام / GPA <span class="text-red-500">*</span></label>
+                <select id="pgGrade" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:bg-white focus:border-[#061021] outline-none transition">
+                  <option>ممتاز (A / 3.50+)</option>
+                  <option>جيد جداً (B+ / A-)</option>
+                  <option>جيد (B / C+)</option>
+                  <option>مقبول (C / D+)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- ثالثاً: اختيار البرنامج ونظام الدراسة -->
+          <div class="space-y-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-emerald-700 border-b border-slate-100 pb-2">
+              <i class="fa-solid fa-book-open ml-1.5"></i> بيانات برنامج الدراسات العليا
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="lg:col-span-2">
+                <label for="pgProgram" class="block text-xs font-extrabold text-slate-700 mb-1.5">البرنامج المطلوب <span class="text-red-500">*</span></label>
+                <select id="pgProgram" onchange="syncSummary()" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-extrabold text-[#061021] focus:bg-white focus:border-[#061021] outline-none transition">
+                  <option>دبلوم نظم المعلومات وتحليل البيانات</option>
+                  <option>دبلوم هندسة البرمجيات والأمن السيبراني</option>
+                  <option>دبلوم الإدارة المالية والمراجعة الحديثة</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="pgMode" class="block text-xs font-extrabold text-slate-700 mb-1.5">نظام الحضور المفضل</label>
+                <select id="pgMode" onchange="syncSummary()" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:bg-white focus:border-[#061021] outline-none transition">
+                  <option>حضوري بمقر المعهد (العبور)</option>
+                  <option>نظام مختلط / مرن للعاملين</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label for="pgNotes" class="block text-xs font-extrabold text-slate-700 mb-1.5">ملاحظات أو استفسارات إضافية (اختياري)</label>
+                <textarea id="pgNotes" rows="2" placeholder="اكتب أي تفاصيل إضافية حول خبرتك العملية أو استفساراتك..." class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- شريط ملخص وزر الإرسال -->
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap justify-between items-center gap-4">
+            <div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-2xl">
+              البرنامج المحدد: <strong id="summaryProgram" class="text-[#061021]">دبلوم نظم المعلومات وتحليل البيانات</strong>
+              <span class="mx-2 text-slate-300">|</span>
+              النظام: <strong id="summaryMode" class="text-amber-700">حضوري بمقر المعهد (العبور)</strong>
+            </div>
+
+            <button type="submit" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-black px-8 py-3.5 rounded-2xl text-sm shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>إرسال استمارة الالتحاق</span>
+            </button>
+          </div>
+        </form>
+      </div>
     </section>
 
   </main>
@@ -149,18 +262,41 @@
   </footer>
 
   <script>
+    function syncSummary() {
+      document.getElementById('summaryProgram').textContent = document.getElementById('pgProgram').value;
+      document.getElementById('summaryMode').textContent = document.getElementById('pgMode').value;
+    }
+
     function pickProgram(name) {
       document.getElementById('pgProgram').value = name;
+      syncSummary();
+      document.getElementById('applySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
       document.getElementById('pgName').focus();
     }
 
     function submitPostgrad(e) {
       e.preventDefault();
-      const name = document.getElementById('pgName').value;
+      const name = document.getElementById('pgName').value.trim();
+      const phone = document.getElementById('pgPhone').value.trim();
+      const email = document.getElementById('pgEmail').value.trim();
+      const degree = document.getElementById('pgDegree').value.trim();
       const prog = document.getElementById('pgProgram').value;
-      alert(`تم تسجيل طلب الالتحاق المبدئي لـ "${name}" في (${prog}).`);
+      const mode = document.getElementById('pgMode').value;
+
+      const box = document.getElementById('postgradSuccessBox');
+      const txt = document.getElementById('postgradSuccessText');
+      txt.innerHTML = `
+        تم تسجيل طلب الالتحاق المبدئي بنجاح لـ <strong>${name}</strong> (${degree}) في برنامج <strong>${prog}</strong> (${mode}).<br/>
+        <span class="text-xs text-emerald-800">سنقوم بالتواصل معك عبر الهاتف (${phone}) أو البريد الإلكتروني (${email}) لاستكمال إجراءات القيد.</span>
+      `;
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
       e.target.reset();
+      syncSummary();
     }
+
+    syncSummary();
   </script>
 </body>
 </html>
