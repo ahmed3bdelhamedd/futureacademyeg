@@ -304,4 +304,135 @@
       e.preventDefault();
       const idx = Number(document.getElementById('editMatIdx').value);
       const item = {
-        title: document.
+        title: document.getElementById('matTitle').value,
+        type: document.getElementById('matType').value,
+        url: document.getElementById('matUrl').value,
+        date: new Date().toLocaleDateString('ar-EG')
+      };
+
+      if (idx >= 0) {
+        rooms[activeRoom].materials[idx] = item;
+        alert('تم تعديل وحفظ الماتيريال بنجاح.');
+      } else {
+        rooms[activeRoom].materials.unshift(item);
+        alert('تم حفظ الماتيريال الجديد بنجاح.');
+      }
+
+      resetMatForm();
+      renderCoverAndMaterials();
+    }
+
+    function deleteMaterial(idx) {
+      rooms[activeRoom].materials.splice(idx, 1);
+      renderCoverAndMaterials();
+    }
+
+    function populateTaskSelect() {
+      const sel = document.getElementById('docTaskSelect');
+      const tasks = rooms[activeRoom].tasks || [];
+      sel.innerHTML = '';
+      tasks.forEach((t, i) => {
+        sel.innerHTML += `<option value="${i}">${t.title} (${t.due})</option>`;
+      });
+    }
+
+    function editSelectedTask() {
+      const idx = Number(document.getElementById('docTaskSelect').value);
+      const t = rooms[activeRoom].tasks[idx];
+      if (!t) return;
+      document.getElementById('editTaskIdx').value = idx;
+      document.getElementById('taskTitle').value = t.title;
+      document.getElementById('taskDue').value = t.due;
+      document.getElementById('taskMax').value = t.max;
+      document.getElementById('taskSaveBtn').innerHTML = '<i class="fa-solid fa-check ml-1"></i> حفظ تعديل التكليف';
+    }
+
+    function resetTaskForm() {
+      document.getElementById('editTaskIdx').value = '-1';
+      document.getElementById('taskTitle').value = '';
+      document.getElementById('taskDue').value = '';
+      document.getElementById('taskMax').value = '10';
+      document.getElementById('taskSaveBtn').innerHTML = '<i class="fa-solid fa-floppy-disk ml-1"></i> حفظ التكليف';
+    }
+
+    function saveTask(e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('editTaskIdx').value);
+      const title = document.getElementById('taskTitle').value;
+      const due = document.getElementById('taskDue').value;
+      const max = Number(document.getElementById('taskMax').value);
+
+      if (idx >= 0) {
+        rooms[activeRoom].tasks[idx].title = title;
+        rooms[activeRoom].tasks[idx].due = due;
+        rooms[activeRoom].tasks[idx].max = max;
+        alert('تم تعديل وحفظ التكليف.');
+      } else {
+        rooms[activeRoom].tasks.unshift({
+          title,
+          due,
+          max,
+          submissions: [
+            { code: '620230140', name: 'احمد عبدالحميد محمد سيف النصر', status: 'لم يُسلّم', url: '-', score: 0 },
+            { code: '620230188', name: 'سارة محمود عبد العزيز', status: 'لم يُسلّم', url: '-', score: 0 }
+          ]
+        });
+        alert('تم حفظ التكليف الجديد.');
+      }
+
+      resetTaskForm();
+      populateTaskSelect();
+      renderSubmissions();
+    }
+
+    function renderSubmissions() {
+      const idx = Number(document.getElementById('docTaskSelect').value || 0);
+      const task = rooms[activeRoom].tasks[idx];
+      const tbody = document.getElementById('docSubmissionsBody');
+      tbody.innerHTML = '';
+      if (!task) return;
+
+      task.submissions.forEach((s, sIdx) => {
+        const done = s.status === 'تم التسليم';
+        tbody.innerHTML += `
+          <tr>
+            <td class="p-3 font-mono text-xs font-bold">${s.code}</td>
+            <td class="p-3 font-extrabold text-[#061021]">${s.name}</td>
+            <td class="p-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${done ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">${s.status}</span>
+            </td>
+            <td class="p-3 text-xs">
+              ${done ? `<a href="${s.url}" target="_blank" class="font-mono text-blue-700 hover:underline" dir="ltr">${s.url}</a>` : '<span class="text-slate-400">-</span>'}
+            </td>
+            <td class="p-3 text-center">
+              <input type="number" min="0" max="${task.max}" value="${s.score}" id="sc-${idx}-${sIdx}" class="w-16 p-1.5 border border-slate-300 rounded-xl text-center font-bold text-xs" />
+              <span class="text-xs text-slate-400">/ ${task.max}</span>
+            </td>
+            <td class="p-3 text-center">
+              <button type="button" onclick="saveScore(${idx}, ${sIdx})" class="bg-[#061021] hover:bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                حفظ
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveScore(tIdx, sIdx) {
+      const task = rooms[activeRoom].tasks[tIdx];
+      const v = Number(document.getElementById(`sc-${tIdx}-${sIdx}`).value);
+      task.submissions[sIdx].score = Math.max(0, Math.min(task.max, v));
+      alert('تم حفظ درجة الطالب: ' + task.submissions[sIdx].name);
+      renderSubmissions();
+    }
+
+    function copyRoomCode() {
+      const code = document.getElementById('coverClassCode').textContent;
+      navigator.clipboard?.writeText(code);
+      alert('تم نسخ كود الروم: ' + code);
+    }
+
+    selectRoom('BIS401');
+  </script>
+</body>
+</html>
