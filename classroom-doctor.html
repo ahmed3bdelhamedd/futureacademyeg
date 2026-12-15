@@ -3,19 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إدارة الفصول الدراسية — الدكتور | معهد المستقبل العالي (HITS)</title>
+  <title>الفصول الدراسية — الدكتور | معهد المستقبل العالي (HITS)</title>
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .cover-wrapper {
+      position: relative;
+      overflow: hidden;
+      background-color: #050b14;
+    }
+    .cover-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.22;
+      filter: brightness(0.45) contrast(1.1);
+      z-index: 0;
+    }
+    .cover-dark-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(4, 9, 18, 0.9) 0%, rgba(10, 25, 47, 0.8) 60%, rgba(4, 9, 18, 0.94) 100%);
+      z-index: 1;
+    }
+    .cover-content {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
   <!-- الهيدر العلوي -->
   <header class="bg-[#061021] text-white shadow-lg border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-4">
       <div class="flex items-center gap-3">
         <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-11 h-11 bg-white rounded-2xl p-1.5 object-contain shadow" />
         <div>
@@ -36,117 +62,164 @@
     </div>
   </header>
 
-  <main class="max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6 animate-fade-up flex-1">
+  <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 animate-fade-up flex-1">
 
-    <!-- شريط اختيار الروم -->
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="selectRoom('BIS401')" id="pill-BIS401" class="room-pill px-4 py-2 rounded-full text-xs font-black bg-[#061021] text-amber-400 shadow">
-          نظم ERP (BIS401)
-        </button>
-        <button type="button" onclick="selectRoom('CS302')" id="pill-CS302" class="room-pill px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
-          هندسة البرمجيات (CS302)
-        </button>
-        <button type="button" onclick="selectRoom('MIS205')" id="pill-MIS205" class="room-pill px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
-          تحليل النظم (MIS205)
-        </button>
-      </div>
-      <span class="text-xs font-bold text-slate-500">عرض، إضافة، تعديل، وحفظ</span>
-    </div>
+    <!-- تخطيط بعمودين: المقررات تحت بعض على اليمين، والكفر والماتيريال والتاسكات على اليسار -->
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
 
-    <!-- كفر الروم (Classroom Banner + Class Code) -->
-    <section id="roomCover" class="rounded-3xl overflow-hidden shadow-xl text-white relative min-h-[190px] flex flex-col justify-between p-6 sm:p-8 transition-all">
-      <div class="flex flex-wrap justify-between items-start gap-4 relative z-10">
-        <div>
-          <span id="coverCodeTag" class="inline-block bg-black/35 backdrop-blur-xs border border-white/20 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-2"></span>
-          <h2 id="coverTitle" class="text-2xl sm:text-3xl font-black tracking-tight"></h2>
-          <p id="coverTeacher" class="text-xs sm:text-sm text-white/90 font-bold mt-1"></p>
+      <!-- القائمة اليمنى: المقررات تحت بعضها -->
+      <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-xs p-5 space-y-3 lg:sticky lg:top-6">
+        <div class="border-b border-slate-100 pb-3 mb-2">
+          <h2 class="font-black text-sm sm:text-base text-[#061021] flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-amber-600"></i>
+            <span>المقررات الدراسية</span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">اختر مقرراً لإدارة الماتيريال والتكليفات</p>
         </div>
 
-        <div class="bg-black/35 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-left">
-          <span class="block text-[10px] uppercase tracking-wider text-white/75 font-bold">Class Code / كود الروم</span>
-          <div class="flex items-center gap-2.5 mt-0.5">
-            <strong id="coverClassCode" class="font-mono text-base sm:text-lg font-black text-amber-300" dir="ltr"></strong>
-            <button type="button" onclick="copyRoomCode()" title="نسخ كود الروم" class="bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-lg text-xs transition">
-              <i class="fa-regular fa-copy"></i>
+        <div class="flex flex-col gap-2.5">
+          <button type="button" onclick="selectRoom('BIS401')" id="course-BIS401"
+            class="course-item w-full text-right p-4 rounded-2xl border-2 border-[#061021] bg-[#061021] text-white shadow transition flex items-center justify-between">
+            <div>
+              <span class="block font-mono text-[11px] text-amber-400 font-bold" dir="ltr">BIS401 • fa-erp-401</span>
+              <span class="block font-extrabold text-sm mt-0.5">نظم تخطيط موارد المؤسسات (ERP)</span>
+            </div>
+            <i class="fa-solid fa-chevron-left text-amber-400 text-xs"></i>
+          </button>
+
+          <button type="button" onclick="selectRoom('CS302')" id="course-CS302"
+            class="course-item w-full text-right p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-[#061021] transition flex items-center justify-between">
+            <div>
+              <span class="block font-mono text-[11px] text-slate-500 font-bold" dir="ltr">CS302 • fa-cs-302</span>
+              <span class="block font-extrabold text-sm mt-0.5">هندسة البرمجيات المتقدمة</span>
+            </div>
+            <i class="fa-solid fa-chevron-left text-slate-400 text-xs"></i>
+          </button>
+
+          <button type="button" onclick="selectRoom('MIS205')" id="course-MIS205"
+            class="course-item w-full text-right p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-[#061021] transition flex items-center justify-between">
+            <div>
+              <span class="block font-mono text-[11px] text-slate-500 font-bold" dir="ltr">MIS205 • fa-mis-205</span>
+              <span class="block font-extrabold text-sm mt-0.5">تحليل وتصميم نظم المعلومات</span>
+            </div>
+            <i class="fa-solid fa-chevron-left text-slate-400 text-xs"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- العمود الأيسر: الكفر الغامق + إدارة الماتيريال + إدارة التكليفات وتسليمات الطلاب -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- الكفر الغامق مع اللوجو والكلام فوقه -->
+        <section id="roomCover" class="cover-wrapper rounded-3xl shadow-2xl text-white min-h-[250px] p-6 sm:p-8 flex flex-col justify-between border border-slate-800">
+          <div id="coverBgLayer" class="cover-bg-layer"></div>
+          <div class="cover-dark-overlay"></div>
+
+          <div class="cover-content flex flex-wrap justify-between items-start gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/95 p-2 shadow-lg flex items-center justify-center shrink-0">
+                <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-full h-full object-contain" />
+              </div>
+              <div>
+                <span id="coverCodeTag" class="inline-block bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-black px-3 py-0.5 rounded-full"></span>
+                <p class="text-xs text-slate-300 font-bold mt-1">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة</p>
+              </div>
+            </div>
+
+            <div class="bg-black/55 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 text-left">
+              <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">Class Code</span>
+              <div class="flex items-center gap-2 mt-0.5">
+                <strong id="coverClassCode" class="font-mono text-base font-black text-amber-400" dir="ltr"></strong>
+                <button type="button" onclick="copyRoomCode()" title="نسخ كود الروم" class="bg-white/10 hover:bg-white/20 text-white px-2 py-1 rounded-lg text-xs transition">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover-content space-y-1.5 pt-8">
+            <h2 id="coverTitle" class="text-2xl sm:text-3xl font-black text-white leading-tight drop-shadow"></h2>
+            <p id="coverTeacher" class="text-xs sm:text-sm text-amber-200/95 font-bold"></p>
+            <p id="coverSubtitle" class="text-xs text-slate-300"></p>
+          </div>
+        </section>
+
+        <!-- 1. إدارة الماتيريال والمحاضرات (إضافة / تعديل / حذف / حفظ) -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-black text-sm sm:text-base text-[#061021] flex items-center gap-2">
+              <i class="fa-solid fa-folder-plus text-amber-600"></i>
+              <span>إدارة الماتيريال والمحاضرات</span>
+            </h3>
+            <span id="docMatBadge" class="text-xs font-extrabold bg-blue-50 text-blue-800 px-3 py-1 rounded-full">0</span>
+          </div>
+
+          <form onsubmit="saveMaterial(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <input type="hidden" id="editMatIdx" value="-1" />
+            <input type="text" id="matTitle" required placeholder="عنوان المحاضرة أو الماتيريال" class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm" />
+            <select id="matType" class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-bold">
+              <option value="PDF">PDF</option>
+              <option value="Slides">Slides</option>
+              <option value="Link">Link</option>
+            </select>
+            <input type="url" id="matUrl" required placeholder="رابط الملف (https://...)" dir="ltr" class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs text-left" />
+            <button type="submit" id="matSaveBtn" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold rounded-xl py-2.5 text-xs sm:text-sm transition">
+              <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ الماتيريال
+            </button>
+          </form>
+
+          <div id="docMaterialsList" class="grid sm:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- 2. إدارة التكليفات وتعديل وحفظ تسليمات الطلاب -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-black text-sm sm:text-base text-[#061021] flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square text-emerald-600"></i>
+              <span>التكليفات (Tasks) وتعديل وحفظ درجات الطلاب</span>
+            </h3>
+            <span id="docTaskBadge" class="text-xs font-extrabold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full">0</span>
+          </div>
+
+          <form onsubmit="saveTask(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <input type="hidden" id="editTaskIdx" value="-1" />
+            <input type="text" id="taskTitle" required placeholder="عنوان التكليف (Task)" class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm" />
+            <input type="date" id="taskDue" required class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm" />
+            <input type="number" id="taskMax" required min="1" max="100" value="10" placeholder="الدرجة العظمى" class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm" />
+            <button type="submit" id="taskSaveBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl py-2.5 text-xs sm:text-sm transition">
+              <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ التكليف
+            </button>
+          </form>
+
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-600">التكليف:</span>
+              <select id="docTaskSelect" onchange="renderSubmissions()" class="p-2.5 border border-slate-300 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-50 text-[#061021]"></select>
+            </div>
+            <button type="button" onclick="editSelectedTask()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-4 py-2 rounded-xl text-xs font-extrabold transition">
+              <i class="fa-solid fa-pen ml-1"></i> تعديل التكليف
             </button>
           </div>
-        </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right">
+              <thead class="bg-slate-50 text-xs text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="p-3">الكود</th>
+                  <th class="p-3">اسم الطالب</th>
+                  <th class="p-3">الحالة</th>
+                  <th class="p-3">الملف / الرابط</th>
+                  <th class="p-3 text-center">الدرجة</th>
+                  <th class="p-3 text-center">حفظ</th>
+                </tr>
+              </thead>
+              <tbody id="docSubmissionsBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
       </div>
-
-      <p id="coverSubtitle" class="text-xs text-white/80 mt-6 relative z-10"></p>
-    </section>
-
-    <!-- 1. إدارة الماتيريال (إضافة / تعديل / حفظ / حذف) -->
-    <section class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 space-y-5">
-      <div class="flex justify-between items-center">
-        <h3 class="font-black text-base text-[#061021] flex items-center gap-2">
-          <i class="fa-solid fa-folder-plus text-amber-600"></i>
-          <span>الماتيريال والمحاضرات</span>
-        </h3>
-        <span id="docMatBadge" class="text-xs font-extrabold bg-amber-50 text-amber-800 px-3 py-1 rounded-full">0</span>
-      </div>
-
-      <form onsubmit="saveMaterial(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-        <input type="hidden" id="editMatIdx" value="-1" />
-        <input type="text" id="matTitle" required placeholder="عنوان المحاضرة أو الماتيريال" class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm" />
-        <select id="matType" class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-bold">
-          <option value="PDF">PDF</option>
-          <option value="Slides">Slides</option>
-          <option value="Link">Link</option>
-        </select>
-        <input type="url" id="matUrl" required placeholder="رابط الملف (https://...)" dir="ltr" class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs text-left" />
-        <button type="submit" id="matSaveBtn" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold rounded-xl py-2.5 text-xs sm:text-sm transition">
-          <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ الماتيريال
-        </button>
-      </form>
-
-      <div id="docMaterialsList" class="grid md:grid-cols-2 gap-3"></div>
-    </section>
-
-    <!-- 2. إدارة التكليفات وتعديل وحفظ تسليمات الطلاب -->
-    <section class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 space-y-5">
-      <h3 class="font-black text-base text-[#061021] flex items-center gap-2">
-        <i class="fa-solid fa-pen-to-square text-emerald-600"></i>
-        <span>التكليفات (Tasks) وتعديل وحفظ درجات الطلاب</span>
-      </h3>
-
-      <form onsubmit="saveTask(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-        <input type="hidden" id="editTaskIdx" value="-1" />
-        <input type="text" id="taskTitle" required placeholder="عنوان التكليف (Task)" class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm" />
-        <input type="date" id="taskDue" required class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm" />
-        <input type="number" id="taskMax" required min="1" max="100" value="10" placeholder="الدرجة العظمى" class="p-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm" />
-        <button type="submit" id="taskSaveBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl py-2.5 text-xs sm:text-sm transition">
-          <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ التكليف
-        </button>
-      </form>
-
-      <div class="flex flex-wrap justify-between items-center gap-3">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-bold text-slate-600">التكليف:</span>
-          <select id="docTaskSelect" onchange="renderSubmissions()" class="p-2.5 border border-slate-300 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-50 text-[#061021]"></select>
-        </div>
-        <button type="button" onclick="editSelectedTask()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-4 py-2 rounded-xl text-xs font-extrabold transition">
-          <i class="fa-solid fa-pen ml-1"></i> تعديل التكليف
-        </button>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm text-right">
-          <thead class="bg-slate-50 text-xs text-slate-600 border-b border-slate-200">
-            <tr>
-              <th class="p-3">الكود</th>
-              <th class="p-3">اسم الطالب</th>
-              <th class="p-3">الحالة</th>
-              <th class="p-3">رابط التسليم</th>
-              <th class="p-3 text-center">الدرجة</th>
-              <th class="p-3 text-center">حفظ</th>
-            </tr>
-          </thead>
-          <tbody id="docSubmissionsBody" class="divide-y divide-slate-100"></tbody>
-        </table>
-      </div>
-    </section>
+    </div>
 
   </main>
 
@@ -163,8 +236,8 @@
         title: 'نظم تخطيط موارد المؤسسات (ERP)',
         teacher: 'أ.د/ محمود سامي عبد الرحمن • شعبة نظم معلومات الأعمال',
         classCode: 'fa-erp-401',
-        subtitle: 'الفصل الدراسي الأول 2026 / 2027 • مقر المعهد بالعبور',
-        bg: 'linear-gradient(120deg, #061021 0%, #163a6d 60%, #b45309 100%)',
+        subtitle: 'الفصل الدراسي الأول 2026 / 2027 • مقر العبور',
+        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80',
         materials: [
           { title: 'Lecture 01: مقدمة في أنظمة ERP والعمليات المتكاملة', type: 'PDF', url: 'https://example.com/erp-lec1.pdf', date: '10/11/2026' },
           { title: 'Lecture 02: دورة المشتريات والمخازن والحسابات', type: 'Slides', url: 'https://example.com/erp-lec2.pptx', date: '17/11/2026' }
@@ -175,9 +248,9 @@
             due: '2026-12-22',
             max: 10,
             submissions: [
-              { code: '620230140', name: 'احمد عبدالحميد محمد سيف النصر', status: 'تم التسليم', url: 'https://drive.google.com/erp-t1', score: 9 },
-              { code: '620230188', name: 'سارة محمود عبد العزيز', status: 'تم التسليم', url: 'https://drive.google.com/sara-t1', score: 10 },
-              { code: '620230215', name: 'عمر طارق إبراهيم', status: 'لم يُسلّم', url: '-', score: 0 }
+              { code: '620230140', name: 'احمد عبدالحميد محمد سيف النصر', status: 'تم التسليم', fileOrLink: 'ERP_Purchase_Cycle.pdf', score: 9 },
+              { code: '620230188', name: 'سارة محمود عبد العزيز', status: 'تم التسليم', fileOrLink: 'Sara_Task1.zip', score: 10 },
+              { code: '620230215', name: 'عمر طارق إبراهيم', status: 'لم يُسلّم', fileOrLink: '-', score: 0 }
             ]
           },
           {
@@ -185,8 +258,8 @@
             due: '2026-12-28',
             max: 15,
             submissions: [
-              { code: '620230140', name: 'احمد عبدالحميد محمد سيف النصر', status: 'لم يُسلّم', url: '-', score: 0 },
-              { code: '620230188', name: 'سارة محمود عبد العزيز', status: 'لم يُسلّم', url: '-', score: 0 }
+              { code: '620230140', name: 'احمد عبدالحميد محمد سيف النصر', status: 'لم يُسلّم', fileOrLink: '-', score: 0 },
+              { code: '620230188', name: 'سارة محمود عبد العزيز', status: 'لم يُسلّم', fileOrLink: '-', score: 0 }
             ]
           }
         ]
@@ -197,7 +270,7 @@
         teacher: 'أ.د/ محمود سامي عبد الرحمن • شعبة علوم الحاسب',
         classCode: 'fa-cs-302',
         subtitle: 'الفصل الدراسي الأول 2026 / 2027 • معامل الحاسب',
-        bg: 'linear-gradient(120deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%)',
+        image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
         materials: [
           { title: 'Lecture 01: Agile Methodology & UML Modeling', type: 'PDF', url: 'https://example.com/cs-lec1.pdf', date: '11/11/2026' }
         ],
@@ -207,7 +280,7 @@
             due: '2026-12-24',
             max: 10,
             submissions: [
-              { code: '620240301', name: 'كريم وليد مصطفى', status: 'تم التسليم', url: 'https://github.com/karim/uml', score: 10 }
+              { code: '620240301', name: 'كريم وليد مصطفى', status: 'تم التسليم', fileOrLink: 'UML_Diagrams.pdf', score: 10 }
             ]
           }
         ]
@@ -218,7 +291,7 @@
         teacher: 'أ.د/ محمود سامي عبد الرحمن • نظم المعلومات',
         classCode: 'fa-mis-205',
         subtitle: 'الفصل الدراسي الأول 2026 / 2027 • قاعات التدريس',
-        bg: 'linear-gradient(120deg, #064e3b 0%, #0f766e 60%, #1d4ed8 100%)',
+        image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
         materials: [
           { title: 'Lecture 01: System Analysis & ERD Design', type: 'Link', url: 'https://example.com/mis-lec1', date: '12/11/2026' }
         ],
@@ -228,7 +301,7 @@
             due: '2026-12-25',
             max: 10,
             submissions: [
-              { code: '620260012', name: 'آية خالد عبد الله', status: 'لم يُسلّم', url: '-', score: 0 }
+              { code: '620260012', name: 'آية خالد عبد الله', status: 'لم يُسلّم', fileOrLink: '-', score: 0 }
             ]
           }
         ]
@@ -237,10 +310,20 @@
 
     function selectRoom(code) {
       activeRoom = code;
-      document.querySelectorAll('.room-pill').forEach(p => {
-        p.className = 'room-pill px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50';
+      document.querySelectorAll('.course-item').forEach(btn => {
+        btn.className = 'course-item w-full text-right p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-[#061021] transition flex items-center justify-between';
+        const sub = btn.querySelector('span.font-mono');
+        if (sub) sub.className = 'block font-mono text-[11px] text-slate-500 font-bold';
+        const icon = btn.querySelector('i');
+        if (icon) icon.className = 'fa-solid fa-chevron-left text-slate-400 text-xs';
       });
-      document.getElementById('pill-' + code).className = 'room-pill px-4 py-2 rounded-full text-xs font-black bg-[#061021] text-amber-400 shadow';
+
+      const activeBtn = document.getElementById('course-' + code);
+      activeBtn.className = 'course-item w-full text-right p-4 rounded-2xl border-2 border-[#061021] bg-[#061021] text-white shadow transition flex items-center justify-between';
+      const activeSub = activeBtn.querySelector('span.font-mono');
+      if (activeSub) activeSub.className = 'block font-mono text-[11px] text-amber-400 font-bold';
+      const activeIcon = activeBtn.querySelector('i');
+      if (activeIcon) activeIcon.className = 'fa-solid fa-chevron-left text-amber-400 text-xs';
 
       resetMatForm();
       resetTaskForm();
@@ -251,20 +334,20 @@
 
     function renderCoverAndMaterials() {
       const r = rooms[activeRoom];
-      document.getElementById('roomCover').style.background = r.bg;
+      document.getElementById('coverBgLayer').style.backgroundImage = `url('${r.image}')`;
       document.getElementById('coverCodeTag').textContent = r.code;
       document.getElementById('coverTitle').textContent = r.title;
       document.getElementById('coverTeacher').textContent = r.teacher;
       document.getElementById('coverClassCode').textContent = r.classCode;
       document.getElementById('coverSubtitle').textContent = r.subtitle;
 
-      document.getElementById('docMatBadge').textContent = r.materials.length;
+      document.getElementById('docMatBadge').textContent = r.materials.length + ' ملفات';
       const box = document.getElementById('docMaterialsList');
       box.innerHTML = '';
 
       r.materials.forEach((m, idx) => {
         box.innerHTML += `
-          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2">
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2.5">
             <div>
               <div class="flex justify-between items-center text-[11px] mb-1">
                 <span class="font-extrabold px-2 py-0.5 rounded bg-blue-100 text-blue-800">${m.type}</span>
@@ -330,6 +413,7 @@
     function populateTaskSelect() {
       const sel = document.getElementById('docTaskSelect');
       const tasks = rooms[activeRoom].tasks || [];
+      document.getElementById('docTaskBadge').textContent = tasks.length + ' تكليفات';
       sel.innerHTML = '';
       tasks.forEach((t, i) => {
         sel.innerHTML += `<option value="${i}">${t.title} (${t.due})</option>`;
@@ -373,8 +457,8 @@
           due,
           max,
           submissions: [
-            { code: '620230140', name: 'احمد عبدالحميد محمد سيف النصر', status: 'لم يُسلّم', url: '-', score: 0 },
-            { code: '620230188', name: 'سارة محمود عبد العزيز', status: 'لم يُسلّم', url: '-', score: 0 }
+            { code: '620230140', name: 'احمد عبدالحميد محمد سيف النصر', status: 'لم يُسلّم', fileOrLink: '-', score: 0 },
+            { code: '620230188', name: 'سارة محمود عبد العزيز', status: 'لم يُسلّم', fileOrLink: '-', score: 0 }
           ]
         });
         alert('تم حفظ التكليف الجديد.');
@@ -401,9 +485,7 @@
             <td class="p-3">
               <span class="px-2.5 py-1 rounded-full text-xs font-bold ${done ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">${s.status}</span>
             </td>
-            <td class="p-3 text-xs">
-              ${done ? `<a href="${s.url}" target="_blank" class="font-mono text-blue-700 hover:underline" dir="ltr">${s.url}</a>` : '<span class="text-slate-400">-</span>'}
-            </td>
+            <td class="p-3 text-xs font-mono text-slate-600" dir="ltr">${s.fileOrLink}</td>
             <td class="p-3 text-center">
               <input type="number" min="0" max="${task.max}" value="${s.score}" id="sc-${idx}-${sIdx}" class="w-16 p-1.5 border border-slate-300 rounded-xl text-center font-bold text-xs" />
               <span class="text-xs text-slate-400">/ ${task.max}</span>
