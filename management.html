@@ -24,7 +24,11 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="academic-monitoring.html" class="bg-amber-400 hover:bg-amber-300 text-[#061021] px-3.5 py-2 rounded-xl text-xs font-black transition flex items-center gap-1.5">
+          <i class="fa-solid fa-eye"></i>
+          <span>متابعة العمليات الدراسية</span>
+        </a>
         <div class="hidden sm:block text-left bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
           <span class="block text-[10px] text-slate-400">الحساب الإداري</span>
           <span class="text-xs font-mono text-amber-400 font-bold" dir="ltr">management@fa-hists.edu.eg</span>
@@ -76,11 +80,8 @@
 
   <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6 animate-fade-up flex-1">
 
-    <!-- =========================================================
-         التاب 1: شئون الطلاب
-         ========================================================= -->
+    <!-- 1. شئون الطلاب -->
     <section id="tab-student-affairs" class="admin-tab-content space-y-6">
-
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="modern-card p-5">
           <div class="flex justify-between items-center">
@@ -184,14 +185,10 @@
           </table>
         </div>
       </div>
-
     </section>
 
-    <!-- =========================================================
-         التاب 2: الخزنة والحسابات
-         ========================================================= -->
+    <!-- 2. الخزنة والحسابات -->
     <section id="tab-treasury" class="admin-tab-content hidden space-y-6">
-
       <div class="grid sm:grid-cols-3 gap-4">
         <div class="modern-card p-5">
           <p class="text-xs text-slate-500 font-bold">إجمالي المتحصلات بالخزنة</p>
@@ -240,14 +237,10 @@
           </table>
         </div>
       </div>
-
     </section>
 
-    <!-- =========================================================
-         التاب 3: الطلاب الوافدين
-         ========================================================= -->
+    <!-- 3. الطلاب الوافدين -->
     <section id="tab-international" class="admin-tab-content hidden space-y-6">
-
       <div class="grid sm:grid-cols-3 gap-4">
         <div class="modern-card p-5">
           <p class="text-xs text-slate-500 font-bold">إجمالي الطلاب الوافدين المقيدين</p>
@@ -301,14 +294,10 @@
           </table>
         </div>
       </div>
-
     </section>
 
-    <!-- =========================================================
-         التاب 4: وحدة الخريجين
-         ========================================================= -->
+    <!-- 4. وحدة الخريجين -->
     <section id="tab-alumni" class="admin-tab-content hidden space-y-6">
-
       <div class="grid sm:grid-cols-3 gap-4">
         <div class="modern-card p-5">
           <p class="text-xs text-slate-500 font-bold">الخريجون المسجلون بالوحدة</p>
@@ -324,7 +313,6 @@
         </div>
       </div>
 
-      <!-- إضافة خريج / تحديث بيانات توظيف -->
       <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
         <h2 class="text-base sm:text-lg font-extrabold text-[#061021] mb-4">
           <i class="fa-solid fa-user-graduate text-amber-600 ml-2"></i>
@@ -346,7 +334,6 @@
         </form>
       </div>
 
-      <!-- سجل الخريجين -->
       <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
         <h2 class="text-base sm:text-lg font-extrabold text-[#061021] mb-4">سجل خريجي المعهد ومتابعة التوظيف</h2>
         <div class="overflow-x-auto">
@@ -365,14 +352,10 @@
           </table>
         </div>
       </div>
-
     </section>
 
-    <!-- =========================================================
-         التاب 5: المتخلفين عن المقررات (مواد التخلف / الإعادة)
-         ========================================================= -->
+    <!-- 5. المتخلفين عن المقررات -->
     <section id="tab-backlog" class="admin-tab-content hidden space-y-6">
-
       <div class="grid sm:grid-cols-3 gap-4">
         <div class="modern-card p-5">
           <p class="text-xs text-slate-500 font-bold">إجمالي حالات التخلف عن المقررات</p>
@@ -388,7 +371,6 @@
         </div>
       </div>
 
-      <!-- إضافة طالب متخلف عن مقرر -->
       <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
         <h2 class="text-base sm:text-lg font-extrabold text-[#061021] mb-4">
           <i class="fa-solid fa-file-circle-exclamation text-red-600 ml-2"></i>
@@ -409,7 +391,6 @@
         </form>
       </div>
 
-      <!-- جدول الطلاب المتخلفين عن المقررات -->
       <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
         <h2 class="text-base sm:text-lg font-extrabold text-[#061021] mb-4">كشف الطلاب المتخلفين عن المقررات وحالة الاعتماد</h2>
         <div class="overflow-x-auto">
@@ -428,7 +409,6 @@
           </table>
         </div>
       </div>
-
     </section>
 
   </main>
@@ -438,7 +418,6 @@
   </footer>
 
   <script>
-    // التبديل بين التابات الخمس
     function switchAdminTab(tabId, btn) {
       document.querySelectorAll('.admin-tab-content').forEach(sec => sec.classList.add('hidden'));
       document.getElementById('tab-' + tabId).classList.remove('hidden');
@@ -454,9 +433,6 @@
       }
     }
 
-    // =========================================================
-    // 1. شئون الطلاب
-    // =========================================================
     const affairsRequests = [
       { id: '#REQ-204', student: 'ياسمين علاء الدين محمد', info: 'BIS - الفرقة الثالثة', type: 'إفادة قيد دراسي', status: 'قيد المراجعة' },
       { id: '#REQ-205', student: 'حسام الدين طارق سعيد', info: 'CS - الفرقة الرابعة', type: 'اعتماد تدريب ميداني', status: 'قيد المراجعة' },
@@ -517,9 +493,6 @@
       renderAffairsRequests();
     }
 
-    // =========================================================
-    // 2. الخزنة والحسابات
-    // =========================================================
     const receipts = [
       { recNo: 'REC-9101', code: '620230412', name: 'ندى مصطفى كمال', paid: 14500, due: 0, state: 'خالص' },
       { recNo: 'REC-9102', code: '620240189', name: 'إبراهيم عادل حسن', paid: 9000, due: 5500, state: 'قسط متبقي' },
@@ -566,9 +539,6 @@
       e.target.reset();
     }
 
-    // =========================================================
-    // 3. الطلاب الوافدين
-    // =========================================================
     const intlStudents = [
       { fileNo: 'INT-2026-101', name: 'فهد عبد الرحمن السبيعي', country: 'السعودية', dept: 'نظم معلومات الأعمال (BIS)', status: 'مقيد وسارية الإقامة' },
       { fileNo: 'INT-2026-102', name: 'ملاك زياد الحسن', country: 'الأردن', dept: 'علوم الحاسب (CS)', status: 'مقيدة وسارية الإقامة' },
@@ -622,9 +592,6 @@
       alert('تم إصدار خطاب القيد والإقامة للطالب الوافد: ' + intlStudents[idx].name);
     }
 
-    // =========================================================
-    // 4. وحدة الخريجين
-    // =========================================================
     const alumniRecords = [
       { memberNo: 'ALM-2024-018', name: 'عمر خالد عبد المنعم', dept: 'نظم معلومات الأعمال (BIS)', year: '2024', job: 'محلل بيانات — شركة تكنولوجيا مالية' },
       { memberNo: 'ALM-2025-042', name: 'سلمى هشام فؤاد', dept: 'علوم الحاسب (CS)', year: '2025', job: 'مهندسة برمجيات — شركة برمجيات' },
@@ -676,9 +643,6 @@
       alert('تم إصدار إفادة التخرج وعضوية رابطة الخريجين لـ: ' + alumniRecords[idx].name);
     }
 
-    // =========================================================
-    // 5. المتخلفين عن المقررات
-    // =========================================================
     const backlogRecords = [
       { code: '620230518', name: 'زياد طارق محمود', course: 'BIS302 — تحليل وتصميم النظم', reason: 'رسوب سابق (إعادة مقرر)', status: 'معتمد للإعادة' },
       { code: '620240290', name: 'مروة سعيد عبد الله', course: 'CS204 — هياكل البيانات', reason: 'تغيب بعذر مقبول', status: 'قيد المراجعة' },
@@ -740,7 +704,6 @@
       renderBacklog();
     }
 
-    // التشغيل الأولي لجميع الجداول
     renderAffairsRequests();
     renderTreasury();
     renderIntlStudents();
