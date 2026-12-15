@@ -36,15 +36,21 @@
   <!-- Hero Section -->
   <section class="hero-mesh text-white py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4 animate-fade-up">
-      <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-amber-300 px-4 py-1.5 rounded-full text-xs font-bold">
-        <i class="fa-solid fa-briefcase"></i>
-        <span>Careers & Open Positions • HITS</span>
-      </span>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-amber-300 px-4 py-1.5 rounded-full text-xs font-bold">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Careers & Open Positions • HITS</span>
+        </span>
+        <span class="text-xs font-extrabold bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-3.5 py-1 rounded-full">
+          التقديم متاح إلكترونياً
+        </span>
+      </div>
+
       <h1 class="text-3xl sm:text-4xl font-black leading-tight">
         الوظائف <span class="text-amber-400">المتاحة</span> والفرص الوظيفية بالمعهد
       </h1>
       <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl">
-        تصفح الفرص الوظيفية الشاغرة في المجالات الأكاديمية، التقنية والمعامل، والإدارية، وقدّم سيرتك الذاتية مباشرة.
+        تصفح الفرص الوظيفية الشاغرة في المجالات الأكاديمية، التقنية والمعامل، والإدارية، واستكمل استمارة التوظيف وأرفق سيرتك الذاتية مباشرة.
       </p>
     </div>
   </section>
@@ -53,39 +59,163 @@
 
     <!-- فلاتر الوظائف -->
     <div class="flex flex-wrap justify-between items-center gap-4">
-      <h2 class="text-xl font-black text-[#061021]">الوظائف المعلنة حالياً</h2>
+      <div>
+        <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Open Vacancies</span>
+        <h2 class="text-xl sm:text-2xl font-black text-[#061021] mt-0.5">الوظائف المعلنة حالياً</h2>
+      </div>
       <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="filterJobs('ALL', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-black bg-[#061021] text-amber-400">الكل</button>
-        <button type="button" onclick="filterJobs('أكاديمي', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">أكاديمي</button>
-        <button type="button" onclick="filterJobs('تقني', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">تقني ومعامل</button>
-        <button type="button" onclick="filterJobs('إداري', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">إداري</button>
+        <button type="button" onclick="filterJobs('ALL', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-black bg-[#061021] text-amber-400 shadow">الكل</button>
+        <button type="button" onclick="filterJobs('أكاديمي', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">أكاديمي</button>
+        <button type="button" onclick="filterJobs('تقني', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">تقني ومعامل</button>
+        <button type="button" onclick="filterJobs('إداري', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">إداري</button>
       </div>
     </div>
 
     <!-- قائمة الوظائف -->
     <div id="jobsListContainer" class="grid md:grid-cols-2 gap-5"></div>
 
-    <!-- نموذج التقديم على وظيفة -->
-    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
-      <h2 class="text-base font-black text-[#061021] mb-4 flex items-center gap-2">
-        <i class="fa-solid fa-paper-plane text-amber-600"></i>
-        <span>التقديم على وظيفة متاحة</span>
-      </h2>
-      <form onsubmit="submitJobApplication(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <input type="text" id="appName" required placeholder="اسم المتقدم" class="p-3 border border-slate-300 rounded-xl text-sm" />
-        <input type="email" id="appEmail" required placeholder="البريد الإلكتروني" dir="ltr" class="p-3 border border-slate-300 rounded-xl text-sm text-left" />
-        <select id="appJobTitle" class="p-3 border border-slate-300 rounded-xl text-sm font-bold bg-slate-50"></select>
-        <label class="flex items-center justify-between gap-2 p-3 border border-dashed border-amber-500 bg-amber-50/40 rounded-xl cursor-pointer text-xs font-bold text-slate-700">
-          <span id="cvFileLabel" class="truncate"><i class="fa-solid fa-file-pdf text-amber-600 ml-1"></i> إرفاق السيرة الذاتية (CV)</span>
-          <span class="bg-[#061021] text-amber-400 px-2 py-0.5 rounded text-[11px] shrink-0">ملف</span>
-          <input type="file" id="appCvFile" required onchange="updateCvLabel(this)" class="hidden" />
-        </label>
-        <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
-          <button type="submit" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold px-7 py-3 rounded-xl text-sm transition">
-            إرسال طلب التوظيف
-          </button>
+    <!-- استمارة التقديم على وظيفة احترافية بالبيانات الكاملة -->
+    <section id="jobApplySection" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-[#061021] text-white px-6 py-5 flex flex-wrap justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-400 text-[#061021] flex items-center justify-center text-lg font-black shrink-0">
+            <i class="fa-solid fa-id-badge"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-black">استمارة التقديم على وظيفة بالمعهد</h2>
+            <p class="text-xs text-slate-300">يرجى إدخال بياناتك الشخصية والأكاديمية والمهنية وإرفاق السيرة الذاتية</p>
+          </div>
         </div>
-      </form>
+        <span class="text-xs font-mono font-bold bg-white/10 text-amber-300 px-3.5 py-1.5 rounded-xl">
+          HR Portal • HITS
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- رسالة تأكيد بعد إرسال طلب التوظيف -->
+        <div id="jobSuccessBox" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold flex items-start gap-3">
+          <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5 shrink-0"></i>
+          <div id="jobSuccessText"></div>
+        </div>
+
+        <form onsubmit="submitJobApplication(event)" class="space-y-6">
+          <!-- أولاً: البيانات الشخصية والتواصل -->
+          <div class="space-y-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-amber-700 border-b border-slate-100 pb-2">
+              <i class="fa-solid fa-user ml-1.5"></i> البيانات الشخصية والتواصل
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label for="appName" class="block text-xs font-extrabold text-slate-700 mb-1.5">الاسم الرباعي <span class="text-red-500">*</span></label>
+                <input type="text" id="appName" required placeholder="مثال: أحمد محمد علي حسن" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+
+              <div>
+                <label for="appPhone" class="block text-xs font-extrabold text-slate-700 mb-1.5">رقم الهاتف / واتساب <span class="text-red-500">*</span></label>
+                <input type="tel" id="appPhone" required placeholder="01xxxxxxxxx" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+
+              <div>
+                <label for="appEmail" class="block text-xs font-extrabold text-slate-700 mb-1.5">البريد الإلكتروني <span class="text-red-500">*</span></label>
+                <input type="email" id="appEmail" required placeholder="name@example.com" dir="ltr" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm text-left focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+
+              <div>
+                <label for="appCity" class="block text-xs font-extrabold text-slate-700 mb-1.5">محل الإقامة / المدينة <span class="text-red-500">*</span></label>
+                <input type="text" id="appCity" required placeholder="مثال: مصر الجديدة / العبور" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ثانياً: المؤهل العلمي والخبرة العملية -->
+          <div class="space-y-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-blue-700 border-b border-slate-100 pb-2">
+              <i class="fa-solid fa-graduation-cap ml-1.5"></i> المؤهل العلمي والخبرة العملية
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label for="appQualification" class="block text-xs font-extrabold text-slate-700 mb-1.5">المؤهل العلمي الأعلى <span class="text-red-500">*</span></label>
+                <select id="appQualification" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:bg-white focus:border-[#061021] outline-none transition">
+                  <option>بكالوريوس / ليسانس</option>
+                  <option>دبلوم دراسات عليا</option>
+                  <option>ماجستير</option>
+                  <option>دكتوراه</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="appMajor" class="block text-xs font-extrabold text-slate-700 mb-1.5">التخصص والجامعة <span class="text-red-500">*</span></label>
+                <input type="text" id="appMajor" required placeholder="مثال: نظم معلومات الأعمال" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+
+              <div>
+                <label for="appExperience" class="block text-xs font-extrabold text-slate-700 mb-1.5">سنوات الخبرة <span class="text-red-500">*</span></label>
+                <select id="appExperience" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:bg-white focus:border-[#061021] outline-none transition">
+                  <option>حديث التخرج (0 - 1 سنة)</option>
+                  <option>1 - 3 سنوات</option>
+                  <option>3 - 5 سنوات</option>
+                  <option>أكثر من 5 سنوات</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="appCurrentRole" class="block text-xs font-extrabold text-slate-700 mb-1.5">المسمى الوظيفي الحالي / السابق</label>
+                <input type="text" id="appCurrentRole" placeholder="مثال: مهندس دعم فني / محاسب" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ثالثاً: الوظيفة المستهدفة والسيرة الذاتية -->
+          <div class="space-y-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-emerald-700 border-b border-slate-100 pb-2">
+              <i class="fa-solid fa-file-arrow-up ml-1.5"></i> بيانات الوظيفة والمرفقات
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label for="appJobTitle" class="block text-xs font-extrabold text-slate-700 mb-1.5">الوظيفة المتقدم إليها <span class="text-red-500">*</span></label>
+                <select id="appJobTitle" onchange="syncJobSummary()" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-extrabold text-[#061021] focus:bg-white focus:border-[#061021] outline-none transition"></select>
+              </div>
+
+              <div>
+                <label for="appAvailability" class="block text-xs font-extrabold text-slate-700 mb-1.5">موعد الجاهزية للعمل</label>
+                <select id="appAvailability" onchange="syncJobSummary()" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:bg-white focus:border-[#061021] outline-none transition">
+                  <option>فوراً</option>
+                  <option>خلال أسبوعين</option>
+                  <option>خلال شهر</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">السيرة الذاتية (CV - PDF / DOCX) <span class="text-red-500">*</span></label>
+                <label class="flex items-center justify-between gap-2 w-full p-3 border border-dashed border-amber-500 bg-amber-50/40 hover:bg-amber-50 rounded-xl cursor-pointer text-xs font-bold text-slate-700 transition">
+                  <span id="cvFileLabel" class="truncate"><i class="fa-solid fa-file-pdf text-amber-600 ml-1"></i> اختر ملف السيرة الذاتية</span>
+                  <span class="bg-[#061021] text-amber-400 px-2.5 py-1 rounded-lg text-[11px] font-extrabold shrink-0">استعراض</span>
+                  <input type="file" id="appCvFile" accept=".pdf,.doc,.docx" required onchange="updateCvLabel(this)" class="hidden" />
+                </label>
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label for="appCoverNote" class="block text-xs font-extrabold text-slate-700 mb-1.5">نبذة مختصرة عن مهاراتك وخبراتك (اختياري)</label>
+                <textarea id="appCoverNote" rows="2" placeholder="اكتب ملخصاً عن خبراتك أو روابط أعمالك السابقة..." class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-[#061021] outline-none transition"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- شريط ملخص وزر الإرسال -->
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap justify-between items-center gap-4">
+            <div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-2xl">
+              الوظيفة المختارة: <strong id="jobSummaryTitle" class="text-[#061021]">مدرس مساعد / مدرس نظم معلومات الأعمال (BIS)</strong>
+              <span class="mx-2 text-slate-300">|</span>
+              الجاهزية: <strong id="jobSummaryAvail" class="text-amber-700">فوراً</strong>
+            </div>
+
+            <button type="submit" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-black px-8 py-3.5 rounded-2xl text-sm shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>إرسال طلب التوظيف</span>
+            </button>
+          </div>
+        </form>
+      </div>
     </section>
 
   </main>
@@ -121,14 +251,20 @@
       jobsData.forEach(j => {
         sel.innerHTML += `<option value="${j.title}">${j.title}</option>`;
       });
+      syncJobSummary();
+    }
+
+    function syncJobSummary() {
+      document.getElementById('jobSummaryTitle').textContent = document.getElementById('appJobTitle').value;
+      document.getElementById('jobSummaryAvail').textContent = document.getElementById('appAvailability').value;
     }
 
     function filterJobs(cat, btn) {
       currentFilter = cat;
       document.querySelectorAll('.job-flt').forEach(b => {
-        b.className = 'job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200';
+        b.className = 'job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50';
       });
-      if (btn) btn.className = 'job-flt px-4 py-2 rounded-xl text-xs font-black bg-[#061021] text-amber-400';
+      if (btn) btn.className = 'job-flt px-4 py-2 rounded-xl text-xs font-black bg-[#061021] text-amber-400 shadow';
       renderJobs();
     }
 
@@ -148,7 +284,7 @@
                 <h3 class="text-base font-black text-[#061021]">${j.title}</h3>
                 <p class="text-xs text-slate-600 leading-relaxed">${j.desc}</p>
               </div>
-              <button type="button" onclick="selectJobForApply('${j.title}')" class="self-start bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold px-4 py-2 rounded-xl text-xs transition">
+              <button type="button" onclick="selectJobForApply('${j.title}')" class="self-start bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold px-4 py-2.5 rounded-xl text-xs transition">
                 التقديم على هذه الوظيفة
               </button>
             </div>
@@ -158,24 +294,43 @@
 
     function selectJobForApply(title) {
       document.getElementById('appJobTitle').value = title;
+      syncJobSummary();
+      document.getElementById('jobApplySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
       document.getElementById('appName').focus();
     }
 
     function updateCvLabel(input) {
       const lbl = document.getElementById('cvFileLabel');
       if (input.files && input.files.length) {
-        lbl.innerHTML = `<i class="fa-solid fa-file-check text-emerald-600 ml-1"></i> ${input.files[0].name}`;
+        const f = input.files[0];
+        const kb = (f.size / 1024).toFixed(1);
+        lbl.innerHTML = `<i class="fa-solid fa-file-check text-emerald-600 ml-1"></i> ${f.name} (${kb} KB)`;
+      } else {
+        lbl.innerHTML = `<i class="fa-solid fa-file-pdf text-amber-600 ml-1"></i> اختر ملف السيرة الذاتية`;
       }
     }
 
     function submitJobApplication(e) {
       e.preventDefault();
-      const name = document.getElementById('appName').value;
+      const name = document.getElementById('appName').value.trim();
+      const phone = document.getElementById('appPhone').value.trim();
+      const email = document.getElementById('appEmail').value.trim();
+      const major = document.getElementById('appMajor').value.trim();
       const job = document.getElementById('appJobTitle').value;
       const cv = document.getElementById('appCvFile').files[0]?.name || 'CV';
-      alert(`تم إرسال طلب التوظيف لـ "${name}" على (${job}) ومرفق (${cv}).`);
+
+      const box = document.getElementById('jobSuccessBox');
+      const txt = document.getElementById('jobSuccessText');
+      txt.innerHTML = `
+        تم استلام طلب التوظيف بنجاح من <strong>${name}</strong> (${major}) لوظيفة <strong>${job}</strong> ومرفق السيرة الذاتية (<span dir="ltr">${cv}</span>).<br/>
+        <span class="text-xs text-emerald-800">سيتم مراجعة ملفك والتواصل معك عبر الهاتف (${phone}) أو البريد الإلكتروني (${email}).</span>
+      `;
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
       e.target.reset();
-      document.getElementById('cvFileLabel').innerHTML = `<i class="fa-solid fa-file-pdf text-amber-600 ml-1"></i> إرفاق السيرة الذاتية (CV)`;
+      document.getElementById('cvFileLabel').innerHTML = `<i class="fa-solid fa-file-pdf text-amber-600 ml-1"></i> اختر ملف السيرة الذاتية`;
+      syncJobSummary();
     }
 
     initJobSelect();
