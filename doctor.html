@@ -13,7 +13,7 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- الهيدر الاحترافي مع اسم الدكتور وبريده -->
+  <!-- الهيدر الاحترافي مع اسم الدكتور وبريده ورابط كلاس روم الدكتور -->
   <header class="bg-[#061021] text-white shadow-lg border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap justify-between items-center gap-4">
       <div class="flex items-center gap-3.5">
@@ -25,7 +25,7 @@
       </div>
 
       <!-- بطاقة الدكتور -->
-      <div class="flex items-center gap-4 bg-white/5 border border-white/10 px-4 py-2.5 rounded-2xl">
+      <div class="flex flex-wrap items-center gap-3 bg-white/5 border border-white/10 px-4 py-2.5 rounded-2xl">
         <div class="w-10 h-10 rounded-xl bg-amber-400 text-[#061021] flex items-center justify-center font-black text-lg shrink-0">
           <i class="fa-solid fa-user-tie"></i>
         </div>
@@ -33,7 +33,14 @@
           <p class="font-extrabold text-sm text-white leading-tight">أ.د/ محمود سامي عبد الرحمن</p>
           <p class="text-[11px] text-slate-300 font-mono" dir="ltr">doctor@fa-hists.edu.eg</p>
         </div>
-        <div class="h-8 w-[1px] bg-white/15 mx-1 hidden sm:block"></div>
+
+        <a href="classroom-doctor.html" class="bg-amber-400 hover:bg-amber-300 text-[#061021] px-3.5 py-2 rounded-xl text-xs font-black shadow transition flex items-center gap-1.5">
+          <i class="fa-solid fa-chalkboard"></i>
+          <span>كلاس روم الدكتور</span>
+        </a>
+
+        <div class="h-8 w-[1px] bg-white/15 mx-0.5 hidden sm:block"></div>
+
         <div class="flex items-center gap-2">
           <a href="index.html" title="الموقع العام" class="text-xs text-slate-300 hover:text-amber-400 px-2 py-1 transition">
             <i class="fa-solid fa-globe"></i>
@@ -165,7 +172,6 @@
           </div>
         </form>
 
-        <!-- سجل الإيميلات المرسلة -->
         <div id="docEmailLog" class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs"></div>
       </div>
 
@@ -178,7 +184,6 @@
   </footer>
 
   <script>
-    // المقررات المسندة للدكتور
     const doctorSubjects = [
       {
         code: 'BIS401',
@@ -203,7 +208,6 @@
       }
     ];
 
-    // بيانات الطلاب موزعة على المواد والفرق
     const allStudents = [
       { id: '620230140', name: 'احمد عبدالحميد محمد سيف النصر', email: '620230140@fa-hists.edu.eg', subject: 'BIS401', year: '4', cw: 37, final: 54, selected: true },
       { id: '620230188', name: 'سارة محمود عبد العزيز', email: '620230188@fa-hists.edu.eg', subject: 'BIS401', year: '4', cw: 35, final: 49, selected: true },
@@ -231,7 +235,6 @@
       '4': 'الفرقة الرابعة'
     };
 
-    // حساب التقدير ولون الشارة تلقائياً
     function getGradeBadge(total) {
       if (total >= 90) return { letter: 'A+', cls: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
       if (total >= 85) return { letter: 'A',  cls: 'bg-emerald-100 text-emerald-700 border-emerald-200' };
@@ -243,7 +246,6 @@
       return { letter: 'F', cls: 'bg-red-100 text-red-800 border-red-200' };
     }
 
-    // 1. عرض بطاقات المواد
     function renderSubjects() {
       const grid = document.getElementById('subjectsGrid');
       grid.innerHTML = '';
@@ -270,7 +272,6 @@
       });
     }
 
-    // 2. عند الضغط على مادة معينة
     function selectSubject(code) {
       activeSubject = doctorSubjects.find(s => s.code === code);
       activeYear = null;
@@ -284,7 +285,6 @@
       renderYearButtons();
     }
 
-    // عرض أزرار الفرق المتاحة للمادة
     function renderYearButtons() {
       const container = document.getElementById('yearsButtons');
       container.innerHTML = '';
@@ -301,7 +301,6 @@
       });
     }
 
-    // 3. عند اختيار الفرقة
     function selectYear(yr) {
       activeYear = yr;
       renderYearButtons();
@@ -310,7 +309,6 @@
       renderStudentsTable();
     }
 
-    // عرض جدول الطلاب وحساب الدرجات والتقديرات
     function renderStudentsTable() {
       const tbody = document.getElementById('studentsTableBody');
       tbody.innerHTML = '';
@@ -352,7 +350,6 @@
       updateRecipientsSummary();
     }
 
-    // تحديث الدرجة والتقدير لحظياً دون فقدان التركيز (Focus) على خانة الإدخال
     function updateScore(realIndex, field, value) {
       let num = Number(value);
       const max = field === 'cw' ? 40 : 60;
@@ -402,7 +399,6 @@
       alert(`تم حفظ واعتماد درجات (${count}) طالب في مقرر "${activeSubject.name}" (${yearNames[activeYear]}) بنجاح.`);
     }
 
-    // إرسال إيميل من doctor@fa-hists.edu.eg للطلاب المحددين
     function sendEmailToStudents(e) {
       e.preventDefault();
       const recipients = allStudents.filter(st => st.subject === activeSubject.code && st.year === activeYear && st.selected);
@@ -430,7 +426,6 @@
       e.target.reset();
     }
 
-    // تشغيل العرض الأولي للمقررات
     renderSubjects();
   </script>
 </body>
