@@ -21,14 +21,14 @@
       inset: 0;
       background-size: cover;
       background-position: center;
-      opacity: 0.24;
+      opacity: 0.22;
       filter: brightness(0.45) contrast(1.1);
       z-index: 0;
     }
     .cover-dark-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(4, 9, 18, 0.88) 0%, rgba(10, 25, 47, 0.78) 60%, rgba(4, 9, 18, 0.92) 100%);
+      background: linear-gradient(135deg, rgba(4, 9, 18, 0.9) 0%, rgba(10, 25, 47, 0.8) 60%, rgba(4, 9, 18, 0.94) 100%);
       z-index: 1;
     }
     .cover-content {
@@ -64,17 +64,17 @@
 
   <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 animate-fade-up flex-1">
 
-    <!-- تخطيط بعمودين: المقررات تحت بعض على اليمين، والكفر على اليسار -->
+    <!-- تخطيط بعمودين: المقررات تحت بعض على اليمين، والكفر والماتيريال والتاسكات على اليسار -->
     <div class="grid lg:grid-cols-12 gap-6 items-start">
 
       <!-- القائمة اليمنى: المقررات تحت بعضها -->
-      <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-xs p-5 space-y-3">
+      <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-xs p-5 space-y-3 lg:sticky lg:top-6">
         <div class="border-b border-slate-100 pb-3 mb-2">
           <h2 class="font-black text-sm sm:text-base text-[#061021] flex items-center gap-2">
             <i class="fa-solid fa-layer-group text-amber-600"></i>
             <span>المقررات الدراسية</span>
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">اختر مقرراً لعرض الكفر الخاص به</p>
+          <p class="text-xs text-slate-500 mt-0.5">اختر مقرراً لعرض الماتيريال والتاسكات</p>
         </div>
 
         <div class="flex flex-col gap-2.5">
@@ -107,16 +107,17 @@
         </div>
       </aside>
 
-      <!-- الكفر الغامق مع اللوجو والكلام فوقه -->
-      <section class="lg:col-span-8">
-        <div id="roomCover" class="cover-wrapper rounded-3xl shadow-2xl text-white min-h-[320px] sm:min-h-[360px] p-6 sm:p-8 flex flex-col justify-between border border-slate-800">
+      <!-- العمود الأيسر: الكفر الغامق + الماتيريال + التاسكات ورفع الملف -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- الكفر الغامق مع اللوجو والكلام فوقه -->
+        <section id="roomCover" class="cover-wrapper rounded-3xl shadow-2xl text-white min-h-[250px] p-6 sm:p-8 flex flex-col justify-between border border-slate-800">
           <div id="coverBgLayer" class="cover-bg-layer"></div>
           <div class="cover-dark-overlay"></div>
 
-          <!-- الصف العلوي: اللوجو وكود الروم -->
           <div class="cover-content flex flex-wrap justify-between items-start gap-4">
             <div class="flex items-center gap-3.5">
-              <div class="w-16 h-16 rounded-2xl bg-white/95 p-2 shadow-lg flex items-center justify-center shrink-0">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/95 p-2 shadow-lg flex items-center justify-center shrink-0">
                 <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-full h-full object-contain" />
               </div>
               <div>
@@ -136,15 +137,77 @@
             </div>
           </div>
 
-          <!-- الكلام الرئيسي فوق الكفر -->
-          <div class="cover-content space-y-2 pt-10">
-            <h2 id="coverTitle" class="text-2xl sm:text-4xl font-black text-white leading-tight drop-shadow"></h2>
+          <div class="cover-content space-y-1.5 pt-8">
+            <h2 id="coverTitle" class="text-2xl sm:text-3xl font-black text-white leading-tight drop-shadow"></h2>
             <p id="coverTeacher" class="text-xs sm:text-sm text-amber-200/95 font-bold"></p>
             <p id="coverSubtitle" class="text-xs text-slate-300"></p>
           </div>
-        </div>
-      </section>
+        </section>
 
+        <!-- الماتيريال والمحاضرات (عرض فقط) -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-black text-sm sm:text-base text-[#061021] flex items-center gap-2">
+              <i class="fa-solid fa-folder-open text-amber-600"></i>
+              <span>الماتيريال والمحاضرات</span>
+            </h3>
+            <span id="stuMatBadge" class="text-xs font-extrabold bg-blue-50 text-blue-800 px-3 py-1 rounded-full">0</span>
+          </div>
+          <div id="stuMaterialsList" class="grid sm:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- التكليفات (Tasks) ورفع الملف -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-black text-sm sm:text-base text-[#061021] flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-emerald-600"></i>
+              <span>التكليفات المطلوبة (Tasks)</span>
+            </h3>
+            <span id="stuTaskBadge" class="text-xs font-extrabold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full">0</span>
+          </div>
+
+          <div id="stuTasksList" class="space-y-3"></div>
+
+          <!-- نموذج رفع الملف للتاسك -->
+          <div class="p-5 rounded-2xl bg-amber-50/70 border-2 border-amber-300/80 space-y-4">
+            <h4 class="font-black text-sm text-[#061021] flex items-center gap-2">
+              <i class="fa-solid fa-file-arrow-up text-amber-600"></i>
+              <span>رفع ملف التاسك</span>
+            </h4>
+
+            <form onsubmit="submitTaskFile(event)" class="space-y-3.5">
+              <div class="grid sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">اختر التاسك المطلوب</label>
+                  <select id="stuTaskSelect" class="w-full p-2.5 bg-white border border-amber-300 rounded-xl text-xs font-extrabold text-[#061021]"></select>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">اختر الملف من جهازك</label>
+                  <label class="flex items-center justify-between gap-2 w-full p-2.5 bg-white border border-dashed border-amber-500 rounded-xl cursor-pointer hover:bg-amber-50/50 transition">
+                    <span id="selectedFileName" class="text-xs font-bold text-slate-600 truncate">
+                      <i class="fa-solid fa-paperclip text-amber-600 ml-1"></i> اضغط لاختيار ملف (PDF, DOCX, ZIP...)
+                    </span>
+                    <span class="bg-[#061021] text-amber-400 text-[11px] font-extrabold px-2.5 py-1 rounded-lg shrink-0">استعراض</span>
+                    <input type="file" id="stuTaskFileInput" required onchange="handleFileChange(this)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">ملاحظة مع الملف (اختياري)</label>
+                <input type="text" id="stuTaskNote" placeholder="اكتب أي ملاحظة للدكتور حول الملف المرفوع..." class="w-full p-2.5 bg-white border border-amber-200 rounded-xl text-xs" />
+              </div>
+
+              <button type="submit" class="w-full bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold py-3 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>رفع وتسليم ملف التاسك</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+      </div>
     </div>
 
   </main>
@@ -163,7 +226,15 @@
         teacher: 'أ.د/ محمود سامي عبد الرحمن • شعبة نظم معلومات الأعمال',
         classCode: 'fa-erp-401',
         subtitle: 'الفصل الدراسي الأول 2026 / 2027 • مقر العبور',
-        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80'
+        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80',
+        materials: [
+          { title: 'Lecture 01: مقدمة في أنظمة ERP والعمليات المتكاملة', type: 'PDF', url: 'https://example.com/erp-lec1.pdf', date: '10/11/2026' },
+          { title: 'Lecture 02: دورة المشتريات والمخازن والحسابات', type: 'Slides', url: 'https://example.com/erp-lec2.pptx', date: '17/11/2026' }
+        ],
+        tasks: [
+          { title: 'Task 1: مخطط دورة المشتريات والمخزون', due: '2026-12-22', max: 10, status: 'تم التسليم', fileName: 'ERP_Purchase_Cycle.pdf', score: '9 / 10' },
+          { title: 'Task 2: تقرير مؤشرات الأداء (KPIs)', due: '2026-12-28', max: 15, status: 'لم يُسلّم', fileName: '', score: 'بانتظار التقييم' }
+        ]
       },
       CS302: {
         code: 'CS302',
@@ -171,7 +242,13 @@
         teacher: 'أ.د/ محمود سامي عبد الرحمن • شعبة علوم الحاسب',
         classCode: 'fa-cs-302',
         subtitle: 'الفصل الدراسي الأول 2026 / 2027 • معامل الحاسب',
-        image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80'
+        image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
+        materials: [
+          { title: 'Lecture 01: Agile Methodology & UML Modeling', type: 'PDF', url: 'https://example.com/cs-lec1.pdf', date: '11/11/2026' }
+        ],
+        tasks: [
+          { title: 'Task 1: Use Case & Sequence Diagrams', due: '2026-12-24', max: 10, status: 'لم يُسلّم', fileName: '', score: 'بانتظار التقييم' }
+        ]
       },
       MIS205: {
         code: 'MIS205',
@@ -179,7 +256,13 @@
         teacher: 'أ.د/ محمود سامي عبد الرحمن • نظم المعلومات',
         classCode: 'fa-mis-205',
         subtitle: 'الفصل الدراسي الأول 2026 / 2027 • قاعات التدريس',
-        image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80'
+        image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
+        materials: [
+          { title: 'Lecture 01: System Analysis & ERD Design', type: 'Link', url: 'https://example.com/mis-lec1', date: '12/11/2026' }
+        ],
+        tasks: [
+          { title: 'Task 1: تصميم قاعدة بيانات لنظام إدارة عيادة', due: '2026-12-25', max: 10, status: 'لم يُسلّم', fileName: '', score: 'بانتظار التقييم' }
+        ]
       }
     };
 
@@ -200,23 +283,95 @@
       const activeIcon = activeBtn.querySelector('i');
       if (activeIcon) activeIcon.className = 'fa-solid fa-chevron-left text-amber-400 text-xs';
 
-      renderCover();
+      renderRoomContent();
     }
 
-    function renderCover() {
+    function renderRoomContent() {
       const r = rooms[activeRoom];
+
       document.getElementById('coverBgLayer').style.backgroundImage = `url('${r.image}')`;
       document.getElementById('coverCodeTag').textContent = r.code;
       document.getElementById('coverTitle').textContent = r.title;
       document.getElementById('coverTeacher').textContent = r.teacher;
       document.getElementById('coverClassCode').textContent = r.classCode;
       document.getElementById('coverSubtitle').textContent = r.subtitle;
+
+      document.getElementById('stuMatBadge').textContent = r.materials.length + ' ملفات';
+      const matBox = document.getElementById('stuMaterialsList');
+      matBox.innerHTML = '';
+      r.materials.forEach(m => {
+        matBox.innerHTML += `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex justify-between items-center text-[11px] mb-1">
+                <span class="font-extrabold px-2 py-0.5 rounded bg-blue-100 text-blue-800">${m.type}</span>
+                <span class="text-slate-400">${m.date}</span>
+              </div>
+              <h4 class="font-extrabold text-xs sm:text-sm text-[#061021]">${m.title}</h4>
+            </div>
+            <a href="${m.url}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-700 hover:underline">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح الماتيريال
+            </a>
+          </div>
+        `;
+      });
+
+      document.getElementById('stuTaskBadge').textContent = r.tasks.length + ' تكليفات';
+      const taskBox = document.getElementById('stuTasksList');
+      const taskSel = document.getElementById('stuTaskSelect');
+      taskBox.innerHTML = '';
+      taskSel.innerHTML = '';
+
+      r.tasks.forEach((t, idx) => {
+        const done = t.status === 'تم التسليم';
+        taskBox.innerHTML += `
+          <div class="p-4 rounded-2xl border ${done ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/40'} flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="font-extrabold text-xs sm:text-sm text-[#061021]">${t.title}</h4>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${done ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${t.status}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">آخر موعد: <strong>${t.due}</strong> • الدرجة: <strong>${t.max}</strong></p>
+              ${done && t.fileName ? `<p class="text-[11px] font-mono text-emerald-800 mt-1" dir="ltr"><i class="fa-solid fa-file-check ml-1"></i> ${t.fileName}</p>` : ''}
+            </div>
+            <span class="text-xs font-black text-emerald-700 bg-white border border-slate-200 px-3 py-1.5 rounded-xl">${t.score}</span>
+          </div>
+        `;
+        taskSel.innerHTML += `<option value="${idx}">${t.title}</option>`;
+      });
+    }
+
+    function handleFileChange(input) {
+      const label = document.getElementById('selectedFileName');
+      if (input.files && input.files.length > 0) {
+        const f = input.files[0];
+        const kb = (f.size / 1024).toFixed(1);
+        label.innerHTML = `<i class="fa-solid fa-file-lines text-emerald-600 ml-1"></i> ${f.name} (${kb} KB)`;
+      } else {
+        label.innerHTML = `<i class="fa-solid fa-paperclip text-amber-600 ml-1"></i> اضغط لاختيار ملف (PDF, DOCX, ZIP...)`;
+      }
     }
 
     function copyRoomCode() {
       const code = document.getElementById('coverClassCode').textContent;
       navigator.clipboard?.writeText(code);
       alert('تم نسخ كود الروم: ' + code);
+    }
+
+    function submitTaskFile(e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('stuTaskSelect').value);
+      const fileInput = document.getElementById('stuTaskFileInput');
+      const t = rooms[activeRoom].tasks[idx];
+      if (!t || !fileInput.files.length) return;
+
+      t.status = 'تم التسليم';
+      t.fileName = fileInput.files[0].name;
+      renderRoomContent();
+      alert('تم رفع ملف التاسك بنجاح: ' + t.fileName);
+
+      e.target.reset();
+      document.getElementById('selectedFileName').innerHTML = `<i class="fa-solid fa-paperclip text-amber-600 ml-1"></i> اضغط لاختيار ملف (PDF, DOCX, ZIP...)`;
     }
 
     selectRoom('BIS401');
