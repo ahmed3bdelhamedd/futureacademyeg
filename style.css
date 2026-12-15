@@ -19,7 +19,6 @@
   --shadow-hover: 0 20px 35px -12px rgba(6, 16, 33, 0.16);
 }
 
-/* إعدادات أساسية */
 * {
   box-sizing: border-box;
 }
@@ -37,7 +36,6 @@ body {
   overflow-x: hidden;
 }
 
-/* تخصيص شريط التمرير (Scrollbar) */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -56,7 +54,6 @@ body {
   background: var(--navy-main);
 }
 
-/* الهيدر الزجاجي */
 .glass-nav {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
@@ -64,7 +61,6 @@ body {
   border-bottom: 1px solid rgba(226, 232, 240, 0.85);
 }
 
-/* خلفية الـ Hero المتدرجة */
 .hero-mesh {
   background:
     radial-gradient(circle at 15% 25%, rgba(245, 158, 11, 0.18), transparent 45%),
@@ -72,7 +68,6 @@ body {
     linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 55%, var(--navy-light) 100%);
 }
 
-/* البطاقات التفاعلية */
 .modern-card {
   background: #ffffff;
   border: 1px solid var(--border-light);
@@ -87,36 +82,6 @@ body {
   border-color: var(--gold-main);
 }
 
-/* الأزرار الأساسية */
-.btn-primary {
-  background-color: var(--navy-dark);
-  color: #ffffff;
-  font-weight: 800;
-  border-radius: var(--radius-lg);
-  transition: all 0.25s ease;
-}
-
-.btn-primary:hover {
-  background-color: var(--gold-main);
-  color: var(--navy-dark);
-  transform: translateY(-1px);
-}
-
-.btn-gold {
-  background-color: var(--gold-main);
-  color: var(--navy-dark);
-  font-weight: 900;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.45);
-  transition: all 0.25s ease;
-}
-
-.btn-gold:hover {
-  background-color: var(--gold-hover);
-  transform: translateY(-2px);
-}
-
-/* حركة ظهور ناعمة للأقسام */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -129,33 +94,9 @@ body {
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.55s ease-out forwards;
+  animation: fadeUp 0.5s ease-out forwards;
 }
 
-/* الجداول في لوحات التحكم */
-.umis-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.umis-table thead th {
-  background-color: #f8fafc;
-  color: #475569;
-  font-weight: 800;
-  padding: 0.85rem 1rem;
-  border-bottom: 2px solid var(--border-light);
-}
-
-.umis-table tbody td {
-  padding: 0.85rem 1rem;
-  border-bottom: 1px solid #f1f5f9;
-}
-
-.umis-table tbody tr:hover {
-  background-color: #f8fafc;
-}
-
-/* تنسيقات الطباعة لبطاقة اللجان وكشف الدرجات */
 @media print {
   aside, header, button, .no-print {
     display: none !important;
