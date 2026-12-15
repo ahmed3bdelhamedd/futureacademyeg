@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة الطالب | معهد المستقبل العالي (HITS)</title>
+  <title>صفحة الطلاب | معهد المستقبل العالي للدراسات التكنولوجية (HITS - UMIS)</title>
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -14,233 +14,393 @@
 </head>
 <body class="bg-slate-100 text-slate-800 flex min-h-screen">
 
-  <!-- القائمة الجانبية -->
-  <aside class="w-64 bg-[#0a192f] text-white flex flex-col justify-between shrink-0 hidden md:flex">
+  <!-- القائمة الجانبية (تضم نفس أقسام UMIS المطورة) -->
+  <aside id="sidebar" class="w-72 bg-[#0a192f] text-white flex flex-col justify-between shrink-0 hidden lg:flex">
     <div>
+      <!-- الهيدر والشعار -->
       <div class="p-5 border-b border-slate-800 flex items-center gap-3">
-        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-10 h-10 bg-white rounded-lg p-1 object-contain" />
+        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-12 h-12 bg-white rounded-xl p-1 object-contain" />
         <div>
-          <h2 class="font-extrabold text-sm">معهد المستقبل (HITS)</h2>
-          <span class="text-[11px] text-amber-400">بوابة الخدمات الطلابية</span>
+          <h2 class="font-extrabold text-sm leading-tight">معهد المستقبل العالي</h2>
+          <span class="text-[11px] text-amber-400 font-bold">UMIS — بوابة الطلاب المطورة</span>
         </div>
       </div>
-      <nav class="p-3 space-y-1 text-sm font-bold">
-        <button onclick="showTab('dashboard')" class="tab-btn w-full text-right px-4 py-3 rounded-xl bg-amber-500 text-[#0a192f] flex items-center gap-3">
-          <i class="fa-solid fa-house"></i> الرئيسية
+
+      <!-- بطاقة الترحيب السريعة -->
+      <div class="p-4 mx-3 mt-4 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-2">
+        <div class="flex items-center gap-2 text-amber-400 font-bold">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>مرحباً بك يا طالب</span>
+        </div>
+        <p class="font-extrabold text-white text-sm leading-snug">احمد عبدالحميد محمد سيف النصر</p>
+        <p class="text-slate-400 font-mono">ID: 620230140</p>
+        <div class="pt-2 border-t border-white/10 flex justify-between items-center text-[11px]">
+          <button onclick="toggleLang()" class="text-sky-300 hover:underline font-bold">
+            <i class="fa-solid fa-globe ml-1"></i> <span id="langLabel">English | عربي</span>
+          </button>
+          <button onclick="showTab('password', this)" class="text-amber-300 hover:underline">
+            <i class="fa-solid fa-key ml-1"></i> كلمة السر
+          </button>
+        </div>
+      </div>
+
+      <!-- روابط القائمة المطابقة لنظام المعهد -->
+      <nav class="p-3 space-y-1 text-xs font-bold mt-2">
+        <button onclick="showTab('home', this)" class="nav-btn w-full text-right px-4 py-3 rounded-xl bg-amber-500 text-[#0a192f] flex items-center gap-3">
+          <i class="fa-solid fa-house w-4"></i> الصفحة الرئيسية
         </button>
-        <button onclick="showTab('registration')" class="tab-btn w-full text-right px-4 py-3 rounded-xl hover:bg-white/10 text-slate-300 flex items-center gap-3">
-          <i class="fa-solid fa-book-open"></i> تسجيل الساعات المعتمدة
+
+        <div class="pt-3 pb-1 px-4 text-[10px] uppercase tracking-wider text-slate-400">الشئون الأكاديمية</div>
+        <button onclick="showTab('register', this)" class="nav-btn w-full text-right px-4 py-2.5 rounded-xl hover:bg-white/10 text-slate-300 flex items-center gap-3">
+          <i class="fa-solid fa-book-medical w-4"></i> تسجيل مقررات
         </button>
-        <button onclick="showTab('grades')" class="tab-btn w-full text-right px-4 py-3 rounded-xl hover:bg-white/10 text-slate-300 flex items-center gap-3">
-          <i class="fa-solid fa-graduation-cap"></i> كشف الدرجات والـ GPA
+        <button onclick="showTab('exams', this)" class="nav-btn w-full text-right px-4 py-2.5 rounded-xl hover:bg-white/10 text-slate-300 flex items-center gap-3">
+          <i class="fa-solid fa-building-user w-4"></i> أماكن لجان الامتحانات
         </button>
-        <button onclick="showTab('training')" class="tab-btn w-full text-right px-4 py-3 rounded-xl hover:bg-white/10 text-slate-300 flex items-center gap-3">
-          <i class="fa-solid fa-briefcase"></i> التدريب الصيفي والأنشطة
+        <button onclick="showTab('grades', this)" class="nav-btn w-full text-right px-4 py-2.5 rounded-xl hover:bg-white/10 text-slate-300 flex items-center gap-3">
+          <i class="fa-solid fa-chart-line w-4"></i> درجات الطالب الحالية
         </button>
-        <button onclick="showTab('finance')" class="tab-btn w-full text-right px-4 py-3 rounded-xl hover:bg-white/10 text-slate-300 flex items-center gap-3">
-          <i class="fa-solid fa-wallet"></i> المصروفات الدراسية
+
+        <div class="pt-3 pb-1 px-4 text-[10px] uppercase tracking-wider text-slate-400">الخدمات الإلكترونية</div>
+        <button onclick="showTab('inbox', this)" class="nav-btn w-full text-right px-4 py-2.5 rounded-xl hover:bg-white/10 text-slate-300 flex items-center justify-between">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-inbox w-4"></i> صندوق الوارد</span>
+          <span class="bg-emerald-500 text-white text-[10px] px-2 py-0.5 rounded-full">2</span>
+        </button>
+        <button onclick="showTab('training', this)" class="nav-btn w-full text-right px-4 py-2.5 rounded-xl hover:bg-white/10 text-slate-300 flex items-center gap-3">
+          <i class="fa-solid fa-briefcase w-4"></i> التدريب الصيفي والأنشطة
         </button>
       </nav>
     </div>
 
     <div class="p-4 border-t border-slate-800 space-y-2">
-      <a href="index.html" class="block text-center text-xs text-slate-400 hover:text-white py-1">العودة للموقع العام</a>
-      <button onclick="logout()" class="w-full bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white py-2.5 rounded-xl text-xs font-bold transition">
-        <i class="fa-solid fa-right-from-bracket ml-1"></i> تسجيل الخروج
+      <a href="index.html" class="block text-center text-xs text-slate-400 hover:text-white py-1">الموقع العام للمعهد</a>
+      <button onclick="logout()" class="w-full bg-red-500/20 hover:bg-red-600 text-red-300 hover:text-white py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-power-off"></i> تسجيل الخروج
       </button>
     </div>
   </aside>
 
   <!-- المحتوى الرئيسي -->
   <main class="flex-1 flex flex-col">
-    <!-- الهيدر العلوي -->
+    <!-- الشريط العلوي -->
     <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap justify-between items-center gap-4">
       <div class="flex items-center gap-3">
-        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-9 h-9 md:hidden object-contain" />
+        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-10 h-10 lg:hidden object-contain" />
         <div>
-          <h1 class="font-extrabold text-base md:text-lg text-[#0a192f]">مرحباً، أحمد عبد الحميد</h1>
-          <p class="text-xs text-slate-500">شعبة نظم معلومات الأعمال (BIS) — المستوى الرابع | student@fa-hists.edu.eg</p>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200">لائحة: نظم معلومات الأعمال 2021-2022</span>
+            <span class="hidden sm:inline text-xs font-bold text-slate-500">2026-2027 - الفصل الدراسي الأول</span>
+          </div>
+          <h1 class="font-black text-base md:text-lg text-[#0a192f] mt-1">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة</h1>
         </div>
       </div>
+
       <div class="flex items-center gap-3">
-        <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1.5 rounded-full">خريف 2026/2027</span>
-        <button onclick="logout()" class="md:hidden bg-red-100 text-red-700 px-3 py-1.5 rounded-lg text-xs font-bold">خروج</button>
+        <button onclick="logout()" class="bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 transition flex items-center gap-2">
+          <i class="fa-solid fa-right-from-bracket text-red-500"></i> تسجيل الخروج
+        </button>
       </div>
     </header>
 
     <div class="p-6 max-w-6xl w-full mx-auto space-y-6">
-      <!-- تبويب الرئيسية -->
-      <section id="tab-dashboard" class="tab-content space-y-6">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <p class="text-xs text-slate-500 font-bold">المعدل التراكمي (GPA)</p>
-            <p class="text-2xl font-black text-[#0a192f] mt-1">3.12 <span class="text-xs font-normal text-emerald-600">(جيد جداً)</span></p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <p class="text-xs text-slate-500 font-bold">الساعات المنجزة</p>
-            <p class="text-2xl font-black text-amber-600 mt-1">108 <span class="text-xs font-normal text-slate-500">/ 136 ساعة</span></p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <p class="text-xs text-slate-500 font-bold">الساعات المسجلة حالياً</p>
-            <p id="dashHours" class="text-2xl font-black text-blue-700 mt-1">15 ساعة</p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <p class="text-xs text-slate-500 font-bold">التدريب الصيفي</p>
-            <p class="text-lg font-extrabold text-emerald-700 mt-1">مكتمل (120 ساعة)</p>
-          </div>
-        </div>
 
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="font-extrabold text-[#0a192f] mb-4">جدول محاضرات اليوم — مقر العبور</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-right">
-              <thead class="bg-slate-50 text-slate-600 text-xs">
-                <tr>
-                  <th class="p-3">المقرر</th>
-                  <th class="p-3">الكود</th>
-                  <th class="p-3">التوقيت</th>
-                  <th class="p-3">المكان</th>
-                  <th class="p-3">أستاذ المادة</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                <tr>
-                  <td class="p-3 font-bold">نظم تخطيط موارد المؤسسات (ERP)</td>
-                  <td class="p-3 text-slate-500">BIS401</td>
-                  <td class="p-3">09:00 ص - 11:00 ص</td>
-                  <td class="p-3"><span class="bg-blue-50 text-blue-800 px-2 py-1 rounded text-xs font-bold">معمل حاسب 4</span></td>
-                  <td class="p-3">د. محمد إبراهيم</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-bold">ذكاء الأعمال وتحليل البيانات (BI)</td>
-                  <td class="p-3 text-slate-500">BIS405</td>
-                  <td class="p-3">11:30 ص - 01:30 م</td>
-                  <td class="p-3"><span class="bg-amber-50 text-amber-800 px-2 py-1 rounded text-xs font-bold">مدرج 2</span></td>
-                  <td class="p-3">د. سارة محمود</td>
-                </tr>
-              </tbody>
-            </table>
+      <!-- 1. الصفحة الرئيسية -->
+      <section id="tab-home" class="tab-section space-y-6">
+        <!-- رسالة المؤسسة -->
+        <div class="bg-gradient-to-l from-[#0a192f] to-[#1d3557] text-white p-5 rounded-2xl shadow-sm flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-building-columns text-lg"></i>
           </div>
-        </div>
-      </section>
-
-      <!-- تبويب تسجيل المقررات -->
-      <section id="tab-registration" class="tab-content hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
           <div>
-            <h3 class="font-extrabold text-[#0a192f]">تسجيل المقررات الدراسية (الحد الأقصى 18 ساعة)</h3>
-            <p class="text-xs text-slate-500">سعر الساعة المعتمدة لشعبة BIS: 805 جنيه مصري</p>
-          </div>
-          <div class="bg-[#0a192f] text-white px-4 py-2 rounded-xl text-xs font-bold">
-            إجمالي الساعات: <span id="regTotalHours" class="text-amber-400 text-sm">15</span> ساعة
+            <h2 class="font-extrabold text-sm text-amber-400 mb-1">رسالة المعهد وبوابة الطالب الإلكترونية</h2>
+            <p class="text-xs md:text-sm text-slate-200 leading-relaxed">
+              تهدف سياسة المؤسسة إلى تحقيق أقصى فائدة للطلاب عن طريق توفير وسائل تحقق له التميز من الناحية العلمية والثقافية — لذلك وضعت للطالب وسيلة الاتصال بالمعهد لتتيح له معرفة كافة المعلومات اللازمة له لتيسير وتسيير العملية التعليمية خلال فترة التحاقه بالمعهد.
+            </p>
           </div>
         </div>
-        <div id="coursesList" class="space-y-3"></div>
+
+        <!-- بطاقة البيانات الأكاديمية الأساسية (مطابقة لبياناتك) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-50 px-6 py-3.5 border-b border-slate-200 flex justify-between items-center">
+            <h3 class="font-extrabold text-sm text-[#0a192f]"><i class="fa-solid fa-id-card text-amber-600 ml-2"></i> البيانات الأكاديمية للطالب</h3>
+            <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">حالة السداد: تم السداد</span>
+          </div>
+          <div class="p-6 grid md:grid-cols-3 gap-6 text-sm">
+            <div class="space-y-3">
+              <div>
+                <span class="text-xs text-slate-400 block">اسم الطالب والكود الجامعي</span>
+                <strong class="text-[#0a192f] font-extrabold">620230140 - احمد عبدالحميد محمد سيف النصر</strong>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 block">تخصص رئيسي / فرعي</span>
+                <strong class="text-slate-700">نظم معلومات الأعمال (BIS)</strong>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <span class="text-xs text-slate-400 block">المستوى الدراسي والدرجة</span>
+                <strong class="text-slate-700">المستوى الرابع — درجة البكالوريوس</strong>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 block">المرشد الأكاديمي</span>
+                <strong class="text-[#0a192f]"><i class="fa-solid fa-user-tie text-amber-600 ml-1"></i> د/ ابراهيم رمضان</strong>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-center items-center text-center">
+              <span class="text-xs font-bold text-slate-500">المعدل التراكمي (CGPA)</span>
+              <span class="text-3xl font-black text-[#0a192f] my-1">2.87</span>
+              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">تقدير عام: جيد</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- التنبيهات والصفحات الأكثر زيارة -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5">
+            <h3 class="font-extrabold text-sm text-amber-700 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-bell"></i> تنبيهات هامة للطالب
+            </h3>
+            <ul class="space-y-2.5 text-xs font-bold text-slate-700">
+              <li class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center justify-between">
+                <span><i class="fa-solid fa-circle-check text-emerald-600 ml-2"></i> المصروفات المتبقية عليك</span>
+                <span class="font-mono text-sm">0.00 ج.م</span>
+              </li>
+              <li class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 flex items-center gap-2">
+                <i class="fa-solid fa-check-double text-blue-600"></i>
+                <span>المقررات اعتمدت للطالب من المرشد الأكاديمي (د/ ابراهيم رمضان)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h3 class="font-extrabold text-sm text-[#0a192f] mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-star text-amber-500"></i> الوصول السريع للخدمات
+            </h3>
+            <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+              <button onclick="showTab('register')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-right transition">
+                <i class="fa-solid fa-book-medical text-amber-600 ml-1"></i> تسجيل مقررات
+              </button>
+              <button onclick="showTab('exams')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-right transition">
+                <i class="fa-solid fa-building-user text-amber-600 ml-1"></i> أماكن اللجان
+              </button>
+              <button onclick="showTab('grades')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-right transition">
+                <i class="fa-solid fa-chart-line text-amber-600 ml-1"></i> درجات الطالب الحالية
+              </button>
+              <button onclick="showTab('inbox')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-right transition">
+                <i class="fa-solid fa-inbox text-amber-600 ml-1"></i> صندوق الوارد
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- تبويب كشف الدرجات -->
-      <section id="tab-grades" class="tab-content hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <h3 class="font-extrabold text-[#0a192f] mb-4">السجل الأكاديمي ونتائج المقررات</h3>
-        <table class="w-full text-sm text-right">
-          <thead class="bg-slate-50 text-xs text-slate-600">
-            <tr>
-              <th class="p-3">المقرر</th>
-              <th class="p-3">الساعات</th>
-              <th class="p-3">أعمال السنة (40)</th>
-              <th class="p-3">النهائي (60)</th>
-              <th class="p-3">التقدير</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            <tr><td class="p-3 font-bold">تحليل وتصميم النظم</td><td class="p-3">3</td><td class="p-3">36</td><td class="p-3">52</td><td class="p-3 font-extrabold text-emerald-600">A</td></tr>
-            <tr><td class="p-3 font-bold">قواعد البيانات المتقدمة</td><td class="p-3">3</td><td class="p-3">35</td><td class="p-3">49</td><td class="p-3 font-extrabold text-blue-600">B+</td></tr>
-            <tr><td class="p-3 font-bold">المحاسبة الإدارية</td><td class="p-3">3</td><td class="p-3">38</td><td class="p-3">54</td><td class="p-3 font-extrabold text-emerald-600">A+</td></tr>
-          </tbody>
-        </table>
+      <!-- 2. تسجيل المقررات -->
+      <section id="tab-register" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
+          <div>
+            <h3 class="font-extrabold text-[#0a192f]">تسجيل مقررات الفصل الدراسي الأول 2026-2027</h3>
+            <p class="text-xs text-slate-500">المرشد الأكاديمي: د/ ابراهيم رمضان — الحد الأقصى 18 ساعة معتمدة</p>
+          </div>
+          <span class="bg-[#0a192f] text-white px-4 py-2 rounded-xl text-xs font-bold">
+            الساعات المسجلة: <strong id="regHours" class="text-amber-400">15</strong> ساعة
+          </span>
+        </div>
+        <div id="coursesContainer" class="space-y-3"></div>
       </section>
 
-      <!-- تبويب التدريب الصيفي -->
-      <section id="tab-training" class="tab-content hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h3 class="font-extrabold text-[#0a192f]">استمارة التدريب الصيفي ومنح التفوق</h3>
-        <p class="text-xs text-slate-600">متاح لطلاب الفرقتين الثانية والثالثة والرابعة (يشترط اجتياز 30 ساعة معتمدة على الأقل).</p>
-        <form onsubmit="event.preventDefault(); alert('تم إرسال طلب التدريب الصيفي بنجاح إلى إدارة التدريب بالمعهد!');" class="grid md:grid-cols-2 gap-4">
-          <input type="text" placeholder="جهة التدريب المقترحة (مثال: بنك مصر / مؤسسة أهل مصر)" required class="p-3 border rounded-xl text-sm" />
-          <select class="p-3 border rounded-xl text-sm">
-            <option>تدريب صيفي ميداني (120 ساعة)</option>
-            <option>طلب إعفاء تفوق رياضي / ثقافي (25% - 100%)</option>
-          </select>
-          <button type="submit" class="md:col-span-2 bg-[#0a192f] text-white font-bold py-3 rounded-xl text-sm hover:bg-amber-600 transition">تقديم الطلب الآن</button>
+      <!-- 3. أماكن لجان الامتحانات -->
+      <section id="tab-exams" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
+          <div>
+            <h3 class="font-extrabold text-[#0a192f]">جدول وأماكن لجان الامتحانات — مقر العبور</h3>
+            <p class="text-xs text-slate-500">رقم الجلوس: <strong class="text-[#0a192f]">4182</strong> | يرجى الحضور قبل موعد اللجنة بـ 20 دقيقة</p>
+          </div>
+          <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2 rounded-xl text-xs font-bold">
+            <i class="fa-solid fa-print ml-1"></i> طباعة بطاقة اللجان
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-slate-50 text-xs text-slate-600">
+              <tr>
+                <th class="p-3">المقرر الدراسي</th>
+                <th class="p-3">التاريخ</th>
+                <th class="p-3">الفترة</th>
+                <th class="p-3">المبنى / الدور</th>
+                <th class="p-3">اسم اللجنة</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="p-3 font-bold">نظم تخطيط موارد المؤسسات (ERP)</td>
+                <td class="p-3">الأحد 10/01/2027</td>
+                <td class="p-3">09:30 ص - 11:30 ص</td>
+                <td class="p-3">المبنى الرئيسي - الدور الثاني</td>
+                <td class="p-3"><span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded text-xs font-extrabold">مدرج (3) - مقعد 42</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">ذكاء الأعمال وتحليل البيانات (BI)</td>
+                <td class="p-3">الأربعاء 13/01/2027</td>
+                <td class="p-3">09:30 ص - 11:30 ص</td>
+                <td class="p-3">مبنى المعامل - الدور الثالث</td>
+                <td class="p-3"><span class="bg-blue-100 text-blue-900 px-2.5 py-1 rounded text-xs font-extrabold">قاعة 304 - مقعد 18</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">أمن المعلومات وحوكمة البيانات</td>
+                <td class="p-3">السبت 16/01/2027</td>
+                <td class="p-3">12:30 م - 02:30 م</td>
+                <td class="p-3">المبنى الرئيسي - الدور الأول</td>
+                <td class="p-3"><span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded text-xs font-extrabold">مدرج (1) - مقعد 15</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. درجات الطالب الحالية -->
+      <section id="tab-grades" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-extrabold text-[#0a192f]">درجات الطالب الحالية (أعمال السنة والنتائج المعتمدة)</h3>
+          <span class="text-xs font-extrabold bg-blue-50 text-blue-800 px-3 py-1 rounded-full">CGPA: 2.87</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-slate-50 text-xs text-slate-600">
+              <tr>
+                <th class="p-3">كود المقرر</th>
+                <th class="p-3">اسم المقرر</th>
+                <th class="p-3">الساعات</th>
+                <th class="p-3">أعمال السنة (40)</th>
+                <th class="p-3">الامتحان النهائي (60)</th>
+                <th class="p-3">التقدير</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="p-3 font-mono text-xs">BIS401</td><td class="p-3 font-bold">نظم تخطيط موارد المؤسسات (ERP)</td><td class="p-3">3</td><td class="p-3 font-bold text-emerald-700">36</td><td class="p-3 text-slate-400">قيد الرصد</td><td class="p-3">-</td></tr>
+              <tr><td class="p-3 font-mono text-xs">BIS405</td><td class="p-3 font-bold">ذكاء الأعمال وتحليل البيانات</td><td class="p-3">3</td><td class="p-3 font-bold text-emerald-700">35</td><td class="p-3 text-slate-400">قيد الرصد</td><td class="p-3">-</td></tr>
+              <tr><td class="p-3 font-mono text-xs">BIS302</td><td class="p-3 font-bold">تحليل وتصميم نظم المعلومات</td><td class="p-3">3</td><td class="p-3">34</td><td class="p-3">48</td><td class="p-3 font-extrabold text-blue-700">B+</td></tr>
+              <tr><td class="p-3 font-mono text-xs">ACC301</td><td class="p-3 font-bold">المحاسبة الإدارية والتكاليف</td><td class="p-3">3</td><td class="p-3">33</td><td class="p-3">46</td><td class="p-3 font-extrabold text-blue-700">B</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. صندوق الوارد -->
+      <section id="tab-inbox" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <h3 class="font-extrabold text-[#0a192f]">صندوق الوارد والرسائل الإدارية</h3>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="flex justify-between text-xs text-slate-500">
+            <span class="font-bold text-[#0a192f]">الإرشاد الأكاديمي — د/ ابراهيم رمضان</span>
+            <span>منذ يومين</span>
+          </div>
+          <p class="text-xs text-slate-700">تم اعتماد استمارة تسجيل المقررات الخاصة بك للفصل الدراسي الأول 2026-2027 بنجاح.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="flex justify-between text-xs text-slate-500">
+            <span class="font-bold text-[#0a192f]">إدارة شؤون الطلاب والخزينة</span>
+            <span>منذ أسبوع</span>
+          </div>
+          <p class="text-xs text-slate-700">تم تأكيد سداد المصروفات الدراسية بالكامل (الرصيد المتبقي 0.00 ج.م).</p>
+        </div>
+      </section>
+
+      <!-- 6. التدريب الصيفي -->
+      <section id="tab-training" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <h3 class="font-extrabold text-[#0a192f]">التدريب الصيفي ورابطة الخريجين</h3>
+        <p class="text-xs text-slate-600">يمكنك تسجيل جهة التدريب الميداني أو التقديم على حوافز التفوق الرياضي والثقافي.</p>
+        <form onsubmit="event.preventDefault(); alert('تم إرسال طلبك بنجاح إلى إدارة التدريب بالمعهد!');" class="grid md:grid-cols-2 gap-4">
+          <input type="text" required placeholder="اسم جهة التدريب (مثال: بنك مصر / مؤسسة أهل مصر)" class="p-3 border rounded-xl text-sm" />
+          <button type="submit" class="bg-[#0a192f] hover:bg-amber-600 text-white font-bold rounded-xl py-3 text-sm transition">تسجيل بيانات التدريب</button>
         </form>
       </section>
 
-      <!-- تبويب المصروفات -->
-      <section id="tab-finance" class="tab-content hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <h3 class="font-extrabold text-[#0a192f] mb-2">بيان المصروفات الدراسية</h3>
-        <p class="text-xs text-slate-500 mb-4">حساب الساعات المسجلة للفصل الحالي (15 ساعة × 805 جنيه + الرسوم الإدارية)</p>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
-          <div>
-            <p class="text-xs text-slate-500">إجمالي المستحق للفصل الدراسي</p>
-            <p class="text-xl font-black text-[#0a192f]">13,275 ج.م</p>
-          </div>
-          <span class="bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full text-xs font-extrabold">تم السداد بالكامل</span>
-        </div>
+      <!-- 7. تغيير كلمة السر -->
+      <section id="tab-password" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-md">
+        <h3 class="font-extrabold text-[#0a192f] mb-4">تغيير كلمة المرور</h3>
+        <form onsubmit="event.preventDefault(); alert('تم تحديث كلمة المرور بنجاح!');" class="space-y-3">
+          <input type="password" required placeholder="كلمة المرور الحالية" class="w-full p-3 border rounded-xl text-sm" />
+          <input type="password" required placeholder="كلمة المرور الجديدة" class="w-full p-3 border rounded-xl text-sm" />
+          <button type="submit" class="w-full bg-[#0a192f] text-white font-bold py-3 rounded-xl text-sm">حفظ كلمة المرور</button>
+        </form>
       </section>
+
     </div>
+
+    <!-- الفوتر -->
+    <footer class="mt-auto py-4 px-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
+      معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (Future Academy - HITS) — بوابة UMIS المطورة 2026
+    </footer>
   </main>
 
   <script>
-    const availableCourses = [
-      { code: 'BIS401', name: 'نظم تخطيط موارد المؤسسات (ERP)', hours: 3, selected: true },
-      { code: 'BIS405', name: 'ذكاء الأعمال وتحليل البيانات (BI)', hours: 3, selected: true },
-      { code: 'BIS408', name: 'مشروع التخرج (1)', hours: 3, selected: true },
-      { code: 'BIS410', name: 'أمن المعلومات وحوكمة البيانات', hours: 3, selected: true },
-      { code: 'BIS412', name: 'التجارة الإلكترونية والتسويق الرقمي', hours: 3, selected: true },
-      { code: 'BIS415', name: 'تطبيقات الويب المتقدمة (مقرر اختياري)', hours: 3, selected: false }
+    const courses = [
+      { code: 'BIS401', name: 'نظم تخطيط موارد المؤسسات (ERP)', hours: 3, enrolled: true },
+      { code: 'BIS405', name: 'ذكاء الأعمال وتحليل البيانات (BI)', hours: 3, enrolled: true },
+      { code: 'BIS408', name: 'مشروع التخرج (1)', hours: 3, enrolled: true },
+      { code: 'BIS410', name: 'أمن المعلومات وحوكمة البيانات', hours: 3, enrolled: true },
+      { code: 'BIS412', name: 'التجارة الإلكترونية والتسويق الرقمي', hours: 3, enrolled: true },
+      { code: 'BIS415', name: 'تطوير تطبيقات الويب المتقدمة (اختياري)', hours: 3, enrolled: false }
     ];
 
     function renderCourses() {
-      const container = document.getElementById('coursesList');
-      let total = 0;
-      container.innerHTML = '';
-      availableCourses.forEach((c, idx) => {
-        if (c.selected) total += c.hours;
-        container.innerHTML += `
-          <div class="flex items-center justify-between p-3.5 rounded-xl border ${c.selected ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'}">
+      const box = document.getElementById('coursesContainer');
+      let sum = 0;
+      box.innerHTML = '';
+      courses.forEach((c, i) => {
+        if (c.enrolled) sum += c.hours;
+        box.innerHTML += `
+          <div class="flex items-center justify-between p-3.5 rounded-xl border ${c.enrolled ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'}">
             <div>
-              <span class="text-xs font-bold text-slate-500">${c.code}</span>
+              <span class="text-xs font-mono text-slate-500">${c.code}</span>
               <h4 class="font-bold text-sm text-[#0a192f]">${c.name}</h4>
             </div>
             <div class="flex items-center gap-3">
               <span class="text-xs font-bold bg-slate-100 px-2.5 py-1 rounded">${c.hours} ساعات</span>
-              <button onclick="toggleCourse(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold ${c.selected ? 'bg-red-100 text-red-700' : 'bg-[#0a192f] text-white'}">
-                ${c.selected ? 'حذف' : 'إضافة'}
+              <button onclick="toggleCourse(${i})" class="px-3 py-1.5 rounded-lg text-xs font-bold ${c.enrolled ? 'bg-red-100 text-red-700' : 'bg-[#0a192f] text-white'}">
+                ${c.enrolled ? 'حذف' : 'تسجيل'}
               </button>
             </div>
           </div>`;
       });
-      document.getElementById('regTotalHours').textContent = total;
-      document.getElementById('dashHours').textContent = total + ' ساعة';
+      document.getElementById('regHours').textContent = sum;
     }
 
-    function toggleCourse(idx) {
-      const currentTotal = availableCourses.reduce((acc, c) => acc + (c.selected ? c.hours : 0), 0);
-      if (!availableCourses[idx].selected && currentTotal + availableCourses[idx].hours > 18) {
-        alert('لا يمكن تجاوز الحد الأقصى للتسجيل (18 ساعة معتمدة)!');
+    function toggleCourse(i) {
+      const total = courses.reduce((s, c) => s + (c.enrolled ? c.hours : 0), 0);
+      if (!courses[i].enrolled && total + courses[i].hours > 18) {
+        alert('الحد الأقصى للتسجيل هو 18 ساعة معتمدة.');
         return;
       }
-      availableCourses[idx].selected = !availableCourses[idx].selected;
+      courses[i].enrolled = !courses[i].enrolled;
       renderCourses();
     }
 
-    function showTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tabId).classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-amber-500', 'text-[#0a192f]');
-        btn.classList.add('text-slate-300');
-      });
-      event.currentTarget.classList.add('bg-amber-500', 'text-[#0a192f]');
-      event.currentTarget.classList.remove('text-slate-300');
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
+      if (btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.remove('bg-amber-500', 'text-[#0a192f]');
+          b.classList.add('text-slate-300');
+        });
+        btn.classList.add('bg-amber-500', 'text-[#0a192f]');
+        btn.classList.remove('text-slate-300');
+      }
+    }
+
+    function toggleLang() {
+      const html = document.documentElement;
+      if (html.dir === 'rtl') {
+        html.dir = 'ltr';
+        html.lang = 'en';
+        alert('Switched layout direction to English (LTR)');
+      } else {
+        html.dir = 'rtl';
+        html.lang = 'ar';
+        alert('تم التحويل إلى الواجهة العربية (RTL)');
+      }
     }
 
     function logout() {
