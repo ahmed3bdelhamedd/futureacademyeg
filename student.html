@@ -14,7 +14,7 @@
 </head>
 <body class="bg-slate-100 text-slate-800 flex min-h-screen">
 
-  <!-- القائمة الجانبية (تضم نفس أقسام UMIS المطورة) -->
+  <!-- القائمة الجانبية -->
   <aside id="sidebar" class="w-72 bg-[#0a192f] text-white flex flex-col justify-between shrink-0 hidden lg:flex">
     <div>
       <!-- الهيدر والشعار -->
@@ -26,7 +26,7 @@
         </div>
       </div>
 
-      <!-- بطاقة الترحيب السريعة -->
+      <!-- بطاقة الترحيب السريعة (الاسم والكود فقط) -->
       <div class="p-4 mx-3 mt-4 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-2">
         <div class="flex items-center gap-2 text-amber-400 font-bold">
           <i class="fa-solid fa-user-graduate"></i>
@@ -44,7 +44,7 @@
         </div>
       </div>
 
-      <!-- روابط القائمة المطابقة لنظام المعهد -->
+      <!-- روابط القائمة -->
       <nav class="p-3 space-y-1 text-xs font-bold mt-2">
         <button onclick="showTab('home', this)" class="nav-btn w-full text-right px-4 py-3 rounded-xl bg-amber-500 text-[#0a192f] flex items-center gap-3">
           <i class="fa-solid fa-house w-4"></i> الصفحة الرئيسية
@@ -88,7 +88,7 @@
         <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-10 h-10 lg:hidden object-contain" />
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200">لائحة: نظم معلومات الأعمال 2021-2022</span>
+            <span class="text-xs font-extrabold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200">لائحة تجريبية: نظم معلومات الأعمال</span>
             <span class="hidden sm:inline text-xs font-bold text-slate-500">2026-2027 - الفصل الدراسي الأول</span>
           </div>
           <h1 class="font-black text-base md:text-lg text-[#0a192f] mt-1">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة</h1>
@@ -106,7 +106,6 @@
 
       <!-- 1. الصفحة الرئيسية -->
       <section id="tab-home" class="tab-section space-y-6">
-        <!-- رسالة المؤسسة -->
         <div class="bg-gradient-to-l from-[#0a192f] to-[#1d3557] text-white p-5 rounded-2xl shadow-sm flex items-start gap-4">
           <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
             <i class="fa-solid fa-building-columns text-lg"></i>
@@ -119,11 +118,11 @@
           </div>
         </div>
 
-        <!-- بطاقة البيانات الأكاديمية الأساسية (مطابقة لبياناتك) -->
+        <!-- بطاقة البيانات الأكاديمية (الاسم والكود فقط حقيقيان، والباقي بيانات وهمية للتجربة) -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="bg-slate-50 px-6 py-3.5 border-b border-slate-200 flex justify-between items-center">
             <h3 class="font-extrabold text-sm text-[#0a192f]"><i class="fa-solid fa-id-card text-amber-600 ml-2"></i> البيانات الأكاديمية للطالب</h3>
-            <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">حالة السداد: تم السداد</span>
+            <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">حالة السداد: مسدد (تجريبي)</span>
           </div>
           <div class="p-6 grid md:grid-cols-3 gap-6 text-sm">
             <div class="space-y-3">
@@ -133,25 +132,25 @@
               </div>
               <div>
                 <span class="text-xs text-slate-400 block">تخصص رئيسي / فرعي</span>
-                <strong class="text-slate-700">نظم معلومات الأعمال (BIS)</strong>
+                <strong class="text-slate-700">تخصص افتراضي (BIS Demo)</strong>
               </div>
             </div>
 
             <div class="space-y-3">
               <div>
                 <span class="text-xs text-slate-400 block">المستوى الدراسي والدرجة</span>
-                <strong class="text-slate-700">المستوى الرابع — درجة البكالوريوس</strong>
+                <strong class="text-slate-700">المستوى الثالث — بكالوريوس (بيانات وهمية)</strong>
               </div>
               <div>
                 <span class="text-xs text-slate-400 block">المرشد الأكاديمي</span>
-                <strong class="text-[#0a192f]"><i class="fa-solid fa-user-tie text-amber-600 ml-1"></i> د/ ابراهيم رمضان</strong>
+                <strong class="text-[#0a192f]"><i class="fa-solid fa-user-tie text-amber-600 ml-1"></i> د/ خالد حسن منصور (افتراضي)</strong>
               </div>
             </div>
 
             <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-center items-center text-center">
-              <span class="text-xs font-bold text-slate-500">المعدل التراكمي (CGPA)</span>
-              <span class="text-3xl font-black text-[#0a192f] my-1">2.87</span>
-              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">تقدير عام: جيد</span>
+              <span class="text-xs font-bold text-slate-500">المعدل التراكمي (CGPA - وهمي)</span>
+              <span class="text-3xl font-black text-[#0a192f] my-1">3.45</span>
+              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">تقدير افتراضي: جيد جداً</span>
             </div>
           </div>
         </div>
@@ -160,16 +159,16 @@
         <div class="grid md:grid-cols-2 gap-6">
           <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5">
             <h3 class="font-extrabold text-sm text-amber-700 mb-3 flex items-center gap-2">
-              <i class="fa-solid fa-bell"></i> تنبيهات هامة للطالب
+              <i class="fa-solid fa-bell"></i> تنبيهات هامة للطالب (بيانات تجريبية)
             </h3>
             <ul class="space-y-2.5 text-xs font-bold text-slate-700">
               <li class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center justify-between">
                 <span><i class="fa-solid fa-circle-check text-emerald-600 ml-2"></i> المصروفات المتبقية عليك</span>
-                <span class="font-mono text-sm">0.00 ج.م</span>
+                <span class="font-mono text-sm">1,250.00 ج.م (وهمي)</span>
               </li>
               <li class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 flex items-center gap-2">
                 <i class="fa-solid fa-check-double text-blue-600"></i>
-                <span>المقررات اعتمدت للطالب من المرشد الأكاديمي (د/ ابراهيم رمضان)</span>
+                <span>المقررات اعتمدت للطالب (حالة تجريبية للعرض)</span>
               </li>
             </ul>
           </div>
@@ -200,11 +199,11 @@
       <section id="tab-register" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
           <div>
-            <h3 class="font-extrabold text-[#0a192f]">تسجيل مقررات الفصل الدراسي الأول 2026-2027</h3>
-            <p class="text-xs text-slate-500">المرشد الأكاديمي: د/ ابراهيم رمضان — الحد الأقصى 18 ساعة معتمدة</p>
+            <h3 class="font-extrabold text-[#0a192f]">تسجيل مقررات الفصل الدراسي (بيانات وهمية)</h3>
+            <p class="text-xs text-slate-500">المرشد الأكاديمي الافتراضي: د/ خالد حسن منصور — الحد الأقصى 18 ساعة معتمدة</p>
           </div>
           <span class="bg-[#0a192f] text-white px-4 py-2 rounded-xl text-xs font-bold">
-            الساعات المسجلة: <strong id="regHours" class="text-amber-400">15</strong> ساعة
+            الساعات المسجلة: <strong id="regHours" class="text-amber-400">12</strong> ساعة
           </span>
         </div>
         <div id="coursesContainer" class="space-y-3"></div>
@@ -214,8 +213,8 @@
       <section id="tab-exams" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
           <div>
-            <h3 class="font-extrabold text-[#0a192f]">جدول وأماكن لجان الامتحانات — مقر العبور</h3>
-            <p class="text-xs text-slate-500">رقم الجلوس: <strong class="text-[#0a192f]">4182</strong> | يرجى الحضور قبل موعد اللجنة بـ 20 دقيقة</p>
+            <h3 class="font-extrabold text-[#0a192f]">جدول وأماكن لجان الامتحانات (بيانات تجريبية)</h3>
+            <p class="text-xs text-slate-500">رقم الجلوس الافتراضي: <strong class="text-[#0a192f]">9940</strong></p>
           </div>
           <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2 rounded-xl text-xs font-bold">
             <i class="fa-solid fa-print ml-1"></i> طباعة بطاقة اللجان
@@ -234,25 +233,18 @@
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr>
-                <td class="p-3 font-bold">نظم تخطيط موارد المؤسسات (ERP)</td>
-                <td class="p-3">الأحد 10/01/2027</td>
-                <td class="p-3">09:30 ص - 11:30 ص</td>
-                <td class="p-3">المبنى الرئيسي - الدور الثاني</td>
-                <td class="p-3"><span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded text-xs font-extrabold">مدرج (3) - مقعد 42</span></td>
+                <td class="p-3 font-bold">مقرر تجريبي 1 - نظم المعلومات</td>
+                <td class="p-3">الاثنين 11/01/2027</td>
+                <td class="p-3">10:00 ص - 12:00 م</td>
+                <td class="p-3">مبنى أ - الدور الأول</td>
+                <td class="p-3"><span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded text-xs font-extrabold">لجنة (102) - مقعد 11</span></td>
               </tr>
               <tr>
-                <td class="p-3 font-bold">ذكاء الأعمال وتحليل البيانات (BI)</td>
-                <td class="p-3">الأربعاء 13/01/2027</td>
-                <td class="p-3">09:30 ص - 11:30 ص</td>
-                <td class="p-3">مبنى المعامل - الدور الثالث</td>
-                <td class="p-3"><span class="bg-blue-100 text-blue-900 px-2.5 py-1 rounded text-xs font-extrabold">قاعة 304 - مقعد 18</span></td>
-              </tr>
-              <tr>
-                <td class="p-3 font-bold">أمن المعلومات وحوكمة البيانات</td>
-                <td class="p-3">السبت 16/01/2027</td>
-                <td class="p-3">12:30 م - 02:30 م</td>
-                <td class="p-3">المبنى الرئيسي - الدور الأول</td>
-                <td class="p-3"><span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded text-xs font-extrabold">مدرج (1) - مقعد 15</span></td>
+                <td class="p-3 font-bold">مقرر تجريبي 2 - قواعد البيانات</td>
+                <td class="p-3">الخميس 14/01/2027</td>
+                <td class="p-3">10:00 ص - 12:00 م</td>
+                <td class="p-3">مبنى ب - الدور الثاني</td>
+                <td class="p-3"><span class="bg-blue-100 text-blue-900 px-2.5 py-1 rounded text-xs font-extrabold">لجنة (205) - مقعد 27</span></td>
               </tr>
             </tbody>
           </table>
@@ -262,8 +254,8 @@
       <!-- 4. درجات الطالب الحالية -->
       <section id="tab-grades" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex justify-between items-center mb-4">
-          <h3 class="font-extrabold text-[#0a192f]">درجات الطالب الحالية (أعمال السنة والنتائج المعتمدة)</h3>
-          <span class="text-xs font-extrabold bg-blue-50 text-blue-800 px-3 py-1 rounded-full">CGPA: 2.87</span>
+          <h3 class="font-extrabold text-[#0a192f]">درجات الطالب الحالية (بيانات وهمية للتجربة)</h3>
+          <span class="text-xs font-extrabold bg-blue-50 text-blue-800 px-3 py-1 rounded-full">CGPA: 3.45</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-right">
@@ -278,10 +270,8 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              <tr><td class="p-3 font-mono text-xs">BIS401</td><td class="p-3 font-bold">نظم تخطيط موارد المؤسسات (ERP)</td><td class="p-3">3</td><td class="p-3 font-bold text-emerald-700">36</td><td class="p-3 text-slate-400">قيد الرصد</td><td class="p-3">-</td></tr>
-              <tr><td class="p-3 font-mono text-xs">BIS405</td><td class="p-3 font-bold">ذكاء الأعمال وتحليل البيانات</td><td class="p-3">3</td><td class="p-3 font-bold text-emerald-700">35</td><td class="p-3 text-slate-400">قيد الرصد</td><td class="p-3">-</td></tr>
-              <tr><td class="p-3 font-mono text-xs">BIS302</td><td class="p-3 font-bold">تحليل وتصميم نظم المعلومات</td><td class="p-3">3</td><td class="p-3">34</td><td class="p-3">48</td><td class="p-3 font-extrabold text-blue-700">B+</td></tr>
-              <tr><td class="p-3 font-mono text-xs">ACC301</td><td class="p-3 font-bold">المحاسبة الإدارية والتكاليف</td><td class="p-3">3</td><td class="p-3">33</td><td class="p-3">46</td><td class="p-3 font-extrabold text-blue-700">B</td></tr>
+              <tr><td class="p-3 font-mono text-xs">DEMO301</td><td class="p-3 font-bold">مقرر تجريبي - تحليل النظم</td><td class="p-3">3</td><td class="p-3 font-bold text-emerald-700">35</td><td class="p-3">51</td><td class="p-3 font-extrabold text-emerald-700">A</td></tr>
+              <tr><td class="p-3 font-mono text-xs">DEMO304</td><td class="p-3 font-bold">مقرر تجريبي - محاسبة مالية</td><td class="p-3">3</td><td class="p-3 font-bold text-emerald-700">32</td><td class="p-3">47</td><td class="p-3 font-extrabold text-blue-700">B+</td></tr>
             </tbody>
           </table>
         </div>
@@ -289,29 +279,28 @@
 
       <!-- 5. صندوق الوارد -->
       <section id="tab-inbox" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h3 class="font-extrabold text-[#0a192f]">صندوق الوارد والرسائل الإدارية</h3>
+        <h3 class="font-extrabold text-[#0a192f]">صندوق الوارد والرسائل الإدارية (تجريبي)</h3>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
           <div class="flex justify-between text-xs text-slate-500">
-            <span class="font-bold text-[#0a192f]">الإرشاد الأكاديمي — د/ ابراهيم رمضان</span>
-            <span>منذ يومين</span>
+            <span class="font-bold text-[#0a192f]">الإرشاد الأكاديمي (بيانات وهمية)</span>
+            <span>اليوم</span>
           </div>
-          <p class="text-xs text-slate-700">تم اعتماد استمارة تسجيل المقررات الخاصة بك للفصل الدراسي الأول 2026-2027 بنجاح.</p>
+          <p class="text-xs text-slate-700">رسالة تجريبية تفيد باعتماد تسجيل المقررات للفصل الدراسي الحالي.</p>
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
           <div class="flex justify-between text-xs text-slate-500">
-            <span class="font-bold text-[#0a192f]">إدارة شؤون الطلاب والخزينة</span>
-            <span>منذ أسبوع</span>
+            <span class="font-bold text-[#0a192f]">شؤون الطلاب (بيانات وهمية)</span>
+            <span>أمس</span>
           </div>
-          <p class="text-xs text-slate-700">تم تأكيد سداد المصروفات الدراسية بالكامل (الرصيد المتبقي 0.00 ج.م).</p>
+          <p class="text-xs text-slate-700">تنبيه تجريبي خاص بمواعيد تسليم الأوراق والمصروفات.</p>
         </div>
       </section>
 
       <!-- 6. التدريب الصيفي -->
       <section id="tab-training" class="tab-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h3 class="font-extrabold text-[#0a192f]">التدريب الصيفي ورابطة الخريجين</h3>
-        <p class="text-xs text-slate-600">يمكنك تسجيل جهة التدريب الميداني أو التقديم على حوافز التفوق الرياضي والثقافي.</p>
-        <form onsubmit="event.preventDefault(); alert('تم إرسال طلبك بنجاح إلى إدارة التدريب بالمعهد!');" class="grid md:grid-cols-2 gap-4">
-          <input type="text" required placeholder="اسم جهة التدريب (مثال: بنك مصر / مؤسسة أهل مصر)" class="p-3 border rounded-xl text-sm" />
+        <h3 class="font-extrabold text-[#0a192f]">التدريب الصيفي والأنشطة</h3>
+        <form onsubmit="event.preventDefault(); alert('تم إرسال طلب تجريبي بنجاح!');" class="grid md:grid-cols-2 gap-4">
+          <input type="text" required placeholder="اسم جهة التدريب (مثال: شركة تجريبية)" class="p-3 border rounded-xl text-sm" />
           <button type="submit" class="bg-[#0a192f] hover:bg-amber-600 text-white font-bold rounded-xl py-3 text-sm transition">تسجيل بيانات التدريب</button>
         </form>
       </section>
@@ -336,12 +325,11 @@
 
   <script>
     const courses = [
-      { code: 'BIS401', name: 'نظم تخطيط موارد المؤسسات (ERP)', hours: 3, enrolled: true },
-      { code: 'BIS405', name: 'ذكاء الأعمال وتحليل البيانات (BI)', hours: 3, enrolled: true },
-      { code: 'BIS408', name: 'مشروع التخرج (1)', hours: 3, enrolled: true },
-      { code: 'BIS410', name: 'أمن المعلومات وحوكمة البيانات', hours: 3, enrolled: true },
-      { code: 'BIS412', name: 'التجارة الإلكترونية والتسويق الرقمي', hours: 3, enrolled: true },
-      { code: 'BIS415', name: 'تطوير تطبيقات الويب المتقدمة (اختياري)', hours: 3, enrolled: false }
+      { code: 'DEMO101', name: 'مقرر تجريبي 1 - نظم المعلومات', hours: 3, enrolled: true },
+      { code: 'DEMO102', name: 'مقرر تجريبي 2 - قواعد البيانات', hours: 3, enrolled: true },
+      { code: 'DEMO103', name: 'مقرر تجريبي 3 - إدارة المشروعات', hours: 3, enrolled: true },
+      { code: 'DEMO104', name: 'مقرر تجريبي 4 - الإحصاء التطبيقي', hours: 3, enrolled: true },
+      { code: 'DEMO105', name: 'مقرر اختياري تجريبي - التجارة الإلكترونية', hours: 3, enrolled: false }
     ];
 
     function renderCourses() {
