@@ -10,6 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .video-thumb-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .video-play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 16, 33, 0.35);
+      transition: background 0.25s ease;
+    }
+    .video-thumb-card:hover .video-play-btn {
+      background: rgba(6, 16, 33, 0.55);
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-[#061021]">
 
@@ -41,25 +60,22 @@
         </div>
       </a>
 
-      <!-- القائمة الرئيسية -->
       <nav class="hidden xl:flex items-center gap-6 text-xs font-extrabold text-slate-700">
         <a href="#programs" class="hover:text-amber-600 transition">التخصصات</a>
-        <a href="#portals" class="hover:text-amber-600 transition">البوابات الإلكترونية</a>
-        <a href="#campus-life" class="hover:text-amber-600 transition">الحياة الجامعية</a>
-        <a href="#equivalency" class="hover:text-amber-600 transition">المعادلات والنقابات</a>
-        <a href="#news" class="hover:text-amber-600 transition">الأخبار</a>
+        <a href="services.html" class="hover:text-amber-600 transition">خدماتنا (رعاية الشباب والتدريب)</a>
+        <a href="#portals" class="hover:text-amber-600 transition">البوابات</a>
+        <a href="#videos" class="hover:text-amber-600 transition">فيديوهات المعهد</a>
+        <a href="#equivalency" class="hover:text-amber-600 transition">المعادلات</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <a href="login.html" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-md transition flex items-center gap-2">
-          <i class="fa-solid fa-right-to-bracket"></i>
-          <span>تسجيل الدخول</span>
-        </a>
-      </div>
+      <a href="login.html" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-md transition flex items-center gap-2 shrink-0">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        <span>تسجيل الدخول</span>
+      </a>
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero Section بصور طلاب جامعيين -->
   <section class="hero-mesh text-white py-16 lg:py-24 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center animate-fade-up">
       <div class="lg:col-span-6 space-y-6">
@@ -73,7 +89,7 @@
         </h1>
 
         <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
-          بيئة تعليمية متكاملة تجمع بين أحدث المناهج التكنولوجية والإدارية والمحاسبية بنظام الساعات المعتمدة، مع منظومة إلكترونية موحدة للطلاب وأعضاء هيئة التدريس والإدارة.
+          منظومة تعليمية ورقمية متكاملة لمعهد المستقبل العالي (Future Academy - HITS) تجمع بين التخصصات الأربع، بوابات الطلاب والدكاترة والإدارة، الفصول الدراسية، رعاية الشباب، ووحدة التدريب.
         </p>
 
         <div class="flex flex-wrap items-center gap-3.5 pt-2">
@@ -81,8 +97,8 @@
             <span>دخول البوابة الموحدة</span>
             <i class="fa-solid fa-arrow-left"></i>
           </a>
-          <a href="#programs" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-6 py-4 rounded-2xl transition text-sm">
-            استكشف التخصصات الأربعة
+          <a href="services.html" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-6 py-4 rounded-2xl transition text-sm">
+            رعاية الشباب ووحدة التدريب
           </a>
         </div>
 
@@ -108,19 +124,19 @@
             <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[4/3]">
               <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="طلاب جامعيون يتعاونون في مشروع دراسي" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#061021]/85 via-transparent to-transparent flex items-end p-4">
-                <span class="text-xs font-bold text-white"><i class="fa-solid fa-users text-amber-400 ml-1.5"></i> مشاريع تخرج وتدريب عملي</span>
+                <span class="text-xs font-bold text-white"><i class="fa-solid fa-users text-amber-400 ml-1.5"></i> تعاون طلابي ومشاريع</span>
               </div>
             </div>
             <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-xl aspect-[16/10]">
-              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="نقاش أكاديمي بين الطلاب" class="w-full h-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="طلاب في نقاش أكاديمي" class="w-full h-full object-cover" />
             </div>
           </div>
 
           <div class="col-span-5">
             <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-xl aspect-[3/4]">
-              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="طلاب مع أجهزة الحاسب" class="w-full h-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="طلاب يدرسون بالتقنيات الحديثة" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#061021]/85 via-transparent to-transparent flex items-end p-4">
-                <span class="text-xs font-bold text-amber-300">ابتكار وتقنية</span>
+                <span class="text-xs font-bold text-amber-300">حياة جامعية حديثة</span>
               </div>
             </div>
           </div>
@@ -130,17 +146,16 @@
   </section>
 
   <!-- =========================================================
-       الأقسام والتخصصات (كل تخصص يسلم لصفحته الخاصة)
+       1. التخصصات الأربعة (كل تخصص يسلم لصفحته الخاصة)
        ========================================================= -->
   <section id="programs" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
     <div class="text-center max-w-2xl mx-auto mb-12">
-      <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Academic Programs</span>
+      <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Departments</span>
       <h2 class="text-2xl sm:text-3xl font-black text-[#061021] mt-1">الأقسام والشعب الدراسية بالمعهد</h2>
-      <p class="text-slate-600 text-xs sm:text-sm mt-2">اضغط على أي تخصص للاطلاع على الخطة الدراسية، المقررات، المعادلة، وفرص العمل</p>
+      <p class="text-slate-600 text-xs sm:text-sm mt-2">اضغط على أي تخصص للانتقال إلى صفحته الكاملة</p>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- BIS -->
       <a href="dept-bis.html" class="group modern-card p-6 flex flex-col justify-between">
         <div>
           <div class="flex justify-between items-start mb-4">
@@ -150,17 +165,14 @@
             <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">نقابة التجاريين</span>
           </div>
           <h3 class="font-black text-base text-[#061021] group-hover:text-amber-600 transition">نظم معلومات الأعمال (BIS)</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            الربط بين الإدارة وتكنولوجيا المعلومات، قواعد البيانات، تحليل النظم، ذكاء الأعمال (BI)، وتخطيط موارد المؤسسات (ERP).
-          </p>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">الربط بين الإدارة وتكنولوجيا المعلومات، قواعد البيانات، تحليل النظم، BI، وERP.</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-[#061021] group-hover:text-amber-600">
-          <span>تفاصيل التخصص والمقررات</span>
+          <span>صفحة التخصص</span>
           <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
         </div>
       </a>
 
-      <!-- CS -->
       <a href="dept-cs.html" class="group modern-card p-6 flex flex-col justify-between">
         <div>
           <div class="flex justify-between items-start mb-4">
@@ -170,17 +182,14 @@
             <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">نقابة العلميين</span>
           </div>
           <h3 class="font-black text-base text-[#061021] group-hover:text-amber-600 transition">علوم الحاسب (CS)</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            البرمجة، الخوارزميات وهياكل البيانات، هندسة البرمجيات، الشبكات، والذكاء الاصطناعي وأمن المعلومات.
-          </p>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">البرمجة، الخوارزميات، هندسة البرمجيات، الشبكات، الذكاء الاصطناعي، وأمن المعلومات.</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-[#061021] group-hover:text-amber-600">
-          <span>تفاصيل التخصص والمقررات</span>
+          <span>صفحة التخصص</span>
           <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
         </div>
       </a>
 
-      <!-- Business -->
       <a href="dept-business.html" class="group modern-card p-6 flex flex-col justify-between">
         <div>
           <div class="flex justify-between items-start mb-4">
@@ -190,17 +199,14 @@
             <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">عربي / إنجليزي</span>
           </div>
           <h3 class="font-black text-base text-[#061021] group-hover:text-amber-600 transition">إدارة الأعمال</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            الإدارة الاستراتيجية، التسويق الرقمي، الموارد البشرية، التمويل والاستثمار، وريادة الأعمال.
-          </p>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">الإدارة، التسويق، الموارد البشرية، التمويل والاستثمار باللغتين العربية والإنجليزية.</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-[#061021] group-hover:text-amber-600">
-          <span>تفاصيل التخصص والمقررات</span>
+          <span>صفحة التخصص</span>
           <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
         </div>
       </a>
 
-      <!-- Accounting -->
       <a href="dept-accounting.html" class="group modern-card p-6 flex flex-col justify-between">
         <div>
           <div class="flex justify-between items-start mb-4">
@@ -210,12 +216,10 @@
             <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">عربي / إنجليزي</span>
           </div>
           <h3 class="font-black text-base text-[#061021] group-hover:text-amber-600 transition">المحاسبة والمراجعة</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            المحاسبة المالية، محاسبة التكاليف، المراجعة والتدقيق، المحاسبة الضريبية، والتحليل المالي.
-          </p>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">المحاسبة المالية، التكاليف، المراجعة، الضرائب، والتحليل المالي عربي وإنجليزي.</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-[#061021] group-hover:text-amber-600">
-          <span>تفاصيل التخصص والمقررات</span>
+          <span>صفحة التخصص</span>
           <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
         </div>
       </a>
@@ -223,17 +227,17 @@
   </section>
 
   <!-- =========================================================
-       مركز البوابات الإلكترونية والأنظمة (تسلم كل صفحات المنظومة)
+       2. البوابات الإلكترونية وخدمات رعاية الشباب والتدريب
        ========================================================= -->
   <section id="portals" class="py-16 bg-white border-y border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
-          <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Digital Ecosystem</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-[#061021] mt-1">البوابات والأنظمة الإلكترونية للمعهد</h2>
+          <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Portals & Services</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#061021] mt-1">البوابات الإلكترونية وخدماتنا</h2>
         </div>
-        <a href="login.html" class="text-xs font-extrabold text-[#061021] hover:text-amber-600 flex items-center gap-1.5">
-          <span>الانتقال إلى بوابة الدخول الموحدة</span>
+        <a href="services.html" class="bg-amber-400 hover:bg-amber-300 text-[#061021] font-black px-5 py-2.5 rounded-xl text-xs transition flex items-center gap-2 self-start md:self-auto">
+          <span>صفحة رعاية الشباب والتدريب</span>
           <i class="fa-solid fa-arrow-left"></i>
         </a>
       </div>
@@ -245,7 +249,7 @@
           </div>
           <div>
             <h3 class="font-extrabold text-sm text-[#061021]">بوابة الطلاب (UMIS)</h3>
-            <p class="text-xs text-slate-600 mt-1">تسجيل الساعات المعتمدة، الجداول، أماكن لجان الامتحانات، والنتائج.</p>
+            <p class="text-xs text-slate-600 mt-1">تسجيل المقررات، اللجان، الدرجات، وصندوق الوارد.</p>
           </div>
         </a>
 
@@ -255,7 +259,7 @@
           </div>
           <div>
             <h3 class="font-extrabold text-sm text-[#061021]">فصول الطلاب (Classroom)</h3>
-            <p class="text-xs text-slate-600 mt-1">تصفح ماتيريال المقررات، أكواد الفصول، ورفع ملفات التكليفات.</p>
+            <p class="text-xs text-slate-600 mt-1">كفر المادة وكود الروم، الماتيريال، ورفع ملف التاسك.</p>
           </div>
         </a>
 
@@ -265,7 +269,7 @@
           </div>
           <div>
             <h3 class="font-extrabold text-sm text-[#061021]">بوابة أعضاء هيئة التدريس</h3>
-            <p class="text-xs text-slate-600 mt-1">رصد درجات أعمال السنة والفاينال وحساب التقديرات ومراسلة الطلاب.</p>
+            <p class="text-xs text-slate-600 mt-1">اختيار المادة والفرقة، حساب التقديرات، وإرسال الإيميلات.</p>
           </div>
         </a>
 
@@ -275,7 +279,7 @@
           </div>
           <div>
             <h3 class="font-extrabold text-sm text-[#061021]">إدارة الفصول والتكليفات (للدكتور)</h3>
-            <p class="text-xs text-slate-600 mt-1">رفع وتعديل الماتيريال وإنشاء التكليفات وتقييم تسليمات الطلاب.</p>
+            <p class="text-xs text-slate-600 mt-1">إضافة وتعديل وحفظ الماتيريال والتكليفات ودرجات الطلاب.</p>
           </div>
         </a>
 
@@ -284,56 +288,93 @@
             <i class="fa-solid fa-building-shield"></i>
           </div>
           <div>
-            <h3 class="font-extrabold text-sm text-[#061021]">الإدارة المركزية وشئون الطلاب</h3>
-            <p class="text-xs text-slate-600 mt-1">شئون الطلاب، الخزنة والحسابات، الطلاب الوافدين، وإيميلات الشعب.</p>
+            <h3 class="font-extrabold text-sm text-[#061021]">الإدارة المركزية</h3>
+            <p class="text-xs text-slate-600 mt-1">شئون الطلاب، الخزنة والحسابات، الوافدين، وإيميلات الشعب.</p>
           </div>
         </a>
 
-        <a href="login.html" class="p-5 rounded-3xl bg-[#061021] text-white hover:bg-amber-500 hover:text-[#061021] transition flex items-start gap-4">
-          <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-key"></i>
+        <a href="services.html" class="p-5 rounded-3xl bg-slate-50 border border-slate-200 hover:border-amber-500 transition flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-sky-700 text-white flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-campground"></i>
           </div>
           <div>
-            <h3 class="font-extrabold text-sm">تسجيل الدخول الموحد</h3>
-            <p class="text-xs opacity-80 mt-1">الدخول بحساب الطالب أو عضو هيئة التدريس أو الإدارة.</p>
+            <h3 class="font-extrabold text-sm text-[#061021]">رعاية الشباب ووحدة التدريب</h3>
+            <p class="text-xs text-slate-600 mt-1">الرحلات، المعسكرات، GDG، ICF، هواوي، ووحدة التدريب.</p>
           </div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- الحياة الطلابية والمعادلات -->
-  <section id="campus-life" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+  <!-- =========================================================
+       3. قسم الفيديوهات والأنشطة الطلابية (صور + فيديوهات)
+       ========================================================= -->
+  <section id="videos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+      <div>
+        <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Campus Media & Videos</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#061021] mt-1">لقطات وفيديوهات من حياة الطلاب والأنشطة</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 max-w-md">
+        اضغط على أي فيديو لمشاهدته مباشرة في مشغل الفيديو المدمج بالصفحة.
+      </p>
+    </div>
+
     <div class="grid md:grid-cols-3 gap-6">
+      <!-- فيديو 1 -->
       <div class="modern-card overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="التدريب الصيفي" class="w-full h-48 object-cover" />
-        <div class="p-6">
-          <span class="text-[11px] font-extrabold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">التدريب الميداني</span>
-          <h3 class="text-base font-extrabold text-[#061021] mt-3">تدريب صيفي ورابطة خريجين</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">تأهيل الطلاب عملياً في كبرى المؤسسات والشركات وربط الخريجين بسوق العمل.</p>
+        <div onclick="openVideoModal('جولة داخل الحياة الجامعية وأنشطة الطلاب', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4')" class="video-thumb-card h-48">
+          <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80" alt="فيديو الأنشطة الطلابية" class="w-full h-full object-cover" />
+          <div class="video-play-btn">
+            <span class="w-14 h-14 rounded-full bg-amber-400 text-[#061021] flex items-center justify-center text-xl shadow-xl">
+              <i class="fa-solid fa-play mr-0.5"></i>
+            </span>
+          </div>
+        </div>
+        <div class="p-5">
+          <span class="text-[11px] font-extrabold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full">رعاية الشباب</span>
+          <h3 class="font-extrabold text-sm text-[#061021] mt-2.5">الفعاليات والأنشطة الطلابية (GDG • ICF • هواوي)</h3>
+          <p class="text-xs text-slate-600 mt-1">مقتطفات من الأنشطة واللقاءات والرحلات والمعسكرات الطلابية.</p>
         </div>
       </div>
 
+      <!-- فيديو 2 -->
       <div class="modern-card overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80" alt="المؤتمرات والأنشطة" class="w-full h-48 object-cover" />
-        <div class="p-6">
-          <span class="text-[11px] font-extrabold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">منح المتفوقين</span>
-          <h3 class="text-base font-extrabold text-[#061021] mt-3">حوافز التفوق العلمي والرياضي</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">إعفاءات تصل إلى 100% للمراكز الأولى في الأنشطة والمسابقات المعتمدة.</p>
+        <div onclick="openVideoModal('التدريب العملي ومشاريع الطلاب التقنية', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4')" class="video-thumb-card h-48">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80" alt="فيديو التدريب العملي" class="w-full h-full object-cover" />
+          <div class="video-play-btn">
+            <span class="w-14 h-14 rounded-full bg-amber-400 text-[#061021] flex items-center justify-center text-xl shadow-xl">
+              <i class="fa-solid fa-play mr-0.5"></i>
+            </span>
+          </div>
+        </div>
+        <div class="p-5">
+          <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">وحدة التدريب</span>
+          <h3 class="font-extrabold text-sm text-[#061021] mt-2.5">التدريب الصيفي والعمل الجماعي داخل المعامل</h3>
+          <p class="text-xs text-slate-600 mt-1">تأهيل الطلاب عملياً في التخصصات التقنية والإدارية والمحاسبية.</p>
         </div>
       </div>
 
+      <!-- فيديو 3 -->
       <div class="modern-card overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80" alt="المعامل والتقنية" class="w-full h-48 object-cover" />
-        <div class="p-6">
-          <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">البنية التحتية</span>
-          <h3 class="text-base font-extrabold text-[#061021] mt-3">11 معمل حاسب وقاعات ذكية</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">معامل متخصصة للشبكات والروبوتات والجرافيك ومكتبة إلكترونية متكاملة.</p>
+        <div onclick="openVideoModal('الحرم الجامعي وروح التعاون بين الطلاب', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4')" class="video-thumb-card h-48">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="فيديو الحياة الجامعية" class="w-full h-full object-cover" />
+          <div class="video-play-btn">
+            <span class="w-14 h-14 rounded-full bg-amber-400 text-[#061021] flex items-center justify-center text-xl shadow-xl">
+              <i class="fa-solid fa-play mr-0.5"></i>
+            </span>
+          </div>
+        </div>
+        <div class="p-5">
+          <span class="text-[11px] font-extrabold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">الحياة الجامعية</span>
+          <h3 class="font-extrabold text-sm text-[#061021] mt-2.5">بيئة الدراسة والمشاريع الطلابية بالمعهد</h3>
+          <p class="text-xs text-slate-600 mt-1">نظرة سريعة على أجواء الدراسة والمناقشات والمشاريع الجماعية.</p>
         </div>
       </div>
     </div>
 
-    <div id="equivalency" class="grid lg:grid-cols-2 gap-6">
+    <!-- قرارات المعادلة -->
+    <div id="equivalency" class="grid lg:grid-cols-2 gap-6 pt-4">
       <div class="bg-[#061021] text-white p-7 rounded-3xl space-y-2.5">
         <span class="text-xs font-extrabold text-amber-400">قرار المجلس الأعلى للجامعات رقم 75 لسنة 2025</span>
         <h3 class="text-lg font-black">معادلة نظم معلومات الأعمال والشعب التجارية</h3>
@@ -352,43 +393,53 @@
     </div>
   </section>
 
-  <!-- الأخبار -->
-  <section id="news" class="py-14 bg-slate-100 border-t border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <h2 class="text-2xl font-black text-[#061021] mb-8">أحدث أخبار وفعاليات الأكاديمية</h2>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-3xl border border-slate-200/80">
-          <span class="text-xs font-bold text-amber-600">نوفمبر 2026</span>
-          <h3 class="font-extrabold text-[#061021] mt-2 text-base">المؤتمر العلمي الدولي الأول</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">مستقبل ريادة الأعمال والوظائف الذكية في ظل التحول الأخضر والتنمية المستدامة.</p>
-        </div>
-        <div class="bg-white p-6 rounded-3xl border border-slate-200/80">
-          <span class="text-xs font-bold text-amber-600">رعاية الشباب</span>
-          <h3 class="font-extrabold text-[#061021] mt-2 text-base">حملة التبرع بالدم والأنشطة الطلابية</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">مشاركة طلابية مجتمعية وتنظيم فعاليات ثقافية ورياضية داخل الحرم الجامعي.</p>
-        </div>
-        <div class="bg-white p-6 rounded-3xl border border-slate-200/80">
-          <span class="text-xs font-bold text-amber-600">المكتبة الرقمية</span>
-          <h3 class="font-extrabold text-[#061021] mt-2 text-base">بنك المعرفة المصري والمراجع</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">إتاحة مصادر البحث العلمي والدوريات والمراجع الإلكترونية للطلاب والباحثين.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- الفوتر -->
   <footer class="bg-[#061021] text-slate-300 py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-xs">
       <div class="flex items-center gap-3">
         <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-10 h-10 bg-white rounded-xl p-1 object-contain" />
         <div>
-          <p class="font-extrabold text-white text-sm">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (HITS)</p>
+          <p class="font-extrabold text-white text-sm">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (Future Academy - HITS)</p>
           <p class="text-slate-400">الكيلو 32 طريق القاهرة – الإسماعيلية الصحراوي، العبور • كود التنسيق 1047</p>
         </div>
       </div>
       <p class="text-slate-500">© 2026 Future Academy (HITS). جميع الحقوق محفوظة.</p>
     </div>
   </footer>
+
+  <!-- نافذة عرض الفيديو (Video Modal) -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#061021] text-white w-full max-w-3xl rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+      <div class="flex justify-between items-center px-5 py-4 border-b border-white/10">
+        <h4 id="videoModalTitle" class="font-extrabold text-sm sm:text-base text-amber-400"></h4>
+        <button type="button" onclick="closeVideoModal()" class="text-slate-300 hover:text-white text-lg px-2">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bg-black aspect-video">
+        <video id="videoPlayer" controls autoplay class="w-full h-full"></video>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openVideoModal(title, src) {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('videoPlayer');
+      document.getElementById('videoModalTitle').textContent = title;
+      player.src = src;
+      modal.classList.remove('hidden');
+      player.play().catch(() => {});
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('videoPlayer');
+      player.pause();
+      player.src = '';
+      modal.classList.add('hidden');
+    }
+  </script>
 
 </body>
 </html>
