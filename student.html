@@ -12,6 +12,7 @@
 </head>
 <body class="bg-slate-100 text-slate-800 flex min-h-screen">
 
+  <!-- القائمة الجانبية -->
   <aside id="sidebar" class="w-72 bg-[#0a192f] text-white flex flex-col justify-between shrink-0 hidden lg:flex">
     <div>
       <div class="p-5 border-b border-slate-800 flex items-center gap-3">
@@ -45,6 +46,10 @@
         </button>
 
         <div class="pt-3 pb-1 px-4 text-[10px] uppercase tracking-wider text-slate-400">الشئون الأكاديمية</div>
+        <a href="classroom-student.html" class="w-full text-right px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/30 flex items-center justify-between transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-chalkboard w-4"></i> كلاس روم الطالب</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        </a>
         <button onclick="showTab('register', this)" class="nav-btn w-full text-right px-4 py-2.5 rounded-xl hover:bg-white/10 text-slate-300 flex items-center gap-3">
           <i class="fa-solid fa-book-medical w-4"></i> تسجيل مقررات
         </button>
@@ -74,6 +79,7 @@
     </div>
   </aside>
 
+  <!-- المحتوى الرئيسي -->
   <main class="flex-1 flex flex-col">
     <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap justify-between items-center gap-4">
       <div class="flex items-center gap-3">
@@ -87,7 +93,11 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="classroom-student.html" class="bg-[#0a192f] hover:bg-amber-500 text-white hover:text-[#0a192f] px-4 py-2 rounded-xl text-xs font-extrabold shadow-xs transition flex items-center gap-2">
+          <i class="fa-solid fa-chalkboard text-amber-400"></i>
+          <span>كلاس روم الطالب</span>
+        </a>
         <button onclick="logout()" class="bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 transition flex items-center gap-2">
           <i class="fa-solid fa-right-from-bracket text-red-500"></i> تسجيل الخروج
         </button>
@@ -167,6 +177,10 @@
               <i class="fa-solid fa-star text-amber-500"></i> الوصول السريع للخدمات
             </h3>
             <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+              <a href="classroom-student.html" class="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-[#0a192f] text-right transition flex items-center justify-between">
+                <span><i class="fa-solid fa-chalkboard text-amber-600 ml-1"></i> كلاس روم الطالب</span>
+                <i class="fa-solid fa-arrow-left text-[10px]"></i>
+              </a>
               <button onclick="showTab('register')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-right transition">
                 <i class="fa-solid fa-book-medical text-amber-600 ml-1"></i> تسجيل مقررات
               </button>
@@ -175,9 +189,6 @@
               </button>
               <button onclick="showTab('grades')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-right transition">
                 <i class="fa-solid fa-chart-line text-amber-600 ml-1"></i> درجات الطالب الحالية
-              </button>
-              <button onclick="showTab('inbox')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-right transition">
-                <i class="fa-solid fa-inbox text-amber-600 ml-1"></i> صندوق الوارد
               </button>
             </div>
           </div>
