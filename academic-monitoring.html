@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متابعة حركة العمليات الدراسية | معهد المستقبل العالي (HITS)</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- الهيدر الرئيسي -->
+  <header class="bg-[#061021] text-white shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center gap-3.5">
+        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-12 h-12 bg-white rounded-2xl p-1.5 object-contain shadow" />
+        <div>
+          <span class="text-[11px] font-bold text-amber-400 block">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (HITS)</span>
+          <h1 class="font-black text-base sm:text-lg">مراقبة ومتابعة حركة العمليات الدراسية</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="hidden sm:block text-left bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
+          <span class="block text-[10px] text-slate-400">مراقبة إدارية</span>
+          <span class="text-xs font-mono text-amber-400 font-bold" dir="ltr">management@fa-hists.edu.eg</span>
+        </div>
+        <a href="management.html" class="bg-amber-400 hover:bg-amber-300 text-[#061021] px-4 py-2 rounded-xl text-xs font-black transition">لوحة الإدارة</a>
+        <a href="index.html" class="bg-white/10 hover:bg-white/15 text-white px-3 py-2 rounded-xl text-xs font-bold transition">الرئيسية</a>
+        <a href="login.html" class="bg-red-500/20 hover:bg-red-600 text-red-200 hover:text-white px-3 py-2 rounded-xl text-xs font-bold transition">خروج</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6 animate-fade-up flex-1">
+
+    <!-- مؤشرات المتابعة العامة -->
+    <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="modern-card p-5">
+        <span class="text-xs font-extrabold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md">نشاط الدكاترة</span>
+        <p class="text-2xl font-black text-[#061021] mt-2">84%</p>
+        <p class="text-xs text-slate-500 mt-1">التزام برفع الماتيريال ورصد الدرجات</p>
+      </div>
+
+      <div class="modern-card p-5">
+        <span class="text-xs font-extrabold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md">تسليم التاسكات</span>
+        <p class="text-2xl font-black text-[#061021] mt-2">78%</p>
+        <p class="text-xs text-slate-500 mt-1">نسبة الطلاب المسلّمين للتكليفات</p>
+      </div>
+
+      <div class="modern-card p-5">
+        <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md">اعتماد الكشوف</span>
+        <p class="text-2xl font-black text-emerald-700 mt-2">2 / 3</p>
+        <p class="text-xs text-slate-500 mt-1">مقررات تم اعتماد درجاتها بالكامل</p>
+      </div>
+
+      <div class="modern-card p-5">
+        <span class="text-xs font-extrabold text-red-700 bg-red-50 px-2.5 py-0.5 rounded-md">تنبيهات المتابعة</span>
+        <p id="alertsCountBadge" class="text-2xl font-black text-red-600 mt-2">2</p>
+        <p class="text-xs text-slate-500 mt-1">عمليات تحتاج تنبيهاً إدارياً</p>
+      </div>
+    </section>
+
+    <!-- فلاتر المراقبة -->
+    <section class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <h2 class="text-sm sm:text-base font-black text-[#061021]">فلترة حركة العمليات حسب الشعبة</h2>
+        <p class="text-xs text-slate-500">مراقبة أداء أعضاء هيئة التدريس والتزام الطلاب في الوقت نفسه</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="setMonitorDept('ALL')" id="mDept-ALL" class="mdept-btn px-4 py-2 rounded-xl text-xs font-black bg-[#061021] text-amber-400 shadow">الكل</button>
+        <button type="button" onclick="setMonitorDept('BIS')" id="mDept-BIS" class="mdept-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">BIS</button>
+        <button type="button" onclick="setMonitorDept('CS')" id="mDept-CS" class="mdept-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">CS</button>
+        <button type="button" onclick="setMonitorDept('BA')" id="mDept-BA" class="mdept-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">إدارة ومحاسبة</button>
+      </div>
+    </section>
+
+    <!-- 1. مراقبة حركة الدكاترة والمقررات -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#061021] flex items-center gap-2">
+          <i class="fa-solid fa-chalkboard-user text-amber-600"></i>
+          <span>مراقبة حركة الدكاترة (الماتيريال، التكليفات، ورصد الدرجات)</span>
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="bg-slate-50 text-xs text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="p-3">عضو هيئة التدريس</th>
+              <th class="p-3">المقرر / الشعبة</th>
+              <th class="p-3 text-center">الماتيريال المرفوع</th>
+              <th class="p-3 text-center">التكليفات النشطة</th>
+              <th class="p-3 text-center">نسبة رصد الدرجات</th>
+              <th class="p-3">حالة المتابعة</th>
+              <th class="p-3 text-center">إجراء إداري</th>
+            </tr>
+          </thead>
+          <tbody id="doctorsMonitorBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. مراقبة حركة الطلاب وتسليم التاسكات والقيد -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#061021] flex items-center gap-2">
+          <i class="fa-solid fa-users-viewfinder text-blue-700"></i>
+          <span>مراقبة حركة الطلاب (التسكات، الساعات، وحالة السداد)</span>
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="bg-slate-50 text-xs text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="p-3">الكود</th>
+              <th class="p-3">اسم الطالب</th>
+              <th class="p-3">الشعبة / الفرقة</th>
+              <th class="p-3 text-center">تسليم التاسكات</th>
+              <th class="p-3 text-center">الساعات المسجلة</th>
+              <th class="p-3">حالة السداد</th>
+              <th class="p-3 text-center">تنبيه / متابعة</th>
+            </tr>
+          </thead>
+          <tbody id="studentsMonitorBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- سجل التنبيهات والإجراءات الإدارية -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-3">
+      <h3 class="text-sm font-black text-[#061021] flex items-center gap-2">
+        <i class="fa-solid fa-clipboard-check text-emerald-600"></i>
+        <span>سجل إجراءات المتابعة الإدارية</span>
+      </h3>
+      <div id="monitorActionLog" class="space-y-2 text-xs">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+          <span>تمت مراجعة كشف رصد درجات مقرر <strong>BIS401</strong> وحالة تسليمات الطلاب.</span>
+          <span class="text-slate-400">اليوم</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-auto py-4 px-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
+    معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (Future Academy - HITS) — متابعة العمليات الدراسية
+  </footer>
+
+  <script>
+    let filterDept = 'ALL';
+
+    const doctorsActivity = [
+      {
+        doctor: 'أ.د/ محمود سامي عبد الرحمن',
+        course: 'BIS401 — نظم ERP',
+        dept: 'BIS',
+        materials: 4,
+        tasks: 2,
+        gradingPct: 100,
+        status: 'منتظم ومعتمد'
+      },
+      {
+        doctor: 'د/ هالة كمال الدين',
+        course: 'BIS405 — ذكاء الأعمال (BI)',
+        dept: 'BIS',
+        materials: 3,
+        tasks: 2,
+        gradingPct: 75,
+        status: 'قيد الاستكمال'
+      },
+      {
+        doctor: 'د/ كريم حسن منصور',
+        course: 'CS302 — هندسة البرمجيات',
+        dept: 'CS',
+        materials: 3,
+        tasks: 1,
+        gradingPct: 90,
+        status: 'منتظم'
+      },
+      {
+        doctor: 'د/ إيهاب عبد الفتاح',
+        course: 'ACC202 — محاسبة الشركات',
+        dept: 'BA',
+        materials: 2,
+        tasks: 1,
+        gradingPct: 50,
+        status: 'متأخر في الرصد'
+      }
+    ];
+
+    const studentsActivity = [
+      {
+        code: '620230140',
+        name: 'احمد عبدالحميد محمد سيف النصر',
+        info: 'BIS • الفرقة الرابعة',
+        dept: 'BIS',
+        tasksDone: '2 / 2',
+        hours: '15 ساعة',
+        payment: 'خالص',
+        flagged: false
+      },
+      {
+        code: '620230215',
+        name: 'عمر طارق إبراهيم',
+        info: 'BIS • الفرقة الرابعة',
+        dept: 'BIS',
+        tasksDone: '0 / 2',
+        hours: '15 ساعة',
+        payment: 'متبقي قسط',
+        flagged: true
+      },
+      {
+        code: '620240301',
+        name: 'كريم وليد مصطفى',
+        info: 'CS • الفرقة الثالثة',
+        dept: 'CS',
+        tasksDone: '1 / 1',
+        hours: '18 ساعة',
+        payment: 'خالص',
+        flagged: false
+      },
+      {
+        code: '620240519',
+        name: 'يوسف عمرو علي',
+        info: 'BA • الفرقة الثالثة',
+        dept: 'BA',
+        tasksDone: '0 / 1',
+        hours: '12 ساعة',
+        payment: 'متبقي قسط',
+        flagged: true
+      }
+    ];
+
+    function setMonitorDept(dept) {
+      filterDept = dept;
+      document.querySelectorAll('.mdept-btn').forEach(b => {
+        b.className = 'mdept-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      document.getElementById('mDept-' + dept).className = 'mdept-btn px-4 py-2 rounded-xl text-xs font-black bg-[#061021] text-amber-400 shadow';
+      renderMonitoring();
+    }
+
+    function renderMonitoring() {
+      const docBody = document.getElementById('doctorsMonitorBody');
+      docBody.innerHTML = '';
+
+      doctorsActivity
+        .filter(d => filterDept === 'ALL' || d.dept === filterDept)
+        .forEach(d => {
+          const isDelayed = d.status.includes('متأخر');
+          docBody.innerHTML += `
+            <tr>
+              <td class="p-3 font-extrabold text-[#061021]">${d.doctor}</td>
+              <td class="p-3 text-xs font-bold">${d.course}</td>
+              <td class="p-3 text-center font-bold">${d.materials} ملفات</td>
+              <td class="p-3 text-center font-bold">${d.tasks} تكليفات</td>
+              <td class="p-3 text-center font-black text-[#061021]">${d.gradingPct}%</td>
+              <td class="p-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isDelayed ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
+                  ${d.status}
+                </span>
+              </td>
+              <td class="p-3 text-center">
+                <button type="button" onclick="remindDoctor('${d.doctor}', '${d.course}')" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                  إرسال تذكير
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+
+      const stuBody = document.getElementById('studentsMonitorBody');
+      stuBody.innerHTML = '';
+      let alerts = 0;
+
+      studentsActivity
+        .filter(s => filterDept === 'ALL' || s.dept === filterDept)
+        .forEach(s => {
+          if (s.flagged) alerts++;
+          stuBody.innerHTML += `
+            <tr class="${s.flagged ? 'bg-red-50/30' : ''}">
+              <td class="p-3 font-mono text-xs font-bold">${s.code}</td>
+              <td class="p-3 font-extrabold text-[#061021]">${s.name}</td>
+              <td class="p-3 text-xs font-bold">${s.info}</td>
+              <td class="p-3 text-center font-black ${s.tasksDone.startsWith('0') ? 'text-red-600' : 'text-emerald-700'}">${s.tasksDone}</td>
+              <td class="p-3 text-center text-xs font-bold">${s.hours}</td>
+              <td class="p-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${s.payment === 'خالص' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                  ${s.payment}
+                </span>
+              </td>
+              <td class="p-3 text-center">
+                <button type="button" onclick="followStudent('${s.name}', '${s.code}')" class="bg-slate-100 hover:bg-[#061021] hover:text-white text-[#061021] px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                  متابعة الطالب
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+
+      document.getElementById('alertsCountBadge').textContent = alerts;
+    }
+
+    function appendLog(text) {
+      const log = document.getElementById('monitorActionLog');
+      const div = document.createElement('div');
+      div.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between items-center';
+      div.innerHTML = `<span>${text}</span><span class="text-emerald-700 font-bold">الآن</span>`;
+      log.prepend(div);
+    }
+
+    function remindDoctor(docName, courseName) {
+      appendLog(`تم إرسال تنبيه متابعة إلى <strong>${docName}</strong> بخصوص مقرر <strong>${courseName}</strong>.`);
+      alert('تم إرسال تنبيه المتابعة إلى ' + docName);
+    }
+
+    function followStudent(stuName, code) {
+      appendLog(`تم تسجيل متابعة إدارية للطالب <strong>${stuName}</strong> (${code}).`);
+      alert('تم تسجيل متابعة الحالة للطالب: ' + stuName);
+    }
+
+    renderMonitoring();
+  </script>
+</body>
+</html>
