@@ -3,166 +3,352 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة الإدارة وشؤون الطلاب | معهد المستقبل العالي (HITS)</title>
+  <title>لوحة الإدارة | معهد المستقبل العالي للدراسات التكنولوجية (HITS)</title>
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen">
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <header class="bg-[#0a192f] text-white px-6 py-4 shadow">
-    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
-      <div class="flex items-center gap-3">
-        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-11 h-11 bg-white rounded-xl p-1 object-contain" />
+  <!-- الهيدر الرئيسي -->
+  <header class="bg-[#061021] text-white shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center gap-3.5">
+        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-12 h-12 bg-white rounded-2xl p-1.5 object-contain shadow" />
         <div>
-          <h1 class="font-extrabold text-base md:text-lg">نظام الإدارة المركزية وشؤون الطلاب</h1>
-          <p class="text-xs text-amber-400">معهد المستقبل العالي (HITS) — كود 1047 | management@fa-hists.edu.eg</p>
+          <span class="text-[11px] font-bold text-amber-400 block">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (HITS) — كود 1047</span>
+          <h1 class="font-black text-base sm:text-lg">لوحة الإدارة المركزية وشؤون الطلاب</h1>
         </div>
       </div>
+
       <div class="flex items-center gap-3">
-        <a href="index.html" class="text-xs text-slate-300 hover:text-white">الموقع العام</a>
-        <a href="login.html" class="bg-red-500/20 hover:bg-red-500 text-red-200 hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition">
-          <i class="fa-solid fa-right-from-bracket ml-1"></i> تسجيل الخروج
+        <div class="hidden sm:block text-left bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
+          <span class="block text-[10px] text-slate-400">حساب الإدارة</span>
+          <span class="text-xs font-mono text-amber-400 font-bold" dir="ltr">management@fa-hists.edu.eg</span>
+        </div>
+        <a href="index.html" class="text-xs text-slate-300 hover:text-amber-400 px-2.5 py-2 transition">
+          <i class="fa-solid fa-globe ml-1"></i> الرئيسية
         </a>
+        <a href="login.html" class="bg-red-500/20 hover:bg-red-600 text-red-200 hover:text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-right-from-bracket"></i> خروج
+        </a>
+      </div>
+    </div>
+
+    <!-- شريط التابات الرئيسية -->
+    <div class="bg-[#0a192f] border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap gap-2 py-2.5">
+        <button type="button" onclick="switchAdminTab('student-affairs', this)"
+          class="admin-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-amber-400 text-[#061021] shadow flex items-center gap-2 transition">
+          <i class="fa-solid fa-users-gear"></i>
+          <span>شئون الطلاب</span>
+        </button>
+
+        <button type="button" onclick="switchAdminTab('treasury', this)"
+          class="admin-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 flex items-center gap-2 transition">
+          <i class="fa-solid fa-vault"></i>
+          <span>الخزنة والحسابات</span>
+        </button>
+
+        <button type="button" onclick="switchAdminTab('international', this)"
+          class="admin-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 flex items-center gap-2 transition">
+          <i class="fa-solid fa-earth-africa"></i>
+          <span>الطلاب الوافدين</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto p-6 space-y-6 animate-fade-up">
+  <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6 animate-fade-up flex-1">
 
-    <!-- إحصائيات الشعب -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">BIS</span>
-        <p class="text-xs text-slate-500 font-bold mt-2">نظم معلومات الأعمال</p>
-        <p class="text-xs font-mono text-[#0a192f] mt-1">cor_bis_all@fa-hists.edu.eg</p>
-      </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-        <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">CS</span>
-        <p class="text-xs text-slate-500 font-bold mt-2">علوم الحاسب</p>
-        <p class="text-xs font-mono text-[#0a192f] mt-1">cor_cs_all@fa-hists.edu.eg</p>
-      </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-        <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">BA</span>
-        <p class="text-xs text-slate-500 font-bold mt-2">إدارة الأعمال والمحاسبة</p>
-        <p class="text-xs font-mono text-[#0a192f] mt-1">cor_ba_all@fa-hists.edu.eg</p>
-      </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">الطلبات</span>
-        <p class="text-xs text-slate-500 font-bold mt-2">طلبات قيد وتدريب معلقة</p>
-        <p id="pendingCount" class="text-2xl font-black text-amber-600 mt-1">3</p>
-      </div>
-    </div>
+    <!-- =========================================================
+         التاب 1: شئون الطلاب
+         ========================================================= -->
+    <section id="tab-student-affairs" class="admin-tab-content space-y-6">
 
-    <!-- قسم إرسال إيميلات للشعب -->
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-      <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-[#0a192f]"><i class="fa-solid fa-envelope-open-text text-amber-600 ml-2"></i> إرسال بريد إلكتروني جماعي حسب الشعبة</h2>
-          <p class="text-xs text-slate-500">اختر الشعبة لتحديد البريد الجماعي المخصص لها وإرسال الرسالة</p>
-        </div>
-        <span id="targetEmailBadge" class="bg-[#0a192f] text-amber-400 font-mono text-xs px-3.5 py-1.5 rounded-xl font-bold" dir="ltr">
-          cor_bis_all@fa-hists.edu.eg
-        </span>
-      </div>
-
-      <form onsubmit="sendDeptEmail(event)" class="grid md:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">الشعبة المستهدفة</label>
-          <select id="emailDeptSelect" onchange="updateDeptEmailPreview()" class="w-full p-3 border rounded-xl text-sm font-bold bg-slate-50">
-            <option value="cor_bis_all@fa-hists.edu.eg">شعبة نظم معلومات الأعمال (BIS) — cor_bis_all@fa-hists.edu.eg</option>
-            <option value="cor_cs_all@fa-hists.edu.eg">شعبة علوم الحاسب (CS) — cor_cs_all@fa-hists.edu.eg</option>
-            <option value="cor_ba_all@fa-hists.edu.eg">شعبة إدارة الأعمال والمحاسبة — cor_ba_all@fa-hists.edu.eg</option>
-          </select>
+      <!-- ملخص الشعب وإيميلات الشعب -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <span class="text-xs font-extrabold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md">BIS</span>
+          <p class="text-xs text-slate-500 font-bold mt-2">نظم معلومات الأعمال</p>
+          <p class="text-xs font-mono text-[#061021] mt-1 font-bold" dir="ltr">cor_bis_all@fa-hists.edu.eg</p>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">عنوان الرسالة</label>
-          <input type="text" id="emailSubject" required placeholder="مثال: إعلان هام بشأن الجداول أو التدريب الصيفي" class="w-full p-3 border rounded-xl text-sm" />
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-md">CS</span>
+          <p class="text-xs text-slate-500 font-bold mt-2">علوم الحاسب</p>
+          <p class="text-xs font-mono text-[#061021] mt-1 font-bold" dir="ltr">cor_cs_all@fa-hists.edu.eg</p>
         </div>
 
-        <div class="md:col-span-2">
-          <label class="block text-xs font-bold text-slate-600 mb-1">نص الرسالة</label>
-          <textarea id="emailBody" rows="3" required placeholder="اكتب نص الرسالة الموجهة لطلاب الشعبة..." class="w-full p-3 border rounded-xl text-sm"></textarea>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <span class="text-xs font-extrabold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md">BA</span>
+          <p class="text-xs text-slate-500 font-bold mt-2">إدارة الأعمال والمحاسبة</p>
+          <p class="text-xs font-mono text-[#061021] mt-1 font-bold" dir="ltr">cor_ba_all@fa-hists.edu.eg</p>
         </div>
 
-        <div class="md:col-span-2 flex justify-end">
-          <button type="submit" class="bg-[#0a192f] hover:bg-amber-500 text-white hover:text-[#0a192f] font-extrabold px-6 py-3 rounded-xl text-sm transition flex items-center gap-2">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span>إرسال الإيميل للشعبة</span>
-          </button>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md">الطلبات</span>
+          <p class="text-xs text-slate-500 font-bold mt-2">طلبات قيد وتدريب معلقة</p>
+          <p id="pendingRequestsCount" class="text-2xl font-black text-amber-600 mt-1">3</p>
         </div>
-      </form>
+      </div>
 
-      <!-- سجل الإيميلات المرسلة -->
-      <div class="mt-6 pt-5 border-t border-slate-200">
-        <h3 class="text-xs font-extrabold text-slate-600 mb-3">سجل الإيميلات المرسلة للشعب</h3>
-        <div id="sentEmailsLog" class="space-y-2 text-xs">
+      <!-- إرسال إيميلات جماعية حسب الشعبة -->
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#061021]">
+              <i class="fa-solid fa-envelope-open-text text-amber-600 ml-2"></i>
+              إرسال بريد إلكتروني جماعي للشعب الدراسية
+            </h2>
+            <p class="text-xs text-slate-500">اختر الشعبة لتوجيه الرسالة إلى بريد الشعبة المخصص</p>
+          </div>
+          <span id="deptEmailPreview" class="bg-[#061021] text-amber-400 font-mono text-xs px-4 py-2 rounded-xl font-bold" dir="ltr">
+            cor_bis_all@fa-hists.edu.eg
+          </span>
+        </div>
+
+        <form onsubmit="sendDeptEmail(event)" class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">الشعبة المستهدفة</label>
+            <select id="deptEmailSelect" onchange="updateDeptEmailPreview()" class="w-full p-3 border border-slate-300 rounded-xl text-sm font-bold bg-slate-50">
+              <option value="cor_bis_all@fa-hists.edu.eg">نظم معلومات الأعمال (BIS) — cor_bis_all@fa-hists.edu.eg</option>
+              <option value="cor_cs_all@fa-hists.edu.eg">علوم الحاسب (CS) — cor_cs_all@fa-hists.edu.eg</option>
+              <option value="cor_ba_all@fa-hists.edu.eg">إدارة الأعمال والمحاسبة — cor_ba_all@fa-hists.edu.eg</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">عنوان الإيميل</label>
+            <input type="text" id="deptEmailSubject" required placeholder="مثال: جدول المحاضرات أو موعد التدريب الصيفي" class="w-full p-3 border border-slate-300 rounded-xl text-sm" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1">نص الرسالة</label>
+            <textarea id="deptEmailBody" rows="3" required placeholder="اكتب نص الرسالة الموجهة لطلاب الشعبة..." class="w-full p-3 border border-slate-300 rounded-xl text-sm"></textarea>
+          </div>
+
+          <div class="md:col-span-2 flex justify-end">
+            <button type="submit" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold px-6 py-3 rounded-xl text-sm shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>إرسال الإيميل للشعبة</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="deptEmailsLog" class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap justify-between items-center gap-2">
-            <span><strong class="text-[#0a192f]">إلى:</strong> <span class="font-mono text-blue-700">cor_bis_all@fa-hists.edu.eg</span> — تنويه عن مواعيد تسجيل المقررات</span>
+            <span><strong class="text-[#06102f]">إلى:</strong> <span class="font-mono text-blue-700" dir="ltr">cor_bis_all@fa-hists.edu.eg</span> — تنويه عن تسجيل المقررات</span>
             <span class="text-slate-400">منذ ساعة</span>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- إدارة طلبات الطلاب -->
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-      <h2 class="text-lg font-extrabold text-[#0a192f] mb-4">طلبات شؤون الطلاب والتدريب الصيفي</h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm text-right">
-          <thead class="bg-slate-50 text-xs text-slate-600">
-            <tr>
-              <th class="p-3">رقم الطلب</th>
-              <th class="p-3">اسم الطالب</th>
-              <th class="p-3">الشعبة / الفرقة</th>
-              <th class="p-3">نوع الطلب</th>
-              <th class="p-3">الحالة</th>
-              <th class="p-3">الإجراء</th>
-            </tr>
-          </thead>
-          <tbody id="requestsTable" class="divide-y divide-slate-100"></tbody>
-        </table>
+      <!-- طلبات شؤون الطلاب -->
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#061021] mb-4">طلبات القيد والتدريب والمنح الطلابية</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-slate-50 text-xs text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="p-3">رقم الطلب</th>
+                <th class="p-3">اسم الطالب</th>
+                <th class="p-3">الشعبة / الفرقة</th>
+                <th class="p-3">نوع الطلب</th>
+                <th class="p-3">الحالة</th>
+                <th class="p-3">الإجراء</th>
+              </tr>
+            </thead>
+            <tbody id="affairsRequestsBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
       </div>
-    </div>
+
+    </section>
+
+    <!-- =========================================================
+         التاب 2: الخزنة والحسابات
+         ========================================================= -->
+    <section id="tab-treasury" class="admin-tab-content hidden space-y-6">
+
+      <!-- مؤشرات مالية -->
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-xs text-slate-500 font-bold">إجمالي المتحصلات بالخزنة</p>
+          <p id="treasuryCollected" class="text-2xl font-black text-emerald-700 mt-1">1,485,000 ج.م</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-xs text-slate-500 font-bold">المصروفات المستحقة المتبقية</p>
+          <p class="text-2xl font-black text-amber-600 mt-1">214,500 ج.م</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-xs text-slate-500 font-bold">سعر الساعة المعتمدة (BIS / تجاري)</p>
+          <p class="text-2xl font-black text-[#061021] mt-1">805 ج.م</p>
+        </div>
+      </div>
+
+      <!-- تسجيل سداد جديد في الخزنة -->
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#061021] mb-4">
+          <i class="fa-solid fa-receipt text-emerald-600 ml-2"></i>
+          تسجيل إيصال سداد مصروفات دراسية
+        </h2>
+        <form onsubmit="addPaymentReceipt(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <input type="text" id="payStudentId" required placeholder="كود الطالب (مثال: 620230140)" class="p-3 border border-slate-300 rounded-xl text-sm" />
+          <input type="text" id="payStudentName" required placeholder="اسم الطالب" class="p-3 border border-slate-300 rounded-xl text-sm" />
+          <input type="number" id="payAmount" required min="100" placeholder="المبلغ المسدد (ج.م)" class="p-3 border border-slate-300 rounded-xl text-sm" />
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl py-3 text-sm transition">
+            إصدار إيصال السداد
+          </button>
+        </form>
+      </div>
+
+      <!-- سجل حسابات الطلاب -->
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#061021] mb-4">كشف حسابات ومصروفات الطلاب</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-slate-50 text-xs text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="p-3">رقم الإيصال</th>
+                <th class="p-3">الكود</th>
+                <th class="p-3">اسم الطالب</th>
+                <th class="p-3">المبلغ المسدد</th>
+                <th class="p-3">المتبقي</th>
+                <th class="p-3">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="treasuryTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         التاب 3: الطلاب الوافدين
+         ========================================================= -->
+    <section id="tab-international" class="admin-tab-content hidden space-y-6">
+
+      <!-- ملخص الوافدين -->
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-xs text-slate-500 font-bold">إجمالي الطلاب الوافدين المقيدين</p>
+          <p id="intlCount" class="text-2xl font-black text-[#061021] mt-1">3 طلاب</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-xs text-slate-500 font-bold">خطابات القيد والإقامة الجاهزة</p>
+          <p class="text-2xl font-black text-emerald-700 mt-1">مفعّلة</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-xs text-slate-500 font-bold">المتابعة الأكاديمية للوافدين</p>
+          <p class="text-sm font-extrabold text-amber-600 mt-2">إدارة شئون الوافدين — العبور</p>
+        </div>
+      </div>
+
+      <!-- إضافة طالب وافد -->
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#061021] mb-4">
+          <i class="fa-solid fa-passport text-amber-600 ml-2"></i>
+          تسجيل ملف طالب وافد جديد
+        </h2>
+        <form onsubmit="addInternationalStudent(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <input type="text" id="intlName" required placeholder="اسم الطالب الوافد" class="p-3 border border-slate-300 rounded-xl text-sm" />
+          <input type="text" id="intlCountry" required placeholder="الجنسية / الدولة" class="p-3 border border-slate-300 rounded-xl text-sm" />
+          <select id="intlDept" class="p-3 border border-slate-300 rounded-xl text-sm font-bold bg-slate-50">
+            <option>نظم معلومات الأعمال (BIS)</option>
+            <option>علوم الحاسب (CS)</option>
+            <option>إدارة الأعمال</option>
+            <option>المحاسبة والمراجعة</option>
+          </select>
+          <button type="submit" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold rounded-xl py-3 text-sm transition">
+            إضافة الوافد
+          </button>
+        </form>
+      </div>
+
+      <!-- جدول الطلاب الوافدين -->
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#061021] mb-4">سجل الطلاب الوافدين</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-slate-50 text-xs text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="p-3">رقم الملف</th>
+                <th class="p-3">اسم الطالب</th>
+                <th class="p-3">الجنسية</th>
+                <th class="p-3">الشعبة</th>
+                <th class="p-3">حالة القيد / الإقامة</th>
+                <th class="p-3">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="intlTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
   </main>
 
+  <footer class="mt-auto py-4 px-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
+    معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (Future Academy - HITS) — الإدارة المركزية
+  </footer>
+
   <script>
-    const requests = [
+    // التبديل بين التابات الثلاث
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll('.admin-tab-content').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(b => {
+        b.classList.remove('bg-amber-400', 'text-[#061021]', 'shadow', 'font-black');
+        b.classList.add('text-slate-300', 'font-bold');
+      });
+
+      if (btn) {
+        btn.classList.add('bg-amber-400', 'text-[#061021]', 'shadow', 'font-black');
+        btn.classList.remove('text-slate-300', 'font-bold');
+      }
+    }
+
+    // بيانات تاب 1: شئون الطلاب
+    const affairsRequests = [
       { id: '#REQ-101', student: 'احمد عبدالحميد محمد سيف النصر', info: 'BIS - الفرقة الرابعة', type: 'اعتماد تدريب صيفي', status: 'قيد المراجعة' },
       { id: '#REQ-102', student: 'كريم وليد إبراهيم', info: 'CS - الفرقة الثانية', type: 'شهادة قيد', status: 'قيد المراجعة' },
-      { id: '#REQ-103', student: 'يوسف عمرو علي', info: 'BA - الفرقة الثالثة', type: 'طلب منحة تفوق', status: 'قيد المراجعة' }
+      { id: '#REQ-103', student: 'يوسف عمرو علي', info: 'BA - الفرقة الثالثة', type: 'منحة تفوق', status: 'قيد المراجعة' }
     ];
 
     function updateDeptEmailPreview() {
-      document.getElementById('targetEmailBadge').textContent = document.getElementById('emailDeptSelect').value;
+      document.getElementById('deptEmailPreview').textContent = document.getElementById('deptEmailSelect').value;
     }
 
     function sendDeptEmail(e) {
       e.preventDefault();
-      const toEmail = document.getElementById('emailDeptSelect').value;
-      const subject = document.getElementById('emailSubject').value;
-      const log = document.getElementById('sentEmailsLog');
+      const toEmail = document.getElementById('deptEmailSelect').value;
+      const subject = document.getElementById('deptEmailSubject').value;
+      const log = document.getElementById('deptEmailsLog');
 
-      const item = document.createElement('div');
-      item.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap justify-between items-center gap-2';
-      item.innerHTML = `
-        <span><strong class="text-[#0a192f]">إلى:</strong> <span class="font-mono text-emerald-800">${toEmail}</span> — ${subject}</span>
-        <span class="text-emerald-700 font-bold">تم الإرسال الآن</span>`;
-      log.prepend(item);
-
-      alert('تم تجهيز وإرسال الإيميل إلى ' + toEmail);
+      const row = document.createElement('div');
+      row.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap justify-between items-center gap-2';
+      row.innerHTML = `
+        <span><strong class="text-[#06102f]">إلى:</strong> <span class="font-mono text-emerald-800" dir="ltr">${toEmail}</span> — ${subject}</span>
+        <span class="text-emerald-700 font-bold">تم الإرسال الآن ✓</span>
+      `;
+      log.prepend(row);
+      alert('تم إرسال الإيميل إلى ' + toEmail);
       e.target.reset();
       updateDeptEmailPreview();
     }
 
-    function renderRequests() {
-      const tbody = document.getElementById('requestsTable');
-      let pending = 0;
+    function renderAffairsRequests() {
+      const tbody = document.getElementById('affairsRequestsBody');
       tbody.innerHTML = '';
-      requests.forEach((r, i) => {
+      let pending = 0;
+      affairsRequests.forEach((r, idx) => {
         if (r.status === 'قيد المراجعة') pending++;
         tbody.innerHTML += `
           <tr>
@@ -176,20 +362,123 @@
               </span>
             </td>
             <td class="p-3 flex gap-2">
-              <button onclick="updateReq(${i}, 'معتمد')" class="bg-emerald-600 text-white px-3 py-1 rounded-lg text-xs font-bold hover:bg-emerald-700">اعتماد</button>
-              <button onclick="updateReq(${i}, 'مرفوض')" class="bg-red-600 text-white px-3 py-1 rounded-lg text-xs font-bold hover:bg-red-700">رفض</button>
+              <button onclick="setRequestStatus(${idx}, 'معتمد')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-lg text-xs font-bold">اعتماد</button>
+              <button onclick="setRequestStatus(${idx}, 'مرفوض')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg text-xs font-bold">رفض</button>
             </td>
-          </tr>`;
+          </tr>
+        `;
       });
-      document.getElementById('pendingCount').textContent = pending;
+      document.getElementById('pendingRequestsCount').textContent = pending;
     }
 
-    function updateReq(idx, status) {
-      requests[idx].status = status;
-      renderRequests();
+    function setRequestStatus(idx, status) {
+      affairsRequests[idx].status = status;
+      renderAffairsRequests();
     }
 
-    renderRequests();
+    // بيانات تاب 2: الخزنة والحسابات
+    const receipts = [
+      { recNo: 'REC-8801', code: '620230140', name: 'احمد عبدالحميد محمد سيف النصر', paid: 13275, due: 0, state: 'خالص' },
+      { recNo: 'REC-8802', code: '620240211', name: 'مريم حسن محمود', paid: 10000, due: 3275, state: 'قسط متبقي' },
+      { recNo: 'REC-8803', code: '620250108', name: 'كريم وليد إبراهيم', paid: 13275, due: 0, state: 'خالص' }
+    ];
+
+    function renderTreasury() {
+      const tbody = document.getElementById('treasuryTableBody');
+      tbody.innerHTML = '';
+      receipts.forEach(item => {
+        tbody.innerHTML += `
+          <tr>
+            <td class="p-3 font-mono text-xs font-bold">${item.recNo}</td>
+            <td class="p-3 font-mono text-xs">${item.code}</td>
+            <td class="p-3 font-bold">${item.name}</td>
+            <td class="p-3 font-bold text-emerald-700">${item.paid.toLocaleString()} ج.م</td>
+            <td class="p-3 font-bold text-amber-700">${item.due.toLocaleString()} ج.م</td>
+            <td class="p-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${item.due === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${item.state}
+              </span>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function addPaymentReceipt(e) {
+      e.preventDefault();
+      const code = document.getElementById('payStudentId').value;
+      const name = document.getElementById('payStudentName').value;
+      const amount = Number(document.getElementById('payAmount').value);
+      receipts.unshift({
+        recNo: 'REC-' + Math.floor(8900 + Math.random() * 900),
+        code,
+        name,
+        paid: amount,
+        due: 0,
+        state: 'خالص'
+      });
+      renderTreasury();
+      alert('تم تسجيل إيصال السداد بنجاح في الخزنة.');
+      e.target.reset();
+    }
+
+    // بيانات تاب 3: الطلاب الوافدين
+    const intlStudents = [
+      { fileNo: 'INT-2026-01', name: 'سالم منصور العتيبي', country: 'السعودية', dept: 'نظم معلومات الأعمال (BIS)', status: 'مقيد وسارية الإقامة' },
+      { fileNo: 'INT-2026-02', name: 'لينا عبد الله الكردي', country: 'الأردن', dept: 'علوم الحاسب (CS)', status: 'مقيدة وسارية الإقامة' },
+      { fileNo: 'INT-2026-03', name: 'طارق هاشم الفيتوري', country: 'ليبيا', dept: 'إدارة الأعمال', status: 'مراجعة أوراق القيد' }
+    ];
+
+    function renderIntlStudents() {
+      const tbody = document.getElementById('intlTableBody');
+      tbody.innerHTML = '';
+      intlStudents.forEach((st, idx) => {
+        tbody.innerHTML += `
+          <tr>
+            <td class="p-3 font-mono text-xs font-bold">${st.fileNo}</td>
+            <td class="p-3 font-bold">${st.name}</td>
+            <td class="p-3">${st.country}</td>
+            <td class="p-3 text-xs font-bold">${st.dept}</td>
+            <td class="p-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${st.status.includes('سارية') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${st.status}
+              </span>
+            </td>
+            <td class="p-3">
+              <button onclick="issueIntlLetter(${idx})" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] px-3 py-1 rounded-lg text-xs font-bold transition">
+                إصدار خطاب قيد
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+      document.getElementById('intlCount').textContent = intlStudents.length + ' طلاب';
+    }
+
+    function addInternationalStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById('intlName').value;
+      const country = document.getElementById('intlCountry').value;
+      const dept = document.getElementById('intlDept').value;
+      intlStudents.push({
+        fileNo: 'INT-2026-0' + (intlStudents.length + 1),
+        name,
+        country,
+        dept,
+        status: 'قيد المراجعة'
+      });
+      renderIntlStudents();
+      alert('تم تسجيل ملف الطالب الوافد بنجاح.');
+      e.target.reset();
+    }
+
+    function issueIntlLetter(idx) {
+      alert('تم إصدار خطاب القيد والإقامة للطالب الوافد: ' + intlStudents[idx].name);
+    }
+
+    renderAffairsRequests();
+    renderTreasury();
+    renderIntlStudents();
   </script>
 </body>
 </html>
