@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة أعضاء هيئة التدريس | معهد المستقبل العالي (HITS)</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+  <!-- الهيدر -->
+  <header class="bg-[#0a192f] text-white px-6 py-4 shadow">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-11 h-11 bg-white rounded-xl p-1 object-contain" />
+        <div>
+          <h1 class="font-extrabold text-base md:text-lg">بوابة أعضاء هيئة التدريس والهيئة المعاونة</h1>
+          <p class="text-xs text-amber-400">معهد المستقبل العالي (HITS) | doctor@fa-hists.edu.eg</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-xs text-slate-300 hover:text-white">الموقع العام</a>
+        <a href="login.html" class="bg-red-500/20 hover:bg-red-500 text-red-200 hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition">
+          <i class="fa-solid fa-right-from-bracket ml-1"></i> تسجيل الخروج
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-6 space-y-6">
+    <!-- إحصائيات سريعة -->
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 font-bold">المقررات المسندة هذا الفصل</p>
+        <p class="text-2xl font-black text-[#0a192f] mt-1">3 مقررات دراسية</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 font-bold">إجمالي الطلاب المسجلين</p>
+        <p class="text-2xl font-black text-emerald-700 mt-1">245 طالب</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 font-bold">حالة رصد أعمال السنة</p>
+        <p class="text-lg font-extrabold text-amber-600 mt-1">مفتوح للرصد والاعتماد</p>
+      </div>
+    </div>
+
+    <!-- رصد درجات الطلاب -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#0a192f]">كشف رصد درجات أعمال السنة والامتحان النهائي</h2>
+          <p class="text-xs text-slate-500">المقرر: نظم تخطيط موارد المؤسسات (BIS401) — شعبة نظم معلومات الأعمال</p>
+        </div>
+        <button onclick="saveGrades()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow transition">
+          <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ واعتماد الدرجات
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="bg-slate-50 text-xs text-slate-600">
+            <tr>
+              <th class="p-3">الرقم الأكاديمي</th>
+              <th class="p-3">اسم الطالب</th>
+              <th class="p-3">أعمال السنة (من 40)</th>
+              <th class="p-3">الامتحان النهائي (من 60)</th>
+              <th class="p-3">المجموع (100)</th>
+              <th class="p-3">التقدير</th>
+            </tr>
+          </thead>
+          <tbody id="gradesTable" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- رفع المحاضرات والتكليفات -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <h3 class="font-extrabold text-[#0a192f] mb-4">نشر محاضرة أو تكليف جديد للطلاب</h3>
+      <form onsubmit="event.preventDefault(); alert('تم نشر المادة العلمية وإرسال إشعار لطلاب المقرر!');" class="grid md:grid-cols-3 gap-4">
+        <select class="p-3 border rounded-xl text-sm">
+          <option>BIS401 - نظم تخطيط موارد المؤسسات</option>
+          <option>CS302 - هندسة البرمجيات</option>
+          <option>BIS405 - ذكاء الأعمال</option>
+        </select>
+        <input type="text" required placeholder="عنوان المحاضرة أو التكليف (مثال: المحاضرة الخامسة PDF)" class="p-3 border rounded-xl text-sm" />
+        <button type="submit" class="bg-[#0a192f] hover:bg-amber-600 text-white font-bold rounded-xl py-3 text-sm transition">رفع ونشر للطلاب</button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const students = [
+      { id: '202310471', name: 'أحمد عبد الحميد محمد', cw: 37, final: 53 },
+      { id: '202310472', name: 'سارة محمد فوزي', cw: 38, final: 55 },
+      { id: '202310473', name: 'عصام حمام عاشور', cw: 32, final: 46 },
+      { id: '202310474', name: 'بسملة محمد فوزي', cw: 35, final: 50 }
+    ];
+
+    function getLetter(total) {
+      if (total >= 90) return 'A+';
+      if (total >= 85) return 'A';
+      if (total >= 80) return 'B+';
+      if (total >= 75) return 'B';
+      if (total >= 65) return 'C';
+      return 'D';
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('gradesTable');
+      tbody.innerHTML = '';
+      students.forEach((s, i) => {
+        const total = Number(s.cw) + Number(s.final);
+        tbody.innerHTML += `
+          <tr>
+            <td class="p-3 font-mono text-xs">${s.id}</td>
+            <td class="p-3 font-bold">${s.name}</td>
+            <td class="p-3"><input type="number" min="0" max="40" value="${s.cw}" onchange="updateScore(${i}, 'cw', this.value)" class="w-20 p-1.5 border rounded-lg text-center" /></td>
+            <td class="p-3"><input type="number" min="0" max="60" value="${s.final}" onchange="updateScore(${i}, 'final', this.value)" class="w-20 p-1.5 border rounded-lg text-center" /></td>
+            <td class="p-3 font-black text-[#0a192f]">${total}</td>
+            <td class="p-3 font-extrabold text-emerald-700">${getLetter(total)}</td>
+          </tr>`;
+      });
+    }
+
+    function updateScore(idx, field, val) {
+      students[idx][field] = Number(val);
+      renderTable();
+    }
+
+    function saveGrades() {
+      alert('تم اعتماد وحفظ كشف الدرجات بنجاح في قاعدة بيانات الكنترول!');
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
