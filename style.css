@@ -1,0 +1,170 @@
+/* =========================================================
+   Future Academy (HITS) - Global Custom Stylesheet
+   ========================================================= */
+
+:root {
+  --navy-dark: #061021;
+  --navy-main: #0a192f;
+  --navy-light: #162e54;
+  --gold-main: #f59e0b;
+  --gold-hover: #fbbf24;
+  --emerald-main: #10b981;
+  --bg-page: #f8fafc;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border-light: #e2e8f0;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --shadow-soft: 0 10px 30px -10px rgba(6, 16, 33, 0.08);
+  --shadow-hover: 0 20px 35px -12px rgba(6, 16, 33, 0.16);
+}
+
+/* إعدادات أساسية */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* تخصيص شريط التمرير (Scrollbar) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--navy-main);
+}
+
+/* الهيدر الزجاجي */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+/* خلفية الـ Hero المتدرجة */
+.hero-mesh {
+  background:
+    radial-gradient(circle at 15% 25%, rgba(245, 158, 11, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.15), transparent 45%),
+    linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 55%, var(--navy-light) 100%);
+}
+
+/* البطاقات التفاعلية */
+.modern-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.modern-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--gold-main);
+}
+
+/* الأزرار الأساسية */
+.btn-primary {
+  background-color: var(--navy-dark);
+  color: #ffffff;
+  font-weight: 800;
+  border-radius: var(--radius-lg);
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-main);
+  color: var(--navy-dark);
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  background-color: var(--gold-main);
+  color: var(--navy-dark);
+  font-weight: 900;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.45);
+  transition: all 0.25s ease;
+}
+
+.btn-gold:hover {
+  background-color: var(--gold-hover);
+  transform: translateY(-2px);
+}
+
+/* حركة ظهور ناعمة للأقسام */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s ease-out forwards;
+}
+
+/* الجداول في لوحات التحكم */
+.umis-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.umis-table thead th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 800;
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.umis-table tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.umis-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* تنسيقات الطباعة لبطاقة اللجان وكشف الدرجات */
+@media print {
+  aside, header, button, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  main {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+}
