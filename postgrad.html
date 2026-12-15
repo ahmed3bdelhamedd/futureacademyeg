@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدراسات العليا | معهد المستقبل العالي (HITS)</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- الهيدر العلوي -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-xs p-1.5 flex items-center justify-center group-hover:scale-105 transition">
+          <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <span class="block text-sm md:text-base font-black text-[#061021] leading-tight">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة</span>
+          <span class="block text-[11px] font-bold text-amber-600">Future Academy (HITS) • قطاع الدراسات العليا</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="index.html" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2.5 rounded-xl text-xs font-bold transition">الرئيسية</a>
+        <a href="login.html" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] px-4 py-2.5 rounded-xl text-xs font-extrabold transition">تسجيل الدخول</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-mesh text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4 animate-fade-up">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-amber-300 px-4 py-1.5 rounded-full text-xs font-bold">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Postgraduate Programs • 2026 / 2027</span>
+        </span>
+        <span class="text-xs font-extrabold bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-3.5 py-1 rounded-full">
+          باب التقديم مفتوح
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black leading-tight">
+        برامج <span class="text-amber-400">الدراسات العليا</span> والدبلومات المتخصصة
+      </h1>
+      <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl">
+        برامج متقدمة مصممة لتأهيل الباحثين والمهنيين في مجالات نظم المعلومات، تحليل البيانات، هندسة البرمجيات، والإدارة والمراجعة المالية.
+      </p>
+    </div>
+  </section>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-12 space-y-10 flex-1">
+
+    <!-- برامج الدراسات العليا -->
+    <section class="grid md:grid-cols-3 gap-6">
+      <div class="modern-card p-6 flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <span class="text-[11px] font-extrabold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">دبلوم مهني</span>
+          <h2 class="text-lg font-black text-[#061021]">دبلوم نظم المعلومات وتحليل البيانات</h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            إعداد المتخصصين في قواعد البيانات، ذكاء الأعمال (BI)، أنظمة ERP، وتحليل البيانات المؤسسية.
+          </p>
+          <div class="text-xs text-slate-700 space-y-1 pt-2 border-t border-slate-100">
+            <p><strong>المدة:</strong> عام أكاديمي (فصلان دراسيان)</p>
+            <p><strong>المؤهل المطلوب:</strong> بكالوريوس أو ليسانس معتمد</p>
+          </div>
+        </div>
+        <button type="button" onclick="pickProgram('دبلوم نظم المعلومات وتحليل البيانات')" class="w-full bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold py-2.5 rounded-xl text-xs transition">
+          تحديد البرنامج للتقديم
+        </button>
+      </div>
+
+      <div class="modern-card p-6 flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">دبلوم تخصصي</span>
+          <h2 class="text-lg font-black text-[#061021]">دبلوم هندسة البرمجيات والأمن السيبراني</h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            تعميق المهارات الهندسية في بناء الأنظمة، حماية الشبكات والبيانات، وتطبيقات الحوسبة السحابية.
+          </p>
+          <div class="text-xs text-slate-700 space-y-1 pt-2 border-t border-slate-100">
+            <p><strong>المدة:</strong> عام أكاديمي (فصلان دراسيان)</p>
+            <p><strong>المؤهل المطلوب:</strong> حاسبات / نظم معلومات / تخصص ذو صلة</p>
+          </div>
+        </div>
+        <button type="button" onclick="pickProgram('دبلوم هندسة البرمجيات والأمن السيبراني')" class="w-full bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold py-2.5 rounded-xl text-xs transition">
+          تحديد البرنامج للتقديم
+        </button>
+      </div>
+
+      <div class="modern-card p-6 flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">إدارة ومالية</span>
+          <h2 class="text-lg font-black text-[#061021]">دبلوم الإدارة المالية والمراجعة الحديثة</h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            تطوير الكفاءات في التحليل المالي، المراجعة الداخلية، الحوكمة، وإدارة المخاطر المالية.
+          </p>
+          <div class="text-xs text-slate-700 space-y-1 pt-2 border-t border-slate-100">
+            <p><strong>المدة:</strong> عام أكاديمي (فصلان دراسيان)</p>
+            <p><strong>المؤهل المطلوب:</strong> بكالوريوس التجارة أو إدارة أو محاسبة</p>
+          </div>
+        </div>
+        <button type="button" onclick="pickProgram('دبلوم الإدارة المالية والمراجعة الحديثة')" class="w-full bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold py-2.5 rounded-xl text-xs transition">
+          تحديد البرنامج للتقديم
+        </button>
+      </div>
+    </section>
+
+    <!-- نموذج التقديم المبدئي -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+      <h2 class="text-base font-black text-[#061021] mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-file-signature text-amber-600"></i>
+        <span>استمارة تسجيل مبدئي للدراسات العليا</span>
+      </h2>
+      <form onsubmit="submitPostgrad(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <input type="text" id="pgName" required placeholder="الاسم الكامل" class="p-3 border border-slate-300 rounded-xl text-sm" />
+        <input type="tel" id="pgPhone" required placeholder="رقم الهاتف / واتساب" class="p-3 border border-slate-300 rounded-xl text-sm" />
+        <select id="pgProgram" class="p-3 border border-slate-300 rounded-xl text-sm font-bold bg-slate-50">
+          <option>دبلوم نظم المعلومات وتحليل البيانات</option>
+          <option>دبلوم هندسة البرمجيات والأمن السيبراني</option>
+          <option>دبلوم الإدارة المالية والمراجعة الحديثة</option>
+        </select>
+        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl py-3 text-sm transition">
+          إرسال طلب الالتحاق
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="bg-[#061021] text-slate-300 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-9 h-9 bg-white rounded-xl p-1 object-contain" />
+        <span class="font-extrabold text-white">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (Future Academy - HITS)</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <a href="careers.html" class="hover:text-amber-400 transition">الوظائف المتاحة</a>
+        <a href="faculty.html" class="hover:text-amber-400 transition">الدكاترة الموجودين</a>
+        <span>© 2026 HITS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function pickProgram(name) {
+      document.getElementById('pgProgram').value = name;
+      document.getElementById('pgName').focus();
+    }
+
+    function submitPostgrad(e) {
+      e.preventDefault();
+      const name = document.getElementById('pgName').value;
+      const prog = document.getElementById('pgProgram').value;
+      alert(`تم تسجيل طلب الالتحاق المبدئي لـ "${name}" في (${prog}).`);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
