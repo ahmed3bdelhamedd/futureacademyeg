@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الوظائف المتاحة | معهد المستقبل العالي (HITS)</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- الهيدر العلوي -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-xs p-1.5 flex items-center justify-center group-hover:scale-105 transition">
+          <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <span class="block text-sm md:text-base font-black text-[#061021] leading-tight">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة</span>
+          <span class="block text-[11px] font-bold text-amber-600">Future Academy (HITS) • الوظائف والفرص المهنية</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="index.html" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2.5 rounded-xl text-xs font-bold transition">الرئيسية</a>
+        <a href="login.html" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] px-4 py-2.5 rounded-xl text-xs font-extrabold transition">تسجيل الدخول</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-mesh text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4 animate-fade-up">
+      <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-amber-300 px-4 py-1.5 rounded-full text-xs font-bold">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Careers & Open Positions • HITS</span>
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black leading-tight">
+        الوظائف <span class="text-amber-400">المتاحة</span> والفرص الوظيفية بالمعهد
+      </h1>
+      <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl">
+        تصفح الفرص الوظيفية الشاغرة في المجالات الأكاديمية، التقنية والمعامل، والإدارية، وقدّم سيرتك الذاتية مباشرة.
+      </p>
+    </div>
+  </section>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-12 space-y-10 flex-1">
+
+    <!-- فلاتر الوظائف -->
+    <div class="flex flex-wrap justify-between items-center gap-4">
+      <h2 class="text-xl font-black text-[#061021]">الوظائف المعلنة حالياً</h2>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="filterJobs('ALL', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-black bg-[#061021] text-amber-400">الكل</button>
+        <button type="button" onclick="filterJobs('أكاديمي', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">أكاديمي</button>
+        <button type="button" onclick="filterJobs('تقني', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">تقني ومعامل</button>
+        <button type="button" onclick="filterJobs('إداري', this)" class="job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">إداري</button>
+      </div>
+    </div>
+
+    <!-- قائمة الوظائف -->
+    <div id="jobsListContainer" class="grid md:grid-cols-2 gap-5"></div>
+
+    <!-- نموذج التقديم على وظيفة -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+      <h2 class="text-base font-black text-[#061021] mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-paper-plane text-amber-600"></i>
+        <span>التقديم على وظيفة متاحة</span>
+      </h2>
+      <form onsubmit="submitJobApplication(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <input type="text" id="appName" required placeholder="اسم المتقدم" class="p-3 border border-slate-300 rounded-xl text-sm" />
+        <input type="email" id="appEmail" required placeholder="البريد الإلكتروني" dir="ltr" class="p-3 border border-slate-300 rounded-xl text-sm text-left" />
+        <select id="appJobTitle" class="p-3 border border-slate-300 rounded-xl text-sm font-bold bg-slate-50"></select>
+        <label class="flex items-center justify-between gap-2 p-3 border border-dashed border-amber-500 bg-amber-50/40 rounded-xl cursor-pointer text-xs font-bold text-slate-700">
+          <span id="cvFileLabel" class="truncate"><i class="fa-solid fa-file-pdf text-amber-600 ml-1"></i> إرفاق السيرة الذاتية (CV)</span>
+          <span class="bg-[#061021] text-amber-400 px-2 py-0.5 rounded text-[11px] shrink-0">ملف</span>
+          <input type="file" id="appCvFile" required onchange="updateCvLabel(this)" class="hidden" />
+        </label>
+        <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
+          <button type="submit" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold px-7 py-3 rounded-xl text-sm transition">
+            إرسال طلب التوظيف
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="bg-[#061021] text-slate-300 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-9 h-9 bg-white rounded-xl p-1 object-contain" />
+        <span class="font-extrabold text-white">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (Future Academy - HITS)</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <a href="postgrad.html" class="hover:text-amber-400 transition">الدراسات العليا</a>
+        <a href="faculty.html" class="hover:text-amber-400 transition">الدكاترة الموجودين</a>
+        <span>© 2026 HITS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const jobsData = [
+      { title: 'مدرس مساعد / مدرس نظم معلومات الأعمال (BIS)', category: 'أكاديمي', dept: 'نظم المعلومات الإدارية', type: 'دوام كامل', desc: 'تدريس المقررات العملية والنظرية والإشراف على مشاريع التخرج والسكاشن.' },
+      { title: 'مهندس معامل حاسب وشبكات', category: 'تقني', dept: 'علوم الحاسب ونظم المعلومات', type: 'دوام كامل', desc: 'تجهيز وصيانة معامل الحاسب والشبكات ودعم الطلاب أثناء التطبيق العملي.' },
+      { title: 'أخصائي شئون طلاب وقيد', category: 'إداري', dept: 'الإدارة وشئون الطلاب', type: 'دوام كامل', desc: 'متابعة ملفات الطلاب، الساعات المعتمدة، والإجراءات الأكاديمية والإدارية.' },
+      { title: 'محاسب مالي ومراجعة', category: 'إداري', dept: 'الحسابات والخزنة', type: 'دوام كامل', desc: 'إعداد القيود والتقارير المالية ومتابعة حسابات المصروفات والإيصالات.' }
+    ];
+
+    let currentFilter = 'ALL';
+
+    function initJobSelect() {
+      const sel = document.getElementById('appJobTitle');
+      sel.innerHTML = '';
+      jobsData.forEach(j => {
+        sel.innerHTML += `<option value="${j.title}">${j.title}</option>`;
+      });
+    }
+
+    function filterJobs(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.job-flt').forEach(b => {
+        b.className = 'job-flt px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200';
+      });
+      if (btn) btn.className = 'job-flt px-4 py-2 rounded-xl text-xs font-black bg-[#061021] text-amber-400';
+      renderJobs();
+    }
+
+    function renderJobs() {
+      const box = document.getElementById('jobsListContainer');
+      box.innerHTML = '';
+      jobsData
+        .filter(j => currentFilter === 'ALL' || j.category === currentFilter)
+        .forEach(j => {
+          box.innerHTML += `
+            <div class="modern-card p-6 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-extrabold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800">${j.category}</span>
+                  <span class="text-slate-500 font-bold">${j.type} • ${j.dept}</span>
+                </div>
+                <h3 class="text-base font-black text-[#061021]">${j.title}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">${j.desc}</p>
+              </div>
+              <button type="button" onclick="selectJobForApply('${j.title}')" class="self-start bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold px-4 py-2 rounded-xl text-xs transition">
+                التقديم على هذه الوظيفة
+              </button>
+            </div>
+          `;
+        });
+    }
+
+    function selectJobForApply(title) {
+      document.getElementById('appJobTitle').value = title;
+      document.getElementById('appName').focus();
+    }
+
+    function updateCvLabel(input) {
+      const lbl = document.getElementById('cvFileLabel');
+      if (input.files && input.files.length) {
+        lbl.innerHTML = `<i class="fa-solid fa-file-check text-emerald-600 ml-1"></i> ${input.files[0].name}`;
+      }
+    }
+
+    function submitJobApplication(e) {
+      e.preventDefault();
+      const name = document.getElementById('appName').value;
+      const job = document.getElementById('appJobTitle').value;
+      const cv = document.getElementById('appCvFile').files[0]?.name || 'CV';
+      alert(`تم إرسال طلب التوظيف لـ "${name}" على (${job}) ومرفق (${cv}).`);
+      e.target.reset();
+      document.getElementById('cvFileLabel').innerHTML = `<i class="fa-solid fa-file-pdf text-amber-600 ml-1"></i> إرفاق السيرة الذاتية (CV)`;
+    }
+
+    initJobSelect();
+    renderJobs();
+  </script>
+</body>
+</html>
