@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الفصول الدراسية — الطالب | معهد المستقبل العالي (HITS)</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- الهيدر -->
+  <header class="bg-[#061021] text-white shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center gap-3.5">
+        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-12 h-12 bg-white rounded-2xl p-1.5 object-contain shadow" />
+        <div>
+          <span class="text-[11px] font-bold text-amber-400 block">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (HITS)</span>
+          <h1 class="font-black text-base sm:text-lg">قاعة المحاضرات والتكليفات — بوابة الطالب</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="hidden sm:block text-left bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
+          <p class="text-xs font-extrabold text-white">احمد عبدالحميد محمد سيف النصر</p>
+          <p class="text-[11px] font-mono text-amber-400">ID: 620230140</p>
+        </div>
+        <a href="student.html" class="bg-white/10 hover:bg-white/15 text-white px-3 py-2 rounded-xl text-xs font-bold transition">صفحة الطالب</a>
+        <a href="index.html" class="bg-white/10 hover:bg-white/15 text-white px-3 py-2 rounded-xl text-xs font-bold transition">الرئيسية</a>
+        <a href="login.html" class="bg-red-500/20 hover:bg-red-600 text-red-200 hover:text-white px-3 py-2 rounded-xl text-xs font-bold transition">خروج</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6 animate-fade-up flex-1">
+
+    <!-- اختيار المادة -->
+    <section class="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <h2 class="font-extrabold text-sm text-[#061021]">اختر المقرر الدراسي لعرض الماتيريال والتكليفات</h2>
+        <p class="text-xs text-slate-500">عرض فقط للماتيريال ورفع حل التكليفات المطلوبة</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="selectCourse('BIS401')" id="stuCourse-BIS401" class="stu-course-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-[#061021] text-amber-400 shadow">
+          BIS401 — نظم ERP
+        </button>
+        <button type="button" onclick="selectCourse('CS302')" id="stuCourse-CS302" class="stu-course-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+          CS302 — هندسة البرمجيات
+        </button>
+        <button type="button" onclick="selectCourse('MIS205')" id="stuCourse-MIS205" class="stu-course-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+          MIS205 — تحليل النظم
+        </button>
+      </div>
+    </section>
+
+    <!-- 1. الماتيريال والمحاضرات (عرض فقط) -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#061021]">
+          <i class="fa-solid fa-folder-open text-amber-600 ml-2"></i>
+          الماتيريال والمحاضرات المتاحة
+        </h2>
+        <span id="stuMatCount" class="text-xs font-extrabold bg-blue-50 text-blue-800 px-3 py-1 rounded-full">0 ملفات</span>
+      </div>
+      <div id="stuMaterialsGrid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 2. التكليفات (Tasks) ورفع التسليم -->
+    <section class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-5">
+      <h2 class="text-base sm:text-lg font-extrabold text-[#061021]">
+        <i class="fa-solid fa-file-arrow-up text-emerald-600 ml-2"></i>
+        التكليفات المطلوبة ورفع التسليم
+      </h2>
+
+      <div id="stuTasksList" class="space-y-4"></div>
+
+      <!-- نموذج رفع التاسك -->
+      <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200">
+        <h3 class="text-sm font-extrabold text-[#061021] mb-3">رفع تسليم التكليف</h3>
+        <form onsubmit="submitStudentWork(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <select id="stuTaskSelect" class="p-3 bg-white border border-amber-300 rounded-xl text-xs font-extrabold text-[#061021]"></select>
+          <input type="url" id="stuWorkLink" required placeholder="رابط التسليم (Drive / GitHub / PDF)" dir="ltr" class="p-3 bg-white border border-amber-300 rounded-xl text-xs text-left" />
+          <input type="text" id="stuWorkNote" placeholder="ملاحظات إضافية (اختياري)" class="p-3 bg-white border border-amber-300 rounded-xl text-xs" />
+          <button type="submit" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold rounded-xl py-3 text-xs transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-upload"></i>
+            <span>رفع التاسك</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-auto py-4 px-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
+    معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (Future Academy - HITS) — بوابة الطالب
+  </footer>
+
+  <script>
+    let currentCourse = 'BIS401';
+
+    const courseMaterials = {
+      BIS401: [
+        { title: 'المحاضرة الأولى: مقدمة في نظم ERP', type: 'PDF', url: 'https://example.com/erp-1.pdf', desc: 'شرح شامل لمفاهيم تخطيط موارد المؤسسات.', date: '10/11/2026' },
+        { title: 'المحاضرة الثانية: دورة المبيعات والمشتريات', type: 'Slides', url: 'https://example.com/erp-2.pptx', desc: 'عرض تقديمي يوضح ربط العمليات بالمحاسبة.', date: '17/11/2026' }
+      ],
+      CS302: [
+        { title: 'Lecture 01: Software Architecture & Agile', type: 'PDF', url: 'https://example.com/cs-1.pdf', desc: 'مبادئ هندسة البرمجيات وإدارة المشاريع.', date: '11/11/2026' }
+      ],
+      MIS205: [
+        { title: 'تحليل وتصميم النظم: ERD & UML', type: 'Link', url: 'https://example.com/mis-1', desc: 'مرجع تصميم الجداول والعلاقات.', date: '12/11/2026' }
+      ]
+    };
+
+    const courseTasks = {
+      BIS401: [
+        { id: 'T1', title: 'Task 1: مخطط دورة المشتريات والمخازن', due: '2026-12-22', maxScore: 10, desc: 'ارفع رابط المخطط أو التقرير الخاص بالتكليف.', status: 'تم التسليم', link: 'https://drive.google.com/task1-done', score: '9 / 10' },
+        { id: 'T2', title: 'Task 2: تحليل مؤشرات الأداء (KPIs)', due: '2026-12-28', maxScore: 15, desc: 'إعداد ملخص تحليلي لمؤشرات الأداء.', status: 'لم يُسلّم', link: '', score: 'لم يُقيّم بعد' }
+      ],
+      CS302: [
+        { id: 'T3', title: 'Task 1: Use Case Diagram', due: '2026-12-24', maxScore: 10, desc: 'رفع رابط الرسم التوضيحي للنظام.', status: 'لم يُسلّم', link: '', score: 'لم يُقيّم بعد' }
+      ],
+      MIS205: [
+        { id: 'T4', title: 'Task 1: تصميم قاعدة بيانات', due: '2026-12-25', maxScore: 10, desc: 'تحديد الجداول والعلاقات الأساسية.', status: 'لم يُسلّم', link: '', score: 'لم يُقيّم بعد' }
+      ]
+    };
+
+    function selectCourse(code) {
+      currentCourse = code;
+      document.querySelectorAll('.stu-course-btn').forEach(btn => {
+        btn.className = 'stu-course-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      document.getElementById('stuCourse-' + code).className = 'stu-course-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-[#061021] text-amber-400 shadow';
+      renderAll();
+    }
+
+    function renderAll() {
+      const mats = courseMaterials[currentCourse] || [];
+      document.getElementById('stuMatCount').textContent = mats.length + ' ملفات';
+      const matGrid = document.getElementById('stuMaterialsGrid');
+      matGrid.innerHTML = '';
+
+      mats.forEach(m => {
+        matGrid.innerHTML += `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <span class="font-extrabold px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800">${m.type}</span>
+                <span class="text-slate-400">${m.date}</span>
+              </div>
+              <h3 class="font-extrabold text-sm text-[#061021]">${m.title}</h3>
+              <p class="text-xs text-slate-600 mt-1">${m.desc}</p>
+            </div>
+            <a href="${m.url}" target="_blank" class="text-xs font-extrabold text-[#061021] hover:text-amber-600 inline-flex items-center gap-1.5 pt-2 border-t border-slate-200/70">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح / تحميل الماتيريال
+            </a>
+          </div>
+        `;
+      });
+
+      const tasks = courseTasks[currentCourse] || [];
+      const tasksList = document.getElementById('stuTasksList');
+      const taskSelect = document.getElementById('stuTaskSelect');
+      tasksList.innerHTML = '';
+      taskSelect.innerHTML = '';
+
+      tasks.forEach((t, idx) => {
+        const done = t.status === 'تم التسليم';
+        tasksList.innerHTML += `
+          <div class="p-4 rounded-2xl border ${done ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-white'} flex flex-wrap justify-between items-center gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <h3 class="font-extrabold text-sm text-[#061021]">${t.title}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${done ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${t.status}</span>
+              </div>
+              <p class="text-xs text-slate-600">${t.desc}</p>
+              ${done ? `<a href="${t.link}" target="_blank" class="text-[11px] font-mono text-blue-700 hover:underline block" dir="ltr">${t.link}</a>` : ''}
+            </div>
+            <div class="text-left text-xs space-y-1">
+              <p class="text-slate-500">آخر موعد: <strong class="text-[#061021]">${t.due}</strong></p>
+              <p class="font-extrabold text-emerald-700">التقييم: ${t.score}</p>
+            </div>
+          </div>
+        `;
+        taskSelect.innerHTML += `<option value="${idx}">${t.title}</option>`;
+      });
+    }
+
+    function submitStudentWork(e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('stuTaskSelect').value);
+      const link = document.getElementById('stuWorkLink').value;
+      const task = courseTasks[currentCourse][idx];
+      if (!task) return;
+
+      task.status = 'تم التسليم';
+      task.link = link;
+      renderAll();
+      alert('تم رفع تسليم التكليف بنجاح!');
+      e.target.reset();
+    }
+
+    selectCourse('BIS401');
+  </script>
+</body>
+</html>
