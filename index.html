@@ -7,22 +7,28 @@
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
-    .hero-gradient { background: linear-gradient(135deg, #0a192f 0%, #112240 60%, #1d3557 100%); }
+    .glass-nav { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px); }
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 15% 25%, rgba(245, 158, 11, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.14), transparent 45%),
+        linear-gradient(135deg, #061021 0%, #0d1f3c 55%, #162e54 100%);
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-[#061021]">
 
-  <!-- الشريط العلوي -->
-  <div class="bg-[#0a192f] text-slate-200 text-xs py-2 border-b border-slate-700/60">
-    <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+  <!-- شريط علوي رفيع -->
+  <div class="bg-[#061021] text-slate-300 text-xs py-2 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between items-center gap-2">
       <div class="flex items-center gap-4">
-        <span><i class="fa-solid fa-location-dot text-amber-400 ml-1"></i> الكيلو 32 طريق القاهرة – الإسماعيلية الصحراوي، العبور</span>
-        <span class="hidden md:inline text-slate-500">|</span>
-        <span class="hidden md:inline"><i class="fa-solid fa-hashtag text-amber-400 ml-1"></i> كود التنسيق: <strong class="text-white">1047</strong></span>
+        <span><i class="fa-solid fa-location-dot text-amber-400 ml-1.5"></i> الكيلو 32 طريق القاهرة – الإسماعيلية الصحراوي، العبور</span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span class="hidden sm:inline">كود التنسيق: <strong class="text-white">1047</strong></span>
       </div>
       <div class="flex items-center gap-4">
         <a href="tel:01221732299" class="hover:text-amber-400 transition"><i class="fa-solid fa-phone ml-1"></i> 01221732299</a>
@@ -31,210 +37,265 @@
     </div>
   </div>
 
-  <!-- الهيدر الرئيسي -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
-        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-12 h-12 object-contain rounded-lg bg-slate-50 p-1 border border-slate-200" />
+  <!-- الهيدر المودرن -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-xs p-1.5 flex items-center justify-center group-hover:scale-105 transition">
+          <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="شعار معهد المستقبل" class="w-full h-full object-contain" />
+        </div>
         <div>
-          <h1 class="text-sm md:text-lg font-extrabold text-[#0a192f] leading-tight">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة</h1>
-          <p class="text-[11px] md:text-xs font-semibold text-amber-600">Future Academy (HITS) — أكثر من 30 عاماً من الإنجازات</p>
+          <span class="block text-sm md:text-base font-black text-[#061021] leading-tight">معهد المستقبل العالي للدراسات التكنولوجية المتخصصة</span>
+          <span class="block text-[11px] font-bold text-amber-600">Future Academy (HITS) • نظام الساعات المعتمدة</span>
         </div>
       </a>
 
-      <nav class="hidden xl:flex items-center gap-5 text-xs font-extrabold text-slate-700">
-        <a href="#about" class="hover:text-amber-600 transition">عن الأكاديمية</a>
-        <a href="#departments" class="hover:text-amber-600 transition">التخصصات واللوائح</a>
-        <a href="#services" class="hover:text-amber-600 transition">الخدمات والمكتبة</a>
-        <a href="#news" class="hover:text-amber-600 transition">الأخبار والفعاليات</a>
-        <a href="#contact" class="hover:text-amber-600 transition">تواصل معنا</a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-700">
+        <a href="#programs" class="hover:text-[#061021] hover:text-amber-600 transition">التخصصات</a>
+        <a href="#campus-life" class="hover:text-amber-600 transition">حياة الطلاب</a>
+        <a href="#equivalency" class="hover:text-amber-600 transition">المعادلات والنقابات</a>
+        <a href="#news" class="hover:text-amber-600 transition">الأخبار</a>
       </nav>
 
-      <a href="login.html" class="bg-[#0a192f] hover:bg-amber-600 text-white font-bold text-xs md:text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+      <a href="login.html" class="bg-[#061021] hover:bg-amber-500 text-white hover:text-[#061021] font-extrabold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-md transition flex items-center gap-2 shrink-0">
         <i class="fa-solid fa-right-to-bracket"></i>
-        <span>تسجيل الدخول (UMIS)</span>
+        <span>تسجيل الدخول</span>
       </a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="about" class="hero-gradient text-white py-16 md:py-20">
-    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 text-amber-300 px-3.5 py-1.5 rounded-full text-xs font-bold">
-          <i class="fa-solid fa-certificate"></i>
-          <span>مؤسسة تعليم عالٍ خاصة بالعبور — نظام الساعات المعتمدة</span>
+  <!-- Hero Section احترافي بصور طلاب جامعيين -->
+  <section class="hero-mesh text-white py-16 lg:py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
+      <!-- النص الرئيسي -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-amber-300 px-4 py-1.5 rounded-full text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>العام الجامعي 2026 / 2027 • بوابة المستقبل الأكاديمية</span>
         </div>
-        <h2 class="text-3xl md:text-5xl font-black leading-tight">
-          معهد المستقبل العالي <span class="text-amber-400">Future Academy (HITS)</span>
-        </h2>
-        <p class="text-slate-300 text-sm md:text-base leading-relaxed">
-          يقدم المعهد برامج أكاديمية متخصصة في التكنولوجيا وإدارة الأعمال والمحاسبة، مع إتاحة الشهادات العالمية (مثل مركز Microsoft)، ومنح المتفوقين علمياً ورياضياً، وبرامج التدريب الطلابي ورابطة الخريجين.
+
+        <h1 class="text-3xl sm:text-5xl font-black leading-[1.2] tracking-tight">
+          حيث تلتقي <span class="text-amber-400">التكنولوجيا</span> بطموح طلاب المستقبل
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+          في معهد المستقبل العالي (Future Academy - HITS) نُعد جيلاً متمكناً في نظم معلومات الأعمال، علوم الحاسب، إدارة الأعمال، والمحاسبة عبر بيئة تعليمية حديثة وتدريب عملي يربط الدراسة بسوق العمل.
         </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="login.html" class="bg-amber-500 hover:bg-amber-400 text-[#0a192f] font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2 text-sm">
-            <i class="fa-solid fa-user-graduate"></i> دخول بوابة الطلاب والدكاترة والإدارة
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="login.html" class="bg-amber-400 hover:bg-amber-300 text-[#061021] font-black px-7 py-4 rounded-2xl shadow-lg shadow-amber-400/20 transition flex items-center gap-2 text-sm">
+            <span>دخول البوابة الإلكترونية</span>
+            <i class="fa-solid fa-arrow-left"></i>
           </a>
-          <a href="#departments" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3.5 rounded-xl transition text-sm">
-            استعراض التخصصات والنقابات
+          <a href="#programs" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-6 py-4 rounded-2xl transition text-sm">
+            استكشف البرامج الدراسية
           </a>
         </div>
-      </div>
 
-      <div class="lg:col-span-5 grid grid-cols-2 gap-4 text-sm">
-        <div class="bg-white/10 border border-white/15 p-4 rounded-2xl">
-          <p class="text-amber-400 font-black text-xl">1047</p>
-          <p class="text-xs text-slate-300 mt-1">كود المعهد في دليل التنسيق</p>
-        </div>
-        <div class="bg-white/10 border border-white/15 p-4 rounded-2xl">
-          <p class="text-amber-400 font-black text-xl">+30 عاماً</p>
-          <p class="text-xs text-slate-300 mt-1">من المسيرة التعليمية والتميز</p>
-        </div>
-        <div class="bg-white/10 border border-white/15 p-4 rounded-2xl">
-          <p class="text-emerald-400 font-black text-base">نقابة العلميين</p>
-          <p class="text-xs text-slate-300 mt-1">قيد خريجي شعبة علوم الحاسب</p>
-        </div>
-        <div class="bg-white/10 border border-white/15 p-4 rounded-2xl">
-          <p class="text-sky-300 font-black text-base">نقابة التجاريين</p>
-          <p class="text-xs text-slate-300 mt-1">قيد خريجي BIS والإدارة والمحاسبة</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- تخصصات الأكاديمية واللوائح والنقابات -->
-  <section id="departments" class="py-16 max-w-7xl mx-auto px-4">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <span class="text-amber-600 font-extrabold text-sm">البرامج واللوائح الدراسية</span>
-      <h3 class="text-2xl md:text-3xl font-black text-[#0a192f] mt-1">تخصصات الأكاديمية والقيد النقابي</h3>
-      <p class="text-slate-600 text-sm mt-2">الدراسة بنظام الساعات المعتمدة وفق اللوائح المعتمدة (2017–2018، 2021–2022، 2022–2023)</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <div class="flex justify-between items-center">
-          <h4 class="text-lg font-extrabold text-[#0a192f]"><i class="fa-solid fa-microchip text-indigo-700 ml-2"></i> علوم الحاسب (Computer Science)</h4>
-          <span class="text-xs font-bold bg-indigo-50 text-indigo-800 px-3 py-1 rounded-full">نقابة العلميين</span>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          اللوائح الدراسية: (2017–2018) و(2022–2023). يحصل من يجتازها بنجاح على بكالوريوس علوم الحاسب ويُقيّد في نقابة العلميين.
-        </p>
-      </div>
-
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <div class="flex justify-between items-center">
-          <h4 class="text-lg font-extrabold text-[#0a192f]"><i class="fa-solid fa-laptop-code text-blue-700 ml-2"></i> نظم معلومات الأعمال (BIS)</h4>
-          <span class="text-xs font-bold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full">نقابة التجاريين</span>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          اللوائح الدراسية: (2017–2018) و(2021–2022). يجمع بين علوم الحاسب ونظم المعلومات الإدارية، ويُقيّد الخريج في نقابة التجاريين.
-        </p>
-      </div>
-
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <div class="flex justify-between items-center">
-          <h4 class="text-lg font-extrabold text-[#0a192f]"><i class="fa-solid fa-briefcase text-amber-600 ml-2"></i> إدارة الأعمال (عربي / إنجليزي)</h4>
-          <span class="text-xs font-bold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full">نقابة التجاريين</span>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          اللوائح الدراسية: (2017–2018) و(2021–2022) باللغتين العربية والإنجليزية، ويمنح بكالوريوس التجارة شعبة إدارة الأعمال مع القيد بنقابة التجاريين.
-        </p>
-      </div>
-
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <div class="flex justify-between items-center">
-          <h4 class="text-lg font-extrabold text-[#0a192f]"><i class="fa-solid fa-calculator text-emerald-700 ml-2"></i> المحاسبة والمراجعة (عربي / إنجليزي)</h4>
-          <span class="text-xs font-bold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full">نقابة التجاريين</span>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          اللوائح الدراسية: (2017–2018) و(2021–2022) باللغتين العربية والإنجليزية، ويمنح بكالوريوس التجارة شعبة المحاسبة مع القيد بنقابة التجاريين.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- الخدمات والأنشطة والمكتبة -->
-  <section id="services" class="py-14 bg-slate-100 border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4">
-      <h3 class="text-2xl font-black text-[#0a192f] mb-8">الخدمات الأكاديمية والطلابية</h3>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <i class="fa-solid fa-medal text-amber-500 text-xl mb-3"></i>
-          <h4 class="font-extrabold text-[#0a192f]">الطلاب المتفوقون</h4>
-          <p class="text-xs text-slate-600 mt-1">قواعد منح التفوق العلمي والرياضي وسجلات المتفوقين للأعوام الدراسية المتتابعة.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <i class="fa-solid fa-book text-blue-700 text-xl mb-3"></i>
-          <h4 class="font-extrabold text-[#0a192f]">المكتبة وبنك المعرفة</h4>
-          <p class="text-xs text-slate-600 mt-1">خدمات المكتبة ومراجعها وسياسة المقتنيات مع إتاحة الوصول إلى بنك المعرفة المصري.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <i class="fa-solid fa-shield-halved text-emerald-700 text-xl mb-3"></i>
-          <h4 class="font-extrabold text-[#0a192f]">وحدة الجودة والوافدون</h4>
-          <p class="text-xs text-slate-600 mt-1">متابعة معايير الجودة التعليمية، خدمات شئون الوافدين، وبرامج الدراسات العليا المهنية.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <i class="fa-solid fa-user-tie text-indigo-700 text-xl mb-3"></i>
-          <h4 class="font-extrabold text-[#0a192f]">التدريب والخريجون</h4>
-          <p class="text-xs text-slate-600 mt-1">التدريب الميداني والصيفي، ورابطة الخريجين لربط الطلاب بسوق العمل والفرص الوظيفية.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- المركز الإعلامي والأخبار -->
-  <section id="news" class="py-16 max-w-7xl mx-auto px-4">
-    <h3 class="text-2xl font-black text-[#0a192f] mb-8">المركز الإعلامي والأخبار</h3>
-    <div class="grid md:grid-cols-3 gap-6">
-      <article class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <span class="text-xs font-bold text-amber-600">23 نوفمبر 2026</span>
-        <h4 class="font-extrabold text-[#0a192f] mt-2">حملة التبرع بالدم بأكاديمية المستقبل</h4>
-        <p class="text-xs text-slate-600 mt-2 leading-relaxed">دعوة إدارة رعاية الشباب للطلاب للمشاركة في حملة التبرع بالدم بصالة 2 بمقر الأكاديمية.</p>
-      </article>
-      <article class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <span class="text-xs font-bold text-amber-600">18 نوفمبر 2026</span>
-        <h4 class="font-extrabold text-[#0a192f] mt-2">المؤتمر العلمي الدولي الأول لأكاديمية المستقبل</h4>
-        <p class="text-xs text-slate-600 mt-2 leading-relaxed">إعلان محاور المؤتمر العلمي الدولي الأول حول مستقبل ريادة الأعمال والوظائف الذكية والتحول الأخضر والتنمية المستدامة.</p>
-      </article>
-      <article class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <span class="text-xs font-bold text-amber-600">12 نوفمبر 2026</span>
-        <h4 class="font-extrabold text-[#0a192f] mt-2">بنك المعرفة المصري — عالم من المعرفة مجاناً</h4>
-        <p class="text-xs text-slate-600 mt-2 leading-relaxed">إتاحة المصادر العلمية والبحثية والمراجع الإلكترونية للطلاب والباحثين عبر بنك المعرفة المصري.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- الفوتر والتواصل -->
-  <footer id="contact" class="bg-[#0a192f] text-slate-300 pt-12 pb-8 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-8 pb-8 border-b border-slate-800 text-xs">
-      <div>
-        <div class="flex items-center gap-3 mb-3">
-          <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-11 h-11 bg-white rounded-lg p-1 object-contain" />
+        <!-- إحصائيات سريعة -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
           <div>
-            <h5 class="font-extrabold text-white text-sm">معهد المستقبل العالي (Future Academy)</h5>
-            <p class="text-amber-400">كود التنسيق: 1047</p>
+            <p class="text-2xl font-black text-amber-400">+30</p>
+            <p class="text-xs text-slate-400 mt-0.5">عاماً من الخبرة الأكاديمية</p>
+          </div>
+          <div>
+            <p class="text-2xl font-black text-white">4</p>
+            <p class="text-xs text-slate-400 mt-0.5">أقسام وتخصصات علمية</p>
+          </div>
+          <div>
+            <p class="text-2xl font-black text-emerald-400">11+</p>
+            <p class="text-xs text-slate-400 mt-0.5">معملاً وقاعة مجهزة</p>
           </div>
         </div>
-        <p class="text-slate-400 leading-relaxed">الكيلو 32 طريق القاهرة – الإسماعيلية الصحراوي – مدينة العبور.</p>
       </div>
-      <div>
-        <h5 class="font-bold text-white mb-3 text-sm">البوابات والخدمات</h5>
-        <ul class="space-y-2">
-          <li><a href="login.html" class="hover:text-amber-400">بوابة الدخول الموحدة (طالب / دكتور / إدارة)</a></li>
-          <li><a href="student.html" class="hover:text-amber-400">بوابة خدمات الطلاب (UMIS)</a></li>
-          <li><a href="#departments" class="hover:text-amber-400">الأقسام العلمية واللوائح</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5 class="font-bold text-white mb-3 text-sm">التواصل المباشر</h5>
-        <ul class="space-y-2">
-          <li><i class="fa-solid fa-phone text-amber-400 ml-2"></i> 01221732299 / 01221732300</li>
-          <li><i class="fa-brands fa-whatsapp text-emerald-400 ml-2"></i> واتساب: 01274066668</li>
-        </ul>
+
+      <!-- شبكة صور طلاب جامعيين مودرن -->
+      <div class="lg:col-span-6">
+        <div class="grid grid-cols-12 gap-4 items-center">
+          <div class="col-span-7 space-y-4">
+            <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="طلاب جامعيون يتعاونون في مشروع دراسي" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#061021]/80 via-transparent to-transparent flex items-end p-4">
+                <span class="text-xs font-bold text-white"><i class="fa-solid fa-users text-amber-400 ml-1.5"></i> عمل جماعي ومشاريع طلابية</span>
+              </div>
+            </div>
+            <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-xl aspect-[16/10]">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="طالبات وطلاب في نقاش أكاديمي" class="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          <div class="col-span-5 space-y-4">
+            <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-xl aspect-[3/4]">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="طلاب يدرسون مع أجهزة اللابتوب" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#061021]/80 via-transparent to-transparent flex items-end p-4">
+                <span class="text-xs font-bold text-amber-300">ابتكار وتقنية</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="text-center text-xs text-slate-500 pt-6">
-      © 2026 معهد المستقبل العالي للدراسات التكنولوجية المتخصصة (Future Academy - HITS). جميع الحقوق محفوظة.
+  </section>
+
+  <!-- حياة الطلاب داخل الحرم الجامعي -->
+  <section id="campus-life" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Campus Experience</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#061021] mt-1">حياة طلابية نابضة بالعلم والأنشطة</h2>
+      </div>
+      <p class="text-slate-600 text-xs sm:text-sm max-w-md">
+        نحرص على توفير بيئة جامعية متوازنة تجمع بين المحاضرات، التدريب العملي، الأنشطة الطلابية، ومنح المتفوقين.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-xl transition">
+        <div class="h-52 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="تدريب تقني وورش عمل للطلاب" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6">
+          <span class="text-[11px] font-extrabold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">التدريب والمهارات</span>
+          <h3 class="text-lg font-extrabold text-[#061021] mt-3">تدريب صيفي وورش عمل تطبيقية</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            برامج تدريب ميداني وصيفي لتأهيل الطلاب عملياً وصقل مهاراتهم التقنية والإدارية قبل التخرج.
+          </p>
+        </div>
+      </div>
+
+      <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-xl transition">
+        <div class="h-52 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80" alt="فعاليات ومؤتمرات طلابية في الجامعة" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6">
+          <span class="text-[11px] font-extrabold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">الأنشطة والفعاليات</span>
+          <h3 class="text-lg font-extrabold text-[#061021] mt-3">مؤتمرات علمية وأنشطة طلابية</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            مشاركة فعالة للطلاب في المؤتمرات العلمية، الأنشطة الثقافية والرياضية، وحوافز المتفوقين.
+          </p>
+        </div>
+      </div>
+
+      <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-xl transition">
+        <div class="h-52 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80" alt="تخرج وطموح مهني لطلاب الجامعة" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6">
+          <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">الخريجون والمستقبل</span>
+          <h3 class="text-lg font-extrabold text-[#061021] mt-3">رابطة الخريجين والمسار المهني</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            تواصل مستمر مع الخريجين ودعم فرص التطوير المهني والدراسات العليا في مختلف التخصصات.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الأقسام والشعب الدراسية -->
+  <section id="programs" class="py-16 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Academic Departments</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#061021] mt-1">الأقسام والشعب الدراسية بالمعهد</h2>
+        <p class="text-slate-600 text-xs sm:text-sm mt-2">دراسة بنظام الساعات المعتمدة وفق اللوائح المعتمدة بالمعهد</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 transition">
+          <div class="w-11 h-11 rounded-2xl bg-[#061021] text-amber-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-[#061021]">نظم معلومات الأعمال (BIS)</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">الربط بين الإدارة وتكنولوجيا المعلومات، قواعد البيانات، تحليل النظم، وذكاء الأعمال.</p>
+          <span class="inline-block mt-4 text-[11px] font-extrabold text-emerald-700 bg-emerald-100/70 px-3 py-1 rounded-full">نقابة التجاريين</span>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 transition">
+          <div class="w-11 h-11 rounded-2xl bg-[#061021] text-sky-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-[#061021]">علوم الحاسب (CS)</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">البرمجة، الخوارزميات، هندسة البرمجيات، الشبكات، والأنظمة الذكية.</p>
+          <span class="inline-block mt-4 text-[11px] font-extrabold text-indigo-700 bg-indigo-100/70 px-3 py-1 rounded-full">نقابة العلميين</span>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 transition">
+          <div class="w-11 h-11 rounded-2xl bg-[#061021] text-amber-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-[#061021]">إدارة الأعمال</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">الإدارة والتسويق والموارد البشرية والتمويل باللغتين العربية والإنجليزية.</p>
+          <span class="inline-block mt-4 text-[11px] font-extrabold text-emerald-700 bg-emerald-100/70 px-3 py-1 rounded-full">عربي / إنجليزي</span>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 transition">
+          <div class="w-11 h-11 rounded-2xl bg-[#061021] text-emerald-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+          <h3 class="font-extrabold text-base text-[#061021]">المحاسبة والمراجعة</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">المحاسبة المالية والتكاليف والمراجعة والضرائب باللغتين العربية والإنجليزية.</p>
+          <span class="inline-block mt-4 text-[11px] font-extrabold text-emerald-700 bg-emerald-100/70 px-3 py-1 rounded-full">عربي / إنجليزي</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المعادلات والخدمات -->
+  <section id="equivalency" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="bg-[#061021] text-white p-7 rounded-3xl space-y-3">
+        <span class="text-xs font-extrabold text-amber-400">قرار المجلس الأعلى للجامعات رقم 75 لسنة 2025</span>
+        <h3 class="text-xl font-black">معادلة نظم معلومات الأعمال والشعب التجارية</h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          معادلة درجة البكالوريوس في نظم معلومات الأعمال، المحاسبة والمراجعة، وإدارة الأعمال (عربي وإنجليزي) بدرجة البكالوريوس في التجارة المناظرة، سارٍ حتى نهاية العام الدراسي 2027/2028.
+        </p>
+      </div>
+
+      <div class="bg-white border border-slate-200 p-7 rounded-3xl space-y-3 shadow-xs">
+        <span class="text-xs font-extrabold text-indigo-700">قرار المجلس الأعلى للجامعات رقم 250 لسنة 2023</span>
+        <h3 class="text-xl font-black text-[#061021]">معادلة شعبة علوم الحاسب</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          تجديد معادلة درجة البكالوريوس في شعبة علوم الحاسب بدرجة البكالوريوس في الحاسبات والمعلومات المناظرة، سارٍ حتى نهاية العام الدراسي 2027/2028.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- الأخبار -->
+  <section id="news" class="py-14 bg-slate-100/80 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl font-black text-[#061021] mb-8">أحدث أخبار وفعاليات الأكاديمية</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200/80">
+          <span class="text-xs font-bold text-amber-600">نوفمبر 2026</span>
+          <h3 class="font-extrabold text-[#061021] mt-2 text-base">المؤتمر العلمي الدولي الأول</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">محاور مستقبل ريادة الأعمال والوظائف الذكية والتحول الأخضر والتنمية المستدامة.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200/80">
+          <span class="text-xs font-bold text-amber-600">رعاية الشباب</span>
+          <h3 class="font-extrabold text-[#061021] mt-2 text-base">حملة التبرع بالدم والأنشطة الطلابية</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">مشاركة طلابية مجتمعية وتنظيم فعاليات ثقافية ورياضية داخل الحرم الجامعي.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200/80">
+          <span class="text-xs font-bold text-amber-600">المكتبة الرقمية</span>
+          <h3 class="font-extrabold text-[#061021] mt-2 text-base">بنك المعرفة المصري والمراجع</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">إتاحة مصادر البحث العلمي والدوريات والمراجع الإلكترونية للطلاب والباحثين.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer class="bg-[#061021] text-slate-300 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-xs">
+      <div class="flex items-center gap-3">
+        <img src="https://raw.githubusercontent.com/ahmed3bdelhamedd/futureacademyeg/main/Logo.png" onerror="this.src='Logo.png'" alt="Logo" class="w-10 h-10 bg-white rounded-xl p-1 object-contain" />
+        <div>
+          <p class="font-extrabold text-white text-sm">معهد المستقبل العالي (Future Academy - HITS)</p>
+          <p class="text-slate-400">الكيلو 32 طريق القاهرة – الإسماعيلية الصحراوي، العبور</p>
+        </div>
+      </div>
+      <p class="text-slate-500">© 2026 Future Academy (HITS). جميع الحقوق محفوظة.</p>
     </div>
   </footer>
 
