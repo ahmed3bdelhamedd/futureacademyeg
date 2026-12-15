@@ -25,10 +25,6 @@
       </div>
 
       <div class="flex items-center gap-2.5">
-        <a href="academic-monitoring.html" class="bg-amber-400 hover:bg-amber-300 text-[#061021] px-3.5 py-2 rounded-xl text-xs font-black transition flex items-center gap-1.5">
-          <i class="fa-solid fa-eye"></i>
-          <span>متابعة العمليات الدراسية</span>
-        </a>
         <div class="hidden sm:block text-left bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
           <span class="block text-[10px] text-slate-400">الحساب الإداري</span>
           <span class="text-xs font-mono text-amber-400 font-bold" dir="ltr">management@fa-hists.edu.eg</span>
@@ -42,38 +38,46 @@
       </div>
     </div>
 
-    <!-- شريط التابات الرئيسية -->
+    <!-- شريط التابات الرئيسية + رابط صفحة متابعة العمليات الدراسية -->
     <div class="bg-[#0a192f] border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap gap-2 py-2.5">
-        <button type="button" onclick="switchAdminTab('student-affairs', this)"
-          class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-amber-400 text-[#061021] shadow flex items-center gap-2 transition">
-          <i class="fa-solid fa-users-gear"></i>
-          <span>شئون الطلاب</span>
-        </button>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 py-2.5">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="switchAdminTab('student-affairs', this)"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-amber-400 text-[#061021] shadow flex items-center gap-2 transition">
+            <i class="fa-solid fa-users-gear"></i>
+            <span>شئون الطلاب</span>
+          </button>
 
-        <button type="button" onclick="switchAdminTab('treasury', this)"
-          class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 flex items-center gap-2 transition">
-          <i class="fa-solid fa-vault"></i>
-          <span>الخزنة والحسابات</span>
-        </button>
+          <button type="button" onclick="switchAdminTab('treasury', this)"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 flex items-center gap-2 transition">
+            <i class="fa-solid fa-vault"></i>
+            <span>الخزنة والحسابات</span>
+          </button>
 
-        <button type="button" onclick="switchAdminTab('international', this)"
-          class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 flex items-center gap-2 transition">
-          <i class="fa-solid fa-earth-africa"></i>
-          <span>الطلاب الوافدين</span>
-        </button>
+          <button type="button" onclick="switchAdminTab('international', this)"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 flex items-center gap-2 transition">
+            <i class="fa-solid fa-earth-africa"></i>
+            <span>الطلاب الوافدين</span>
+          </button>
 
-        <button type="button" onclick="switchAdminTab('alumni', this)"
-          class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 flex items-center gap-2 transition">
-          <i class="fa-solid fa-user-graduate"></i>
-          <span>وحدة الخريجين</span>
-        </button>
+          <button type="button" onclick="switchAdminTab('alumni', this)"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 flex items-center gap-2 transition">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>وحدة الخريجين</span>
+          </button>
 
-        <button type="button" onclick="switchAdminTab('backlog', this)"
-          class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 flex items-center gap-2 transition">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>المتخلفين عن المقررات</span>
-        </button>
+          <button type="button" onclick="switchAdminTab('backlog', this)"
+            class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 flex items-center gap-2 transition">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>المتخلفين عن المقررات</span>
+          </button>
+        </div>
+
+        <a href="academic-monitoring.html"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-500 hover:bg-emerald-400 text-[#061021] shadow flex items-center gap-2 transition">
+          <i class="fa-solid fa-eye"></i>
+          <span>متابعة العمليات الدراسية</span>
+        </a>
       </div>
     </div>
   </header>
